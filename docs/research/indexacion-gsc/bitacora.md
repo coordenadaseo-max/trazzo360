@@ -627,16 +627,16 @@ Se aplica solo si la lectura del día 21 (22-11) da la primera fila de la tabla 
 | 1 (22-11) | C3 | `https://www.trazzo360.es/reforma-pisos/torrejon-de-ardoz/` | Torrejón de Ardoz (260) | 22-11 20:49 | Pendiente: día 3 el 25-11 |
 | 1 (22-11) | C4 | `https://www.trazzo360.es/locales-comerciales/torrejon-de-ardoz/` | Torrejón de Ardoz (260) | 22-11 20:50 | Pendiente: día 3 el 25-11 |
 | 1 (22-11) | P1 | `https://www.trazzo360.es/reforma-cocinas/san-fernando-de-henares/` | San Fernando de Henares (220) | 22-11 20:51 | Pendiente: día 3 el 25-11 |
-| 2 (23-11) | P2 | `https://www.trazzo360.es/reformas-integrales/azuqueca-de-henares/` | Azuqueca de Henares (40) | | |
-| 2 (23-11) | P3 | `https://www.trazzo360.es/reforma-banos/azuqueca-de-henares/` | Azuqueca de Henares (40) | | |
-| 2 (23-11) | P4 | `https://www.trazzo360.es/reforma-cocinas/azuqueca-de-henares/` | Azuqueca de Henares (40) | | |
-| 2 (23-11) | P5 | `https://www.trazzo360.es/reforma-pisos/azuqueca-de-henares/` | Azuqueca de Henares (40) | | |
-| 2 (23-11) | P6 | `https://www.trazzo360.es/locales-comerciales/azuqueca-de-henares/` | Azuqueca de Henares (40) | | |
-| 2 (23-11) | P7 | `https://www.trazzo360.es/reformas-integrales/meco/` | Meco (~0) | | |
-| 2 (23-11) | P8 | `https://www.trazzo360.es/reforma-banos/meco/` | Meco (~0) | | |
-| 2 (23-11) | P9 | `https://www.trazzo360.es/reforma-cocinas/meco/` | Meco (~0) | | |
-| 2 (23-11) | P10 | `https://www.trazzo360.es/reforma-pisos/meco/` | Meco (~0) | | |
-| 2 (23-11) | P11 | `https://www.trazzo360.es/locales-comerciales/meco/` | Meco (~0) | | |
+| 2 (23-11) | P2 | `https://www.trazzo360.es/reformas-integrales/azuqueca-de-henares/` | Azuqueca de Henares (40) | 23-11 23:49:17 | Pendiente: día 3 el 26-11. Estado previo no anotado |
+| 2 (23-11) | P3 | `https://www.trazzo360.es/reforma-banos/azuqueca-de-henares/` | Azuqueca de Henares (40) | 23-11 23:50:40 | Pendiente: día 3 el 26-11. Estado previo no anotado |
+| 2 (23-11) | P4 | `https://www.trazzo360.es/reforma-cocinas/azuqueca-de-henares/` | Azuqueca de Henares (40) | 23-11 23:51:28 | Pendiente: día 3 el 26-11. Estado previo no anotado |
+| 2 (23-11) | P5 | `https://www.trazzo360.es/reforma-pisos/azuqueca-de-henares/` | Azuqueca de Henares (40) | 23-11 23:52:17 | Pendiente: día 3 el 26-11. Estado previo no anotado |
+| 2 (23-11) | P6 | `https://www.trazzo360.es/locales-comerciales/azuqueca-de-henares/` | Azuqueca de Henares (40) | 23-11, sin hora anotada | Sin confirmar si se envió. Si no, es lo primero del 24-11 |
+| 2 (23-11) | P7 | `https://www.trazzo360.es/reformas-integrales/meco/` | Meco (~0) | 23-11 23:53:06 | Pendiente: día 3 el 26-11. Estado previo no anotado |
+| 2 (23-11) | P8 | `https://www.trazzo360.es/reforma-banos/meco/` | Meco (~0) | 23-11 23:53:45 | Pendiente: día 3 el 26-11. Estado previo no anotado |
+| 2 (23-11) | P9 | `https://www.trazzo360.es/reforma-cocinas/meco/` | Meco (~0) | 23-11 23:54:33 | Pendiente: día 3 el 26-11. Estado previo no anotado |
+| 2 (23-11) | P10 | `https://www.trazzo360.es/reforma-pisos/meco/` | Meco (~0) | 23-11 23:55:17 | Pendiente: día 3 el 26-11. Estado previo no anotado |
+| 2 (23-11) | P11 | `https://www.trazzo360.es/locales-comerciales/meco/` | Meco (~0) | 23-11 23:56:00 | Pendiente: día 3 el 26-11. Estado previo no anotado |
 | 3 (24-11) | P12 | `https://www.trazzo360.es/comunidades-vecinos/meco/` | Meco (~0) | | |
 | 3 (24-11) | P13 | `https://www.trazzo360.es/reformas-integrales/camarma-de-esteruelas/` | Camarma de Esteruelas (~0) | | |
 | 3 (24-11) | P14 | `https://www.trazzo360.es/reforma-banos/camarma-de-esteruelas/` | Camarma de Esteruelas (~0) | | |
@@ -649,6 +649,20 @@ Se aplica solo si la lectura del día 21 (22-11) da la primera fila de la tabla 
 **M1: miniprueba de rastreo (aprobada por el titular el 22-11).** No es una combinada pendiente: está indexada desde el 14-09 y no se ha vuelto a rastrear. Se solicita para ver si un rastreo nuevo le devuelve las consultas de reforma integral que desde el 01-11 se lleva `/zonas/san-fernando-de-henares/`. Control: `/reformas-integrales/coslada/`, que **no se solicita**. Va la última de la tanda: si se agota el cupo, pasa al día siguiente. Se mide en Rendimiento (consultas de la combinada y de la zona, con rango desde el 24-11) a las 2 y 3 semanas: 08-12 y 15-12. Se compara con la combinada de Coslada en las mismas fechas.
 
 **22-11, más tarde:** las fechas de lectura de M1 se reajustan en el [plan de la fase 2](./2026-11-22-plan-fase-2.md) a los domingos de revisión, 13-12 y 20-12, para tener más datos y hacerlo en la revisión semanal. Las consultas se miden con rango personalizado desde el 13-09-2026.
+
+## Tanda 2 (23-11-2026)
+
+**Qué se hizo.** Se solicitó la indexación de P2 a P11: las 5 de Azuqueca de Henares y las 5 de Meco. La hora de cada solicitud está en la tabla del apartado anterior, de 23:49:17 a 23:56:00.
+
+**Aviso de cupo.** Search Console indicó que se había superado la cuota de solicitudes y pidió volver a intentarlo el 24-11. No se anotó qué URL lo provocó. P6 (`/locales-comerciales/azuqueca-de-henares/`) es la única sin hora: no se puede afirmar si se llegó a enviar. Como P7 a P11 tienen hora, lo más probable es que P6 fallara en un intento sin registrar y que el aviso llegara después, pero con lo anotado no se puede afirmar.
+
+**Lo que falta.** El estado de cada URL antes de solicitar (paso 2 del plan) no se anotó para ninguna de las diez. No hay línea base de «Descubierta», «No reconocida» o «ya indexada» para esta tanda.
+
+**Qué se puede recuperar y qué no.**
+- Se puede recuperar en parte: en la inspección del 26-11 el último rastreo de cada URL dirá si Google la visitó después de la solicitud.
+- No se puede recuperar: en qué estado estaba cada URL antes de pulsar «Solicitar indexación». Por eso la lectura de la tanda 2 no podrá separar lo que hizo la solicitud de lo que habría pasado sin ella.
+
+**Siguiente paso.** El 24-11 se empieza por P6 si no se envió, según el plan (antes que la tanda 3). Después, tanda 3 con M1, anotando el estado de cada URL antes de solicitarla.
 
 ## Conclusiones
 

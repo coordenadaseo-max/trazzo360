@@ -42,8 +42,8 @@ Todo lo que pueda afectar a Google: commits en la web, solicitudes de indexació
 | | Solicitud de indexación de las 4 rastreadas sin indexar | Search Console | Que se vuelvan a rastrear | Inspección de URL | 04-11: las 4 indexadas (R1 antes de la solicitud masiva, R2 a R4 el 01-11). 08-11: siguen indexadas. 15-11: siguen indexadas, mismas fechas de rastreo. 22-11: siguen indexadas; R1 vuelve a rastrearse el 16-11 sin solicitud |
 | 2026-11-22 | Tanda 1 de solicitudes de indexación: C7, C8, C9, C5, C6, C1, C2, C3, C4 y P1, entre las 20:41 y las 20:51. Sin aviso de cupo. A6 no se solicita: al volver a inspeccionarla sale indexada | Search Console | Que se rastreen e indexen en minutos u horas, como el grupo A | Inspección de URL, días 3 (25-11), 7 (29-11), 14 (06-12) y 21 (13-12) | 25-11 (día 3): 10 de 10 indexadas. C8 y C5 con último rastreo del 25-11, sin solicitud nueva. Ver «Día 3 de la tanda 1» |
 | 2026-11-23 | Tanda 2 de solicitudes de indexación: P2 a P5 y P7 a P11, entre las 23:49:17 y las 23:56:00. Aviso de cupo al terminar. P6 sin solicitud anotada | Search Console | Que se rastreen e indexen en minutos u horas, como la tanda 1 | Inspección de URL, día 3 (26-11) y revisiones de los domingos | 25-11: P6 indexada, rastreada el 23-11 a las 23:54:48, probablemente sin solicitud. Ver «Tanda 2» e hipótesis «Arrastre». El resto, el 26-11 |
-| 2026-11-24 | Tanda 3, primera parte: P12 (17:29:33) y P13 (17:30:46). Aviso de cupo después de P13 | Search Console | Igual que las tandas anteriores | Inspección de URL, día 3 (27-11) y revisiones de los domingos | |
-| 2026-11-25 | Tanda 3, segunda parte: P17 (15:59:41), P14 (17:17:18), P15 (17:19:29), P16 (17:20:41) y M1 (hora no anotada). P18 no se solicita: ya estaba indexada, rastreada el 24-11 a las 20:35:07 sin solicitud | Search Console | Tandas: igual que las anteriores. M1: un rastreo nuevo de la combinada de San Fernando | Inspección de URL el 27-11 (día 2 para estas) y revisiones de los domingos. M1: lecturas del 13-12 y el 20-12 | |
+| 2026-11-24 | Tanda 3, primera parte: P12 (17:29:33) y P13 (17:30:46). Aviso de cupo después de P13 | Search Console | Igual que las tandas anteriores | Inspección de URL, día 3 (27-11) y revisiones de los domingos | 27-11: P12 y P13 indexadas (P12 rastreada 1,5 min después; P13, el 25-11 11:33:48). Ver «Día 3 de la tanda 3 y M1» |
+| 2026-11-25 | Tanda 3, segunda parte: P17 (15:59:41), P14 (17:17:18), P15 (17:19:29), P16 (17:20:41) y M1 (hora no anotada). P18 no se solicita: ya estaba indexada, rastreada el 24-11 a las 20:35:07 sin solicitud | Search Console | Tandas: igual que las anteriores. M1: un rastreo nuevo de la combinada de San Fernando | Inspección de URL el 27-11 (día 2 para estas) y revisiones de los domingos. M1: lecturas del 13-12 y el 20-12 | 27-11: P14 a P17 indexadas, rastreadas entre 3 min y 6 h después (P17, a la hora de su solicitud). P18 sigue igual. M1 sin rastrear: último rastreo 14-09. Ver «Día 3 de la tanda 3 y M1» |
 | 2026-11-01 | Solicitud de indexación de `/zonas/coslada/`, `/zonas/meco/` y `/contacto/` (las 3 rastreadas sin indexar que faltaban; `/servicios/reforma-banos/` se solicitó hacia el 27-10 y ya está indexada) | Search Console | Que se rastreen en pocos días y pasen a indexadas, como `/servicios/reforma-banos/`. Si no ocurre en 14 días, el problema no es el rastreo | Inspección de URL, días 3, 7, 14 y 21 | 04-11: las 3 indexadas, con la propia URL como canónica de Google. 22-11: siguen indexadas, mismas fechas de rastreo |
 
 ## Mediciones
@@ -233,6 +233,8 @@ Sin solicitud, en la fase 1 no entró ninguna combinada en 21 días (control: 0 
 - Puede ser una coincidencia: Google podía llegar a esas URL por el sitemap o por otra página en ese mismo momento.
 
 **Cómo comprobarlo sin coste.** En la próxima inspección de P6 (26-11) y de P18 (27-11), anotar la «Página de referencia» del apartado de detección. Si aparecen P5 y P12, la hipótesis gana apoyo. No es una prueba, porque Search Console muestra una página de referencia y no necesariamente la que provocó el rastreo.
+
+**27-11.** P18 cita a P12 como página de referencia: la señal buscada. Pero P12 cita a P18, que se rastreó después, así que la referencia no indica qué provocó el rastreo. Algo de apoyo, nada concluyente. Detalle en «Día 3 de la tanda 3 y M1».
 
 **Para qué serviría.** Si se confirma, en páginas nuevas bastaría con solicitar las que más enlazan para que Google llegue a sus vecinas, y se gastaría menos cupo. **Decisión de momento: nada que cambiar en la web.** Se observa.
 
@@ -663,14 +665,14 @@ Se aplica solo si la lectura del día 21 (22-11) da la primera fila de la tabla 
 | 2 (23-11) | P9 | `https://www.trazzo360.es/reforma-cocinas/meco/` | Meco (~0) | 23-11 23:54:33 | Pendiente: día 3 el 26-11. Estado previo no anotado |
 | 2 (23-11) | P10 | `https://www.trazzo360.es/reforma-pisos/meco/` | Meco (~0) | 23-11 23:55:17 | Pendiente: día 3 el 26-11. Estado previo no anotado |
 | 2 (23-11) | P11 | `https://www.trazzo360.es/locales-comerciales/meco/` | Meco (~0) | 23-11 23:56:00 | Pendiente: día 3 el 26-11. Estado previo no anotado |
-| 3 (24-11) | P12 | `https://www.trazzo360.es/comunidades-vecinos/meco/` | Meco (~0) | 24-11 17:29:33 | Estado previo: No reconocida. Pendiente: día 3 el 27-11 |
-| 3 (24-11) | P13 | `https://www.trazzo360.es/reformas-integrales/camarma-de-esteruelas/` | Camarma de Esteruelas (~0) | 24-11 17:30:46 | Estado previo: Descubierta. Pendiente: día 3 el 27-11 |
-| 3 (24-11) | P14 | `https://www.trazzo360.es/reforma-banos/camarma-de-esteruelas/` | Camarma de Esteruelas (~0) | 25-11 17:17:18 | Estado previo: No reconocida. Pendiente: día 2 el 27-11 |
-| 3 (24-11) | P15 | `https://www.trazzo360.es/reforma-cocinas/camarma-de-esteruelas/` | Camarma de Esteruelas (~0) | 25-11 17:19:29 | Estado previo: No reconocida. Pendiente: día 2 el 27-11 |
-| 3 (24-11) | P16 | `https://www.trazzo360.es/reforma-pisos/camarma-de-esteruelas/` | Camarma de Esteruelas (~0) | 25-11 17:20:41 | Estado previo: No reconocida. Pendiente: día 2 el 27-11 |
-| 3 (24-11) | P17 | `https://www.trazzo360.es/locales-comerciales/camarma-de-esteruelas/` | Camarma de Esteruelas (~0) | 25-11 15:59:41, hora anotada sin confirmar | Estado previo: No reconocida. Pendiente: día 2 el 27-11 |
-| 3 (24-11) | P18 | `https://www.trazzo360.es/comunidades-vecinos/camarma-de-esteruelas/` | Camarma de Esteruelas (~0) | No se solicita: ya indexada | I (24-11 20:35:07), sin solicitud. Página de referencia: mirar el 27-11 |
-| 3 (24-11) | M1 | `https://www.trazzo360.es/reformas-integrales/san-fernando-de-henares/` | San Fernando de Henares (220) | Tanda 3, hora no anotada | Estado previo: I (14-09 07:42:29). Control: 27-11 (si el último rastreo cambia). Lecturas: 13-12 y 20-12 |
+| 3 (24-11) | P12 | `https://www.trazzo360.es/comunidades-vecinos/meco/` | Meco (~0) | 24-11 17:29:33 | Estado previo: No reconocida. 27-11: I (24-11 17:31:02) |
+| 3 (24-11) | P13 | `https://www.trazzo360.es/reformas-integrales/camarma-de-esteruelas/` | Camarma de Esteruelas (~0) | 24-11 17:30:46 | Estado previo: Descubierta. 27-11: I (25-11 11:33:48) |
+| 3 (24-11) | P14 | `https://www.trazzo360.es/reforma-banos/camarma-de-esteruelas/` | Camarma de Esteruelas (~0) | 25-11 17:17:18 | Estado previo: No reconocida. 27-11: I (25-11 17:20:00) |
+| 3 (24-11) | P15 | `https://www.trazzo360.es/reforma-cocinas/camarma-de-esteruelas/` | Camarma de Esteruelas (~0) | 25-11 17:19:29 | Estado previo: No reconocida. 27-11: I (25-11 23:06:48) |
+| 3 (24-11) | P16 | `https://www.trazzo360.es/reforma-pisos/camarma-de-esteruelas/` | Camarma de Esteruelas (~0) | 25-11 17:20:41 | Estado previo: No reconocida. 27-11: I (25-11 19:34:08) |
+| 3 (24-11) | P17 | `https://www.trazzo360.es/locales-comerciales/camarma-de-esteruelas/` | Camarma de Esteruelas (~0) | 25-11 15:59:41 (confirmada el 27-11 por el rastreo) | Estado previo: No reconocida. 27-11: I (25-11 15:59:02) |
+| 3 (24-11) | P18 | `https://www.trazzo360.es/comunidades-vecinos/camarma-de-esteruelas/` | Camarma de Esteruelas (~0) | No se solicita: ya indexada | I (24-11 20:35:07), sin solicitud. 27-11: sin cambio; página de referencia P12 |
+| 3 (24-11) | M1 | `https://www.trazzo360.es/reformas-integrales/san-fernando-de-henares/` | San Fernando de Henares (220) | Tanda 3, hora no anotada | Estado previo: I (14-09 07:42:29). 27-11: sin rastreo nuevo (14-09). Día 7: 02-12, segunda solicitud si sigue igual. Lecturas: 13-12 y 20-12 |
 
 **M1: miniprueba de rastreo (aprobada por el titular el 22-11).** No es una combinada pendiente: está indexada desde el 14-09 y no se ha vuelto a rastrear. Se solicita para ver si un rastreo nuevo le devuelve las consultas de reforma integral que desde el 01-11 se lleva `/zonas/san-fernando-de-henares/`. Control: `/reformas-integrales/coslada/`, que **no se solicita**. Va la última de la tanda: si se agota el cupo, pasa al día siguiente. Se mide en Rendimiento (consultas de la combinada y de la zona, con rango desde el 24-11) a las 2 y 3 semanas: 08-12 y 15-12. Se compara con la combinada de Coslada en las mismas fechas.
 
@@ -746,6 +748,94 @@ Lectura:
 - **26-11:** inspeccionar P2 a P5 y P7 a P11 (estado y último rastreo). En P6, anotar la «Página de referencia».
 - **27-11:** inspeccionar P12 a P17, M1 y P18. En P18, anotar la «Página de referencia».
 - **29-11:** revisión semanal y comparación de consultas de Coslada.
+
+## Día 3 de la tanda 2 (26-11-2026)
+
+Inspección de URL por el titular, sin solicitar nada. Estado y último rastreo de cada una. El estado previo a la solicitud no se anotó en la tanda, así que el rastreo posterior a la hora de solicitud es lo que confirma que la solicitud funcionó.
+
+| # | URL | Solicitud | Estado | Último rastreo |
+|---|---|---|---|---|
+| P2 | `/reformas-integrales/azuqueca-de-henares/` | 23-11 23:49:17 | Indexada | 25-11 13:56:38 |
+| P3 | `/reforma-banos/azuqueca-de-henares/` | 23-11 23:50:40 | Indexada | 23-11 23:52:26 |
+| P4 | `/reforma-cocinas/azuqueca-de-henares/` | 23-11 23:51:28 | Indexada | 23-11 23:54:47 |
+| P5 | `/reforma-pisos/azuqueca-de-henares/` | 23-11 23:52:17 | Indexada | 23-11 23:54:47 |
+| P6 | `/locales-comerciales/azuqueca-de-henares/` | Sin solicitud anotada | Indexada | 23-11 23:54:48 |
+| P7 | `/reformas-integrales/meco/` | 23-11 23:53:06 | Indexada | 25-11 19:37:08 |
+| P8 | `/reforma-banos/meco/` | 23-11 23:53:45 | Indexada | 23-11 23:58:21 |
+| P9 | `/reforma-cocinas/meco/` | 23-11 23:54:33 | Indexada | 23-11 23:58:21 |
+| P10 | `/reforma-pisos/meco/` | 23-11 23:55:17 | Indexada | 23-11 23:58:21 |
+| P11 | `/locales-comerciales/meco/` | 23-11 23:56:00 | Indexada | 23-11 23:59:20 |
+
+**Resultado: 10 de 10 indexadas** (P2 a P11, incluida P6, que ya estaba indexada el 25-11). Las 9 solicitadas están indexadas el día 3.
+
+**Página de referencia de P6:** no detectada. Search Console no muestra ninguna página en el apartado de detección. Ni P5 ni P12 aparecen, así que hoy la hipótesis «Arrastre» no gana apoyo. Tampoco queda descartada: el plan ya advierte que la referencia puede no mostrarse aunque exista.
+
+Lectura:
+
+- **Todas tienen un rastreo posterior a su solicitud**, entre 2 y 6 minutos después en la mayoría de los casos. P2 y P7 muestran como último rastreo el 25-11, así que sus rastreos del 23-11 ya no se ven.
+- **Tres coincidencias de hora exacta.** P4 y P5 comparten 23:54:47, y P8, P9 y P10 comparten 23:58:21. P6 se rastreó a las 23:54:48, un segundo después de P4 y P5. Puede ser un rastreo por lotes de Google o un error al copiar. Esto pesa en la hipótesis «Arrastre»: P6 se rastreó en el mismo lote que P4 y P5, dos solicitudes de la misma tanda, y no hay referencia que señale a P5. Se mira en la revisión del 29-11.
+- **Ninguna ha pasado a «Rastreada: actualmente sin indexar»**, ni a «Descubierta».
+
+**Predicciones.** La predicción 2 («al menos 15 de las 17 de las tandas 2 y 3 indexadas el día 3», 75 %) sigue abierta. Hoy hay 11 de 17 confirmadas: las 10 de la tanda 2 y P18. Faltan P12 a P17, y para llegar a 15 hacen falta 4 de esas 6 indexadas el 27-11.
+
+**Recuento a 26-11.** Combinadas indexadas y confirmadas: 42 de 48. Quedan 6 por confirmar: P12 a P17 (27-11).
+
+**Siguiente paso.**
+
+- **27-11:** inspeccionar P12 a P17, M1 y P18 (P18: anotar la «Página de referencia»).
+- **29-11:** revisión semanal, comparación de consultas de Coslada, y mirar las coincidencias de hora de hoy. Repetir la inspección de P6 y anotar su página de referencia si aparece.
+
+## Día 3 de la tanda 3 y M1 (27-11-2026)
+
+Inspección de URL por el titular, sin solicitar nada. Para P12 y P13 es el día 3; para P14 a P17 y M1, el día 2. Esta vez se anotó la «Página de referencia» de todas.
+
+| # | URL | Solicitud | Estado | Último rastreo | Desfase | Página de referencia |
+|---|---|---|---|---|---|---|
+| P12 | `/comunidades-vecinos/meco/` | 24-11 17:29:33 | Indexada | 24-11 17:31:02 | 1,5 min | P18 `/comunidades-vecinos/camarma-de-esteruelas/` |
+| P13 | `/reformas-integrales/camarma-de-esteruelas/` | 24-11 17:30:46 | Indexada | 25-11 11:33:48 | Unas 18 h | P18 `/comunidades-vecinos/camarma-de-esteruelas/` |
+| P14 | `/reforma-banos/camarma-de-esteruelas/` | 25-11 17:17:18 | Indexada | 25-11 17:20:00 | 3 min | C6 `/reforma-banos/alcala-de-henares/` |
+| P15 | `/reforma-cocinas/camarma-de-esteruelas/` | 25-11 17:19:29 | Indexada | 25-11 23:06:48 | Unas 6 h | P13 `/reformas-integrales/camarma-de-esteruelas/` y C2 `/reforma-cocinas/torrejon-de-ardoz/` |
+| P16 | `/reforma-pisos/camarma-de-esteruelas/` | 25-11 17:20:41 | Indexada | 25-11 19:34:08 | Unas 2 h | P13 `/reformas-integrales/camarma-de-esteruelas/` y C3 `/reforma-pisos/torrejon-de-ardoz/` |
+| P17 | `/locales-comerciales/camarma-de-esteruelas/` | 25-11 15:59:41 | Indexada | 25-11 15:59:02 | 39 s **antes** | P18 `/comunidades-vecinos/camarma-de-esteruelas/` |
+| P18 | `/comunidades-vecinos/camarma-de-esteruelas/` | Sin solicitud | Indexada | 24-11 20:35:07 (sin cambio) | — | P12 `/comunidades-vecinos/meco/` |
+| M1 | `/reformas-integrales/san-fernando-de-henares/` | 25-11, hora no anotada | Indexada | **14-09 07:42:29 (sin cambio)** | — | `/comunidades-vecinos/san-fernando-de-henares/` |
+
+**Resultado: 7 de 7 indexadas** (P12 a P18). Las 6 solicitadas tienen un rastreo posterior a la solicitud, salvo el matiz de P17.
+
+Lectura:
+
+- **Los desfases son más largos que en las tandas 1 y 2.** Allí casi todo se rastreó en 2 a 6 minutos. Aquí, solo P12 y P14. P13, P15 y P16 muestran rastreos de 2 a 18 horas después. Igual que con P2, P7, C8 y C5, puede ser un segundo rastreo que tapa el primero o un primer rastreo que llegó tarde: sin inspecciones intermedias no se distingue. Las cuatro están indexadas, así que no cambia la lectura.
+- **P17: la duda del 25-11 queda resuelta.** El rastreo de las 15:59:02 solo encaja con una solicitud hecha a esa hora, así que las 15:59:41 no eran una errata: P17 se solicitó la primera del 25-11. Que el rastreo salga 39 segundos antes de la hora anotada se explica porque lo que se apunta es la confirmación, que llega después de la prueba de la URL publicada (uno o dos minutos). Es una explicación probable, no comprobada.
+- **M1 no se ha rastreado.** Las otras 5 solicitudes del 25-11 se rastrearon en horas. M1 sigue con el rastreo del 14-09. Dos explicaciones posibles: la solicitud no llegó a completarse (la hora no se anotó, así que no hay confirmación), o Google no tiene prisa en volver a rastrear una página ya indexada que no ha cambiado. Hoy no se puede distinguir.
+
+**M1, qué se hace.** Lo marca la regla del plan: el día 7 (02-12) se vuelve a inspeccionar y, si el último rastreo sigue siendo el 14-09, se solicita una segunda vez, **anotando la hora y que apareció «Se ha solicitado la indexación»**. El domingo 29-11 se inspecciona en la revisión semanal, como estaba previsto, pero no se solicita todavía. Si el rastreo tarda, las lecturas de M1 del 13-12 y el 20-12 tendrán menos días de efecto; la tabla de M1 del plan ya prevé alargar la lectura una semana si hace falta.
+
+### Páginas de referencia: qué dicen
+
+**Todas son enlaces reales.** Se comprobó en la build del 24-11 (`dist/`): cada página de referencia contiene un enlace a la URL que la cita. Hay dos tipos, los dos del bloque de enlaces de las combinadas:
+
+- **Mismo municipio, otro servicio** (`relatedServices` y enlaces del cuerpo): P13 → P15 y P16; P18 → P13 y P17.
+- **Mismo servicio, municipio vecino en el ring** (`getZoneRingNeighbors` en `src/data/zones.ts`): P12 ↔ P18 (Meco y Camarma), C6 → P14 (Alcalá), C2 → P15 y C3 → P16 (Torrejón).
+
+Ninguna referencia es un hub de zona, un hub de servicio ni el sitemap. Google cita siempre otra combinada.
+
+**Hipótesis «Arrastre».** Para P18 aparece P12, que es justo la señal que se buscaba: P12 se solicitó a las 17:29:33, se rastreó a las 17:31:02, y P18 se rastreó unas 3 horas después citándola. **Gana algo de apoyo, pero poco:**
+
+- P12 cita a su vez a P18, y P18 se rastreó **después** que P12. Es decir, Search Console muestra como referencia una página que enlaza, no la que provocó el rastreo. El plan ya lo advertía; ahora hay un caso que lo demuestra.
+- P6 no mostró referencia el 26-11. De los dos casos, uno apoya y otro no dice nada.
+
+La hipótesis sigue abierta. Lo que sí queda claro es que Google recorre los enlaces entre combinadas y los usa para conocer páginas: en Camarma conoce las 7 por otras combinadas.
+
+**M1:** su referencia es la combinada de comunidades de San Fernando. No dice nada sobre la miniprueba.
+
+**Predicciones.** La predicción 2 («al menos 15 de las 17 de las tandas 2 y 3 indexadas el día 3», 75 %) se cumple: **17 de 17**. Se marca formalmente al cerrar la fase.
+
+**Recuento a 27-11. Combinadas indexadas y confirmadas: 48 de 48.** El primer objetivo de la fase («que las 48 estén indexadas») se ha alcanzado. Falta que se mantengan hasta el 13-12 (predicción 3: ninguna pasa a «Rastreada: actualmente sin indexar»).
+
+**Siguiente paso.**
+
+- **29-11:** revisión semanal completa (las 27 de las tandas y M1), comparación de consultas de Coslada con rango desde el 13-09-2026, y repasar las coincidencias de hora (C3/C4, P4/P5/P6, P8/P9/P10). Repetir la inspección de P6 por si aparece su página de referencia.
+- **02-12 (día 7 de M1):** inspeccionar M1. Si el último rastreo sigue siendo el 14-09, segunda solicitud con hora y confirmación anotadas.
 
 ## Conclusiones
 

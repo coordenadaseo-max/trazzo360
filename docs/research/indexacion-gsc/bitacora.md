@@ -40,12 +40,12 @@ Todo lo que pueda afectar a Google: commits en la web, solicitudes de indexació
 | 2026-10-27 | Las migas de los 6 hubs de servicio dejan de enlazar a `/servicios/` (404); corregidos 16 anchors «en en» en los hubs de comunidades y locales | Commit `1fdf69e`, publicado en Vercel | Que `/servicios/` deje de aparecer como 404 en el informe de páginas. No se espera efecto en la indexación de las combinadas | Indexación → Páginas, motivo «No se ha encontrado (404)» | 08-11: el informe de páginas no tiene motivo 404 (tampoco lo tenía el 01-11) y en estadísticas de rastreo los 404 siguen en <1 %. Sin cambio medible |
 | 2026-11-01 | Solicitud de indexación del grupo A: 6 de las 8 combinadas enviadas entre las 14:32 y las 14:44 (A1 a A6). A7 (`/reforma-banos/coslada/`) y A8 (`/reforma-cocinas/coslada/`) no se pudieron enviar: cuota diaria superada. Solicitadas el 03-11 (A7 a las 17:55, A8 a las 17:58) | Search Console | Que las 8 tengan fecha de rastreo antes que las de control | Inspección de URL, días 3, 7, 14 y 21 desde la solicitud de cada una | 04-11: las 8 indexadas. Ver «Lectura del día 3». 08-11: las 8 siguen indexadas, sin rastreo nuevo. Ver «Lectura del día 7». 15-11: las 8 siguen indexadas, sin rastreo nuevo y con la propia URL como canónica de Google. Ver «Lectura del día 14». 22-11: 8 de 8 indexadas; A2 vuelve a rastrearse el 15-11 sin solicitud; A6 sale primero como «Google no reconoce esta URL» y, al volver a inspeccionarla, como indexada. Ver «Lectura del día 21» |
 | | Solicitud de indexación de las 4 rastreadas sin indexar | Search Console | Que se vuelvan a rastrear | Inspección de URL | 04-11: las 4 indexadas (R1 antes de la solicitud masiva, R2 a R4 el 01-11). 08-11: siguen indexadas. 15-11: siguen indexadas, mismas fechas de rastreo. 22-11: siguen indexadas; R1 vuelve a rastrearse el 16-11 sin solicitud |
-| 2026-11-22 | Tanda 1 de solicitudes de indexación: C7, C8, C9, C5, C6, C1, C2, C3, C4 y P1, entre las 20:41 y las 20:51. Sin aviso de cupo. A6 no se solicita: al volver a inspeccionarla sale indexada | Search Console | Que se rastreen e indexen en minutos u horas, como el grupo A | Inspección de URL, días 3 (25-11), 7 (29-11), 14 (06-12) y 21 (13-12) | 25-11 (día 3): 10 de 10 indexadas. C8 y C5 con último rastreo del 25-11, sin solicitud nueva. Ver «Día 3 de la tanda 1» |
-| 2026-11-23 | Tanda 2 de solicitudes de indexación: P2 a P5 y P7 a P11, entre las 23:49:17 y las 23:56:00. Aviso de cupo al terminar. P6 sin solicitud anotada | Search Console | Que se rastreen e indexen en minutos u horas, como la tanda 1 | Inspección de URL, día 3 (26-11) y revisiones de los domingos | 25-11: P6 indexada, rastreada el 23-11 a las 23:54:48, probablemente sin solicitud. Ver «Tanda 2» e hipótesis «Arrastre». El resto, el 26-11 |
-| 2026-11-24 | Tanda 3, primera parte: P12 (17:29:33) y P13 (17:30:46). Aviso de cupo después de P13 | Search Console | Igual que las tandas anteriores | Inspección de URL, día 3 (27-11) y revisiones de los domingos | 27-11: P12 y P13 indexadas (P12 rastreada 1,5 min después; P13, el 25-11 11:33:48). Ver «Día 3 de la tanda 3 y M1» |
-| 2026-11-25 | Tanda 3, segunda parte: P17 (15:59:41), P14 (17:17:18), P15 (17:19:29), P16 (17:20:41) y M1 (hora no anotada). P18 no se solicita: ya estaba indexada, rastreada el 24-11 a las 20:35:07 sin solicitud | Search Console | Tandas: igual que las anteriores. M1: un rastreo nuevo de la combinada de San Fernando | Inspección de URL el 27-11 (día 2 para estas) y revisiones de los domingos. M1: lecturas del 13-12 y el 20-12 | 27-11: P14 a P17 indexadas, rastreadas entre 3 min y 6 h después (P17, a la hora de su solicitud). P18 sigue igual. M1 sin rastrear: último rastreo 14-09. Ver «Día 3 de la tanda 3 y M1». 03-12: M1 sigue con el rastreo del 14-09; segunda solicitud (fila del 03-12) |
-| 2026-12-03 | Segunda solicitud de indexación de M1 (`/reformas-integrales/san-fernando-de-henares/`), un día después de lo previsto (02-12). A las 12:43:35 se hizo la prueba de URL publicada («La página se puede indexar»). Hora del aviso de solicitud no anotada | Search Console | Un rastreo nuevo de la combinada de San Fernando | Inspección de URL el 06-12. Consultas el 13-12 y en la lectura final de M1 | 03-12: **rastreada el 03-12 a las 12:46:45**, la primera visita desde el 14-09. Ver «M1: segunda solicitud» |
-| 2026-12-03 | Solicitud de indexación de `/locales-comerciales/san-fernando-de-henares/`, que había salido del índice. Estado previo: «Rastreada: actualmente sin indexar», último rastreo 14-09 07:35:05, canónica de Google la propia URL. Hora del aviso: _pendiente de anotar_ | Search Console | Que se rastree y vuelva al índice, como las 4 rastreadas sin indexar de la fase 1 | Inspección de URL el 06-12 | |
+| 2026-11-22 | Tanda 1 de solicitudes de indexación: C7, C8, C9, C5, C6, C1, C2, C3, C4 y P1, entre las 20:41 y las 20:51. Sin aviso de cupo. A6 no se solicita: al volver a inspeccionarla sale indexada | Search Console | Que se rastreen e indexen en minutos u horas, como el grupo A | Inspección de URL, días 3 (25-11), 7 (29-11), 14 (06-12) y 21 (13-12) | 25-11 (día 3): 10 de 10 indexadas. C8 y C5 con último rastreo del 25-11, sin solicitud nueva. Ver «Día 3 de la tanda 1». 06-12 (día 14): 10 de 10 indexadas. C7, C6, C1, C2, C3 y C4 tienen un segundo rastreo sin solicitud, entre el 25-11 18:31 y el 26-11 03:16. Ver «Revisión del 06-12» |
+| 2026-11-23 | Tanda 2 de solicitudes de indexación: P2 a P5 y P7 a P11, entre las 23:49:17 y las 23:56:00. Aviso de cupo al terminar. P6 sin solicitud anotada | Search Console | Que se rastreen e indexen en minutos u horas, como la tanda 1 | Inspección de URL, día 3 (26-11) y revisiones de los domingos | 25-11: P6 indexada, rastreada el 23-11 a las 23:54:48, probablemente sin solicitud. Ver «Tanda 2» e hipótesis «Arrastre». 26-11 (día 3): 10 de 10 indexadas. Ver «Día 3 de la tanda 2». 06-12 (día 13): siguen indexadas, sin rastreos nuevos |
+| 2026-11-24 | Tanda 3, primera parte: P12 (17:29:33) y P13 (17:30:46). Aviso de cupo después de P13 | Search Console | Igual que las tandas anteriores | Inspección de URL, día 3 (27-11) y revisiones de los domingos | 27-11: P12 y P13 indexadas (P12 rastreada 1,5 min después; P13, el 25-11 11:33:48). Ver «Día 3 de la tanda 3 y M1». 06-12: siguen indexadas, sin rastreos nuevos |
+| 2026-11-25 | Tanda 3, segunda parte: P17 (15:59:41), P14 (17:17:18), P15 (17:19:29), P16 (17:20:41) y M1 (hora no anotada). P18 no se solicita: ya estaba indexada, rastreada el 24-11 a las 20:35:07 sin solicitud | Search Console | Tandas: igual que las anteriores. M1: un rastreo nuevo de la combinada de San Fernando | Inspección de URL el 27-11 (día 2 para estas) y revisiones de los domingos. M1: lecturas del 13-12 y el 20-12 | 27-11: P14 a P17 indexadas, rastreadas entre 3 min y 6 h después (P17, a la hora de su solicitud). P18 sigue igual. M1 sin rastrear: último rastreo 14-09. Ver «Día 3 de la tanda 3 y M1». 03-12: M1 sigue con el rastreo del 14-09; segunda solicitud (fila del 03-12). 06-12: P14 a P18 siguen indexadas, sin rastreos nuevos |
+| 2026-12-03 | Segunda solicitud de indexación de M1 (`/reformas-integrales/san-fernando-de-henares/`), un día después de lo previsto (02-12). A las 12:43:35 se hizo la prueba de URL publicada («La página se puede indexar»). Hora del aviso de solicitud no anotada | Search Console | Un rastreo nuevo de la combinada de San Fernando | Inspección de URL el 06-12. Consultas el 13-12 y en la lectura final de M1 | 03-12: **rastreada el 03-12 a las 12:46:45**, la primera visita desde el 14-09. Ver «M1: segunda solicitud». 06-12: sigue indexada, con el mismo último rastreo |
+| 2026-12-03 | Solicitud de indexación de `/locales-comerciales/san-fernando-de-henares/`, que había salido del índice. Estado previo: «Rastreada: actualmente sin indexar», último rastreo 14-09 07:35:05, canónica de Google la propia URL. Hora del aviso: no anotada; el rastreo de las 13:53:25 confirma que la solicitud se hizo | Search Console | Que se rastree y vuelva al índice, como las 4 rastreadas sin indexar de la fase 1 | Inspección de URL el 06-12 | 06-12: **indexada**, rastreada el 03-12 a las 13:53:25. Vuelve al índice. Ver «Revisión del 06-12» |
 | 2026-11-01 | Solicitud de indexación de `/zonas/coslada/`, `/zonas/meco/` y `/contacto/` (las 3 rastreadas sin indexar que faltaban; `/servicios/reforma-banos/` se solicitó hacia el 27-10 y ya está indexada) | Search Console | Que se rastreen en pocos días y pasen a indexadas, como `/servicios/reforma-banos/`. Si no ocurre en 14 días, el problema no es el rastreo | Inspección de URL, días 3, 7, 14 y 21 | 04-11: las 3 indexadas, con la propia URL como canónica de Google. 22-11: siguen indexadas, mismas fechas de rastreo |
 
 ## Mediciones
@@ -60,6 +60,7 @@ Una fila por fecha. Mismos informes y filtros cada vez.
 | 2026-11-08 | 31 | 45 | 35 | 4 | <1 % de las respuestas | 210 | 103 ms | Todo en verde | Día 7. El informe de páginas da exactamente las mismas cifras que el 23-10 (noindex 3, redirección 2, robots.txt 1, descubiertas 35, rastreadas 4): todavía no recoge las 12 indexaciones que la Inspección de URL confirma desde el 04-11. Se mantienen las cifras estimadas del día 3. «Última actualización» del informe: 23-10-2026. Es la misma foto que el 23-10, sin refrescar desde entonces, y lo mismo vale para la fila del 01-11 |
 | 2026-11-15 | 43 | 33 | 27 | 0 | <1 % de las respuestas | 212 | 103 ms | Todo en verde | Día 14. Informe de páginas actualizado el 09-11-2026, el primero desde el 23-10. Ya recoge las 12 indexaciones: indexadas 31 → 43, descubiertas 35 → 27, rastreadas sin indexar 4 → 0. Motivos: noindex 3, redirección 2, robots.txt 1, descubiertas 27, rastreadas sin indexar 0. Coincide exactamente con la estimación del 04-11, que queda confirmada |
 | 2026-11-22 | 43 | 33 | 27 | 0 | <1 % de las respuestas | 235 | 101 ms | Todo en verde | Día 21. Informe de páginas actualizado el 16-11-2026, con las mismas cifras que el 09-11 (noindex 3, redirección 2, robots.txt 1, descubiertas 27, rastreadas sin indexar 0). Sitemap leído el 18-11 |
+| 2026-12-06 | 69 | 7 | 0 | 1 | <1 % de las respuestas | 338 | 120 ms | Ningún problema en los dos hosts | Revisión del 06-12. Informe de páginas actualizado el 30-11, el mismo que el 03-12. Motivos: noindex 3, redirección 2, robots.txt 1, rastreada sin indexar 1 (`/locales-comerciales/san-fernando-de-henares/`, que por inspección ya ha vuelto al índice), descubiertas 0. Sitemap leído el 28-11. Detalle del rastreo debajo de la tabla |
 
 **Estadísticas de rastreo a 01-11-2026** (paso 3 del plan):
 
@@ -95,6 +96,22 @@ Una fila por fecha. Mismos informes y filtros cada vez.
 La parte de 301 sube de 8 % a 11 % sin que cambien los ejemplos. Por lo dicho debajo, no se lee como recuento, y la web solo emite 308 (comprobado el 08-11). Nada que corregir.
 
 Los desgloses no cuadran como acumulado: con solo 6 solicitudes nuevas, la parte de 200 no puede bajar de 99 % a 92 %, ni la de imagen de 23 % a 21 %. Los porcentajes no se leen como recuentos exactos y no se sacan conclusiones de sus variaciones pequeñas.
+
+**Estadísticas de rastreo a 06-12-2026** (revisión semanal; incluye lo aplazado del 29-11):
+
+- **Solicitudes totales:** 338, 103 más que el 22-11 en dos semanas. Las tres semanas anteriores sumaron 6, 2 y 23. Es el periodo de las tandas: cada solicitud de indexación trae su rastreo, a veces un segundo rastreo, y las CSS e imágenes de la página.
+- **Tiempo medio de respuesta:** 120 ms (101 ms el 22-11). Sube algo, pero sigue siendo bajo.
+- **Por host** (primera vez que se anota): `www.trazzo360.es` 313 solicitudes, `trazzo360.es` 25. Los dos con «Ningún problema».
+- **Por respuesta:** 92 % correcto (200), 7 % movido permanentemente (301), <1 % 404.
+- **Por finalidad:** 72 % actualización, 28 % detección.
+- **Por tipo de archivo** (primera vez que se anota): HTML 68 %, imagen 16 %, CSS 8 %, otro tipo 7 %, desconocido <1 %.
+- **Por tipo de Googlebot:** smartphones 41 %, otro tipo de agente 20 %, ordenador 18 %, imagen 16 %, carga de recursos de la página 6 %.
+
+Lectura:
+
+- **El 7 % de 301 encaja con el host sin `www`.** 25 de 338 son un 7,4 %. Lo más probable es que esos «301» sean las peticiones a `trazzo360.es`, que redirige a `www`. Refuerza lo anotado el 08-11: son redirecciones del dominio y no hay nada que corregir. No está comprobado; para confirmarlo habría que abrir los ejemplos del host `trazzo360.es`.
+- **«Otro tipo de agente» sube del 15 % al 20 %.** Probablemente sea la herramienta de inspección: la prueba de URL publicada descarga la página en directo y cuenta como solicitud. Sin comprobar.
+- **Aviso para el 13-12: la ventana de 90 días deja fuera el lanzamiento.** Este informe cubre los últimos 90 días. Hacia el 12-12 deja de incluir el 13-09, que tuvo unas 150 solicitudes. El total caerá de golpe sin que Google rastree menos. Para comparar, se mira el gráfico de solicitudes por día y no el total.
 
 **Sobre el 8 % de 301.** Comprobado el 08-11 con `curl`: la web no emite ningún 301. Las redirecciones de Vercel son 308 (`http://trazzo360.es/` → `https://trazzo360.es/` → `https://www.trazzo360.es/`, y `http://www.` → `https://www.`). Las URL sin barra final (`/reforma-pisos/coslada`, `/zonas/coslada`) responden 200 con canónica a la versión con barra, sin redirección. Lo más probable es que Search Console agrupe esos 308 como «movido permanentemente», pero no está confirmado.
 
@@ -209,6 +226,8 @@ Lectura (sin conclusión firme, la muestra es pequeña y todas las posiciones su
 
 **03-12.** Del 21-11 al 29-11 la combinada sigue sin ningún dato en Rendimiento: ninguna impresión desde el 01-11. La zona suma 41 impresiones en consultas de reforma integral en la semana. Esa es la línea base de M1. Ver «Revisión del 29-11, reconstruida el 03-12» y «M1: segunda solicitud».
 
+**06-12.** M1 sigue indexada, con el rastreo del 03-12. Todavía no hay datos de Rendimiento posteriores. La premisa que compartía con Coslada (las dos combinadas sin visita desde el 14-09) no se cumplía en Coslada, rastreada el 25-10. Ver «M1 pierde parte de su premisa» en «Revisión del 06-12».
+
 ### Coslada: la zona adelanta a la combinada de integrales (22-11-2026)
 
 **Observación.** En la semana del día 14 al 21, `/zonas/coslada/` suma más impresiones y en mejor posición que `/reformas-integrales/coslada/` en la consulta principal de la combinada («reformas integrales coslada»: unas 20 nuevas hacia la posición 55, frente a 15 hacia la 76). Pasa lo mismo en «empresa reformas integrales coslada» y en las dos consultas de pisos. Es lo contrario de lo que asigna `keyword-map.md`. Es justo el solapamiento que se buscaba en San Fernando, pero aparece aquí.
@@ -220,6 +239,8 @@ Lectura (sin conclusión firme, la muestra es pequeña y todas las posiciones su
 **25-11.** C1 quedó indexada con la tanda 1 (rastreo del 22-11 a las 20:55:45). Desde ahora las consultas de pisos de Coslada tienen una página propia que puede recogerlas. Se mira en la comparación del 29-11 (tercera fila de la tabla de Coslada del plan de la fase 2).
 
 **03-12 (comparación del 29-11, reconstruida).** Primera fila de la tabla de Coslada: la zona sigue por delante. En la semana del 21-11 al 29-11, «reformas integrales coslada» da casi las mismas impresiones a las dos páginas (23 la zona, 24 la combinada), pero la zona sale hacia la posición 46 y la combinada hacia la 78. La distancia crece: la semana anterior era ~55 frente a ~76. Siguiente paso según la tabla: no actuar y esperar a M1. La tercera fila (pisos y C1) queda sin leer: faltan las consultas de `/reforma-pisos/coslada/`. Detalle en «Revisión del 29-11, reconstruida el 03-12».
+
+**06-12.** Dos datos nuevos. La combinada de integrales no se rastreó por última vez el 14-09, sino el **25-10**, una semana antes que la zona (01-11). En Coslada, por tanto, un rastreo antiguo no explica que la zona la adelante. Además, en su primera semana C1 sale para las consultas de pisos hacia la posición 39, por delante de la zona (~67) y de la combinada de integrales (~85). Es la tercera fila de la tabla de Coslada: «lo esperado». Detalle en «Revisión del 06-12».
 
 ### Arrastre: ¿una combinada recién rastreada lleva a Google a las que enlaza? (25-11-2026)
 
@@ -241,6 +262,8 @@ Sin solicitud, en la fase 1 no entró ninguna combinada en 21 días (control: 0 
 **Cómo comprobarlo sin coste.** En la próxima inspección de P6 (26-11) y de P18 (27-11), anotar la «Página de referencia» del apartado de detección. Si aparecen P5 y P12, la hipótesis gana apoyo. No es una prueba, porque Search Console muestra una página de referencia y no necesariamente la que provocó el rastreo.
 
 **27-11.** P18 cita a P12 como página de referencia: la señal buscada. Pero P12 cita a P18, que se rastreó después, así que la referencia no indica qué provocó el rastreo. Algo de apoyo, nada concluyente. Detalle en «Día 3 de la tanda 3 y M1».
+
+**06-12.** P6 sigue sin página de referencia. Su hora de rastreo se confirma en una segunda lectura: se descargó a las 23:54:48, un segundo después que P4 y P5 (23:54:47), en el mismo lote. Encaja con que Google la descargara junto a las páginas solicitadas, pero no dice por qué. Sigue abierta.
 
 **Para qué serviría.** Si se confirma, en páginas nuevas bastaría con solicitar las que más enlazan para que Google llegue a sus vecinas, y se gastaría menos cupo. **Decisión de momento: nada que cambiar en la web.** Se observa.
 
@@ -286,6 +309,8 @@ Lectura:
 3. **Su contenido no se toca durante la fase.** La genera `src/pages/[servicio]/[barrio].astro`, la misma plantilla que M1, congelada hasta el cierre de M1. Si Google la vuelve a descartar después de solicitarla, la causa es el contenido o la demanda, y se estudia en la fase 3.
 
 **Efecto en las cuentas de la fase.** Las combinadas indexadas bajan a **47 de 48**. La predicción 3 («ninguna de las 27 pasa a rastreada sin indexar») no se ve afectada, porque se refiere a las de las tandas, pero queda anotado que la señal ha aparecido fuera de ellas.
+
+**06-12.** Indexada, rastreada el 03-12 a las 13:53:25. Vuelve al índice tras la solicitud, como las 4 rastreadas sin indexar de la fase 1. De las otras combinadas que llevaban sin visita desde el 14-09, ninguna ha salido del índice. Lo práctico queda resuelto. La causa no se sabe: si vuelve a salir, se estudia en la fase 3. Pendiente para el 13-12: su Rendimiento desde el 13-09, para saber si tenía impresiones antes de salir. Detalle en «Revisión del 06-12».
 
 ## Prueba controlada
 
@@ -987,6 +1012,169 @@ Día 8 desde la primera solicitud (25-11). Inspección del titular: **indexada, 
   - Estadísticas de rastreo, sitemaps, clics del sitio y los motivos de las 7 sin indexar.
 - **13-12:** lectura de las tandas, primera lectura de M1 y comparación de consultas.
 - **20-12:** cierre de las tandas. **27-12:** lectura final de M1 y cierre de la fase.
+
+## Revisión del 06-12-2026
+
+Revisión semanal: día 14 de la tanda 1, día 13 de la tanda 2 y día 12 de la tanda 3. Incluye lo aplazado del 29-11. Datos sacados por el titular el 06-12.
+
+**Qué falta.** El Rendimiento de `/locales-comerciales/san-fernando-de-henares/` desde el 13-09, para saber si tenía impresiones antes de salir del índice. Rendimiento guarda los días pasados, así que se recupera el 13-12 sin perder nada.
+
+### San Fernando: M1 y la combinada de locales
+
+| URL | Estado | Último rastreo |
+|---|---|---|
+| M1 `/reformas-integrales/san-fernando-de-henares/` | Indexada | 03-12 12:46:45 (sin cambio) |
+| `/locales-comerciales/san-fernando-de-henares/` | **Indexada** | **03-12 13:53:25** |
+
+Lectura:
+
+- **La combinada de locales vuelve al índice.** Google la rastreó el 03-12 a las 13:53:25, pocos minutos después de la solicitud, como en las tandas. De las páginas rastreadas sin indexar que se han solicitado, han vuelto al índice 5 de 5: las 4 de la fase 1 y esta. La hora del aviso no se anotó, pero el rastreo confirma que la solicitud se hizo.
+- El informe de páginas sigue con la foto del 30-11 y todavía la cuenta como rastreada sin indexar. Se corregirá en su próxima actualización, como pasó en la fase 1.
+- **M1: todavía no hay nada que leer.** Se rastreó el 03-12 y Rendimiento va con 2 o 3 días de retraso. La primera lectura es el 13-12.
+
+### Las combinadas del lote del 14-09
+
+En la foto de partida, las 13 combinadas indexadas tenían su último rastreo el 14-09 (dato a 23-10). M1 y la de locales de San Fernando ya se han rastreado por solicitud. Las otras 11 se inspeccionan hoy, sin solicitar nada:
+
+| URL | Estado | Último rastreo |
+|---|---|---|
+| `/reformas-integrales/coslada/` (control de M1) | Indexada | **25-10 03:55:16** |
+| `/reforma-pisos/alcala-de-henares/` | Indexada | **31-10 11:34:19** |
+| `/reforma-banos/san-fernando-de-henares/` | Indexada | 14-09 06:55:08 |
+| `/reforma-pisos/san-fernando-de-henares/` | Indexada | 14-09 06:56:11 |
+| `/locales-comerciales/coslada/` | Indexada | 14-09 07:18:56 |
+| `/comunidades-vecinos/coslada/` | Indexada | 14-09 07:13:50 |
+| `/comunidades-vecinos/san-fernando-de-henares/` | Indexada | 14-09 07:23:52 |
+| `/comunidades-vecinos/torrejon-de-ardoz/` | Indexada | 14-09 07:46:13 |
+| `/comunidades-vecinos/alcala-de-henares/` | Indexada | 14-09 07:16:57 |
+| `/comunidades-vecinos/azuqueca-de-henares/` | Indexada | 14-09 07:04:32 |
+| `/comunidades-vecinos/guadalajara/` | Indexada | 14-09 07:34:21 |
+
+Lectura:
+
+- **No ha salido ninguna más del índice.** Las 9 que siguen sin visita desde el 14-09 (83 días) están indexadas. La de locales de San Fernando queda, de momento, como un caso suelto.
+- **Dos no seguían en el 14-09.** Google volvió por su cuenta a la combinada de integrales de Coslada el 25-10 y a la de pisos de Alcalá el 31-10. Las dos fechas son posteriores a la exportación del 23-10, de la que salía el «14-09, todas», y nadie las había vuelto a inspeccionar hasta hoy.
+- **Son justo las dos combinadas con más impresiones de la foto de partida** (399 y 292). Encaja con que Google vuelva antes a lo que más muestra en resultados. Son dos casos: se anota, no se concluye.
+- **Esto afecta a M1.** Ver el apartado siguiente.
+
+### M1 pierde parte de su premisa
+
+M1 partía de una coincidencia: las dos combinadas a las que adelantaba su zona (integrales de San Fernando e integrales de Coslada) «son del lote de 13 que Google rastreó por última vez el 14-09 (dato a 23-10)». Lo dice la «Lectura del día 21», y el [resumen del 22-11](./2026-11-22-resumen-estado.md) lo repite sin la fecha del dato. Para Coslada no era cierto: el 22-11 su último rastreo ya era el 25-10.
+
+Qué cambia:
+
+- **En Coslada, un rastreo antiguo no explica que la zona adelante a la combinada.** La combinada se rastreó el 25-10 y la zona el 01-11: una semana de diferencia, no dos meses. Aun así, la zona la adelanta desde la semana del 14-11 al 21-11, y la distancia crece.
+- **El control sigue sirviendo, con otra descripción.** M1 compara una combinada con un rastreo nuevo (San Fernando, 03-12) con otra que no ha tenido ninguno durante la fase (Coslada, último el 25-10). Lo que ya no se puede decir es que las dos partieran del mismo «sin visita desde el 14-09».
+- **Si el 13-12 o el 27-12 sale la primera fila de la tabla de M1** (San Fernando recupera impresiones y Coslada no), su siguiente paso dice: «solicitar las otras combinadas que Google no visita desde el 14-09, Coslada incluida». Coslada ya no está en ese grupo, y su caso pesa en contra de que el rastreo antiguo sea la explicación general. Se tendrá en cuenta al aplicar la fila. El plan no se toca.
+- La predicción 5 (30 %) se mantiene tal como se escribió y se marca al cierre.
+
+> **Lo que esto enseña: un dato tiene fecha, aunque no la lleve escrita.**
+>
+> «Último rastreo, 14-09» era cierto el 23-10. El 22-11 se usó como si lo siguiera siendo, y sobre él se diseñó una prueba. La nota original sí decía «dato a 23-10», pero la fecha se perdió al resumirla. Pasó lo mismo con el «48 de 48» del 27-11, que daba por indexada la combinada de locales de San Fernando a partir de la foto de partida. Antes de apoyar una decisión en un dato, mira de qué día es y si algo ha podido cambiarlo desde entonces. Si comprobarlo cuesta un minuto (aquí, una inspección), compruébalo.
+
+### Las 27 de las tandas
+
+Todas indexadas. Se comparan con su lectura anterior (25-11, 26-11 y 27-11):
+
+| # | URL | Último rastreo a 06-12 | Lectura anterior | ¿Cambia? |
+|---|---|---|---|---|
+| C7 | `/reforma-banos/guadalajara/` | 26-11 03:15:55 | 22-11 20:43:34 | Sí |
+| C8 | `/reforma-cocinas/guadalajara/` | 25-11 14:10:06 | 25-11 14:10:06 | No |
+| C9 | `/locales-comerciales/guadalajara/` | 22-11 20:45:46 | 22-11 20:45:46 | No |
+| C5 | `/reformas-integrales/alcala-de-henares/` | 25-11 15:48:17 | 25-11 15:48:17 | No |
+| C6 | `/reforma-banos/alcala-de-henares/` | 26-11 00:35:31 | 22-11 20:48:20 | Sí |
+| C1 | `/reforma-pisos/coslada/` | 26-11 01:09:29 | 22-11 20:55:45 | Sí |
+| C2 | `/reforma-cocinas/torrejon-de-ardoz/` | 26-11 00:19:40 | 22-11 20:49:37 | Sí |
+| C3 | `/reforma-pisos/torrejon-de-ardoz/` | 25-11 23:23:13 | 22-11 20:51:36 | Sí |
+| C4 | `/locales-comerciales/torrejon-de-ardoz/` | 25-11 18:31:04 | 22-11 20:51:36 | Sí |
+| P1 | `/reforma-cocinas/san-fernando-de-henares/` | 22-11 20:53:34 | 22-11 20:53:34 | No |
+| P2 | `/reformas-integrales/azuqueca-de-henares/` | 25-11 13:56:38 | 25-11 13:56:38 | No |
+| P3 | `/reforma-banos/azuqueca-de-henares/` | 23-11 23:52:26 | 23-11 23:52:26 | No |
+| P4 | `/reforma-cocinas/azuqueca-de-henares/` | 23-11 23:54:47 | 23-11 23:54:47 | No |
+| P5 | `/reforma-pisos/azuqueca-de-henares/` | 23-11 23:54:47 | 23-11 23:54:47 | No |
+| P6 | `/locales-comerciales/azuqueca-de-henares/` | 23-11 23:54:48 | 23-11 23:54:48 | No |
+| P7 | `/reformas-integrales/meco/` | 25-11 19:37:08 | 25-11 19:37:08 | No |
+| P8 | `/reforma-banos/meco/` | 23-11 23:58:21 | 23-11 23:58:21 | No |
+| P9 | `/reforma-cocinas/meco/` | 23-11 23:58:21 | 23-11 23:58:21 | No |
+| P10 | `/reforma-pisos/meco/` | 23-11 23:58:21 | 23-11 23:58:21 | No |
+| P11 | `/locales-comerciales/meco/` | 23-11 23:59:20 | 23-11 23:59:20 | No |
+| P12 | `/comunidades-vecinos/meco/` | 24-11 17:31:02 | 24-11 17:31:02 | No |
+| P13 | `/reformas-integrales/camarma-de-esteruelas/` | 25-11 11:33:48 | 25-11 11:33:48 | No |
+| P14 | `/reforma-banos/camarma-de-esteruelas/` | 25-11 17:20:00 | 25-11 17:20:00 | No |
+| P15 | `/reforma-cocinas/camarma-de-esteruelas/` | 25-11 23:06:48 | 25-11 23:06:48 | No |
+| P16 | `/reforma-pisos/camarma-de-esteruelas/` | 25-11 19:34:08 | 25-11 19:34:08 | No |
+| P17 | `/locales-comerciales/camarma-de-esteruelas/` | 25-11 15:59:02 | 25-11 15:59:02 | No |
+| P18 | `/comunidades-vecinos/camarma-de-esteruelas/` | 24-11 20:35:07 | 24-11 20:35:07 | No |
+
+Lectura:
+
+- **27 de 27 indexadas entre los días 12 y 14.** Ninguna ha pasado a «Rastreada: actualmente sin indexar». La predicción 3 sigue en pie.
+- **La tanda 1 tuvo un segundo rastreo sin solicitud.** 6 de las 10 se volvieron a rastrear entre el 25-11 a las 18:31 y el 26-11 a las 03:16. Con C8 y C5, vistas el 25-11, son 8 de 10 con una segunda visita unos 3 días después de la solicitud. En la fase 1 casi no pasó: solo A2 (el día 14) y R1.
+- **Esa franja concentra los rastreos de combinadas de toda la fase.** Entre el 25-11 a las 11:33 y el 26-11 a las 03:16 caen también los segundos rastreos de P2 y P7 y los de la tanda 3 de ese día. Es el día en que se envió la segunda parte de la tanda 3. No se sabe si una cosa provocó la otra.
+- **Desde el 26-11 a las 03:16, Google no ha vuelto a ninguna de las 27.** Son diez días sin visitas. Las únicas combinadas rastreadas después son las dos de San Fernando, por solicitud, el 03-12. Es lo que ya se vio en la fase 1: sin solicitud, Google pasa poco.
+
+**Las coincidencias de hora quedan resueltas.** La duda era si varias URL con el mismo último rastreo, al segundo, eran reales (Google descarga varias páginas a la vez) o un error al copiar. Hoy se han vuelto a leer en otra inspección y dan las mismas horas: P4 y P5 (23:54:47), P6 (23:54:48) y P8, P9 y P10 (23:58:21). Dos lecturas independientes no repiten el mismo error, así que **son rastreos por lotes**. C3 y C4 ya no se pueden comprobar: las dos tienen un rastreo nuevo y la hora que compartían ha desaparecido.
+
+**P6:** sigue sin página de referencia. Ver la hipótesis «Arrastre».
+
+### Informe de páginas, rastreo, sitemaps y clics
+
+- **Informe de páginas** (última actualización: 30-11, la misma que el 03-12): 69 indexadas y 7 sin indexar. Motivos: noindex 3, página con redirección 2, bloqueada por robots.txt 1, rastreada sin indexar 1 y descubierta 0. Las 6 primeras son las mismas desde el 23-10 y son decisiones de la web. La rastreada sin indexar es la de locales de San Fernando, que ya ha vuelto al índice: en la próxima actualización deberían salir 70 indexadas y 6 sin indexar.
+- **Estadísticas de rastreo:** 338 solicitudes, 103 más que el 22-11, y 120 ms de tiempo medio. Detalle y aviso sobre la ventana de 90 días en «Estadísticas de rastreo a 06-12-2026», en el apartado «Mediciones».
+- **Sitemaps:** última lectura el 28-11 (la anterior anotada, el 18-11).
+- **Clics del sitio desde el 22-11: 0.** La predicción 7 («no pasan de 15 del 22-11 al 13-12», 70 %) va camino de acertarse.
+
+### Coslada: C1 y las consultas de pisos (tercera fila de la tabla)
+
+`/reforma-pisos/coslada/` (C1), con dos rangos: del 13-09 al 29-11 y del 21-11 al 29-11. **Los dos dan exactamente lo mismo:** todas sus impresiones son de la semana en que entró en el índice (22-11). Son 14 consultas y 66 impresiones.
+
+Mismas consultas en las tres páginas de Coslada, semana del 21-11 al 29-11 (impresiones, posición). La zona y la combinada de integrales salen de «Revisión del 29-11, reconstruida el 03-12»:
+
+| Consulta | C1 (pisos) | Zona | Integrales |
+|---|---|---|---|
+| reformas de pisos coslada | 7, 38,9 | 8, 67,5 | 6, 84,7 |
+| reformas pisos coslada | 6, 39,0 | 7, 67,4 | 6, 85,7 |
+| precio reforma coslada | 9, 15,1 | 7, 71,1 | 7, 15,9 |
+
+Resto de consultas de C1 en la semana: «presupuesto reforma coslada» (7, 36,7), «reforma chalet coslada» (7, 54,7), «reformar piso coslada» (6, 29,2), «reformas sin obra coslada» (5, 56,0), «reformas de viviendas coslada» (4, 64,3), «reforma terraza coslada» (4, 90,5), «reformas para alquilar piso coslada» (3, 43,0), «presupuesto reformas coslada» (2, 37,5), «reformistas coslada» (2, 42,5), «reformar escaleras sin obra coslada» (2, 66,5) y «calculadora precio reforma coslada» (2, 75,0).
+
+Lectura:
+
+- **La tercera fila de la tabla de Coslada se cumple en lo esencial.** En su primera semana, C1 sale para las consultas de pisos hacia la posición 39, muy por delante de la zona (~67) y de la combinada de integrales (~85). Siguiente paso según la tabla: «Lo esperado. Anotar y seguir».
+- **Pero todavía no se las ha quedado.** La zona y la combinada de integrales siguen sumando impresiones en esas mismas consultas la misma semana: Google prueba las tres. El 13-12 se verá si las otras dos dejan de salir.
+- **C1 también sale en consultas genéricas y de precio.** En «precio reforma coslada» sale hacia la 15, igual que la combinada de integrales (15,9). Ese es el terreno de las combinadas, que llevan precios. En «presupuesto reforma coslada» (36,7) y «reformistas coslada» (42,5), consultas genéricas que en el reparto corresponden a la zona, sale mejor que la zona en las genéricas anotadas el 29-11 (de 55 a 88). Es una semana de datos: se anota y no se actúa. Si se repite, sería el patrón de Coslada al revés: una combinada adelantando a la zona.
+
+### Predicciones a 06-12
+
+Se marcan formalmente al cierre.
+
+| # | Estado |
+|---|---|
+| 1 | Acertada el 25-11 (10 de 10) |
+| 2 | Acertada el 27-11 (17 de 17) |
+| 3 | En pie: 27 de 27 indexadas a 06-12. Se lee el 13-12 |
+| 4 | Se lee el 13-12. Dice «las 7 de Camarma», pero Camarma tiene 6 combinadas. Comparación fijada el 06-12, antes de mirar los datos: C7, C8, C9, C5 y C6 del 22-11 al 28-11, frente a P13 a P18 del 25-11 al 01-12 (ver «Siguiente paso») |
+| 5 | Se lee el 13-12 y el 27-12 |
+| 6 | Acertada el 29-11 |
+| 7 | Va camino de acertarse: 0 clics desde el 22-11 |
+
+### Recuento a 06-12
+
+**Combinadas indexadas, según la inspección: 48 de 48.** La de locales de San Fernando ha vuelto al índice. El informe de páginas todavía no lo refleja.
+
+### Siguiente paso
+
+**Antes del 13-12, decisión del titular: qué compara la predicción 4.** Hay que fijarlo antes de ver los datos, o la lectura se ajustaría al resultado. Propuesta: las 5 combinadas de Guadalajara y Alcalá de la tanda 1 (C7, C8, C9, C5 y C6), del 22-11 al 28-11, frente a las 6 de Camarma (P13 a P18), del 25-11 al 01-12. Se deja fuera P12, que es de Meco, porque la predicción se basa en la demanda del municipio. **Aprobada por el titular el 06-12, antes de ver los datos.**
+
+**13-12: lectura de las tandas y primera lectura de M1.**
+
+1. Inspección de las 27, de M1 y de la combinada de locales de San Fernando.
+2. Informe de páginas: si se ha actualizado, deberían salir 70 indexadas y 6 sin indexar.
+3. Rendimiento de `/locales-comerciales/san-fernando-de-henares/` desde el 13-09 (pendiente de hoy).
+4. **Primera lectura de M1:** consultas de `/reformas-integrales/san-fernando-de-henares/` desde el 04-12. Línea base: ninguna impresión desde el 01-11.
+5. Comparación de consultas de las páginas de Coslada (zona, integrales y C1) y de San Fernando (zona y combinada), con dos rangos: desde el 13-09 y la semana del 30-11 al último día disponible.
+6. Lectura de las tandas con la tabla del plan, y predicciones 3, 4 y 7.
+7. Estadísticas de rastreo, sitemaps y clics. Ojo a la ventana de 90 días.
 
 ## Conclusiones
 

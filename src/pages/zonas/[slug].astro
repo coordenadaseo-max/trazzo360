@@ -6,6 +6,7 @@ import { SITE, SERVICES, ZONES, ZONE_FAQS, RELATED_ZONES } from '../../data/site
 import type { GetStaticPaths } from 'astro';
 import FaqAccordion from '../../components/ui/FaqAccordion.astro';
 import HeroTitle from '../../components/ui/HeroTitle.astro';
+import { CALC_SERVICES } from '../../data/calculator';
 
 export const getStaticPaths: GetStaticPaths = () =>
   ZONES.filter(z => z.slug !== 'alcala-de-henares')
@@ -30,6 +31,38 @@ const hasBarrioNotes = Array.isArray(zone.m2BarrioNotes) && zone.m2BarrioNotes.l
 const hasTopWorks = Array.isArray(zone.topWorks) && zone.topWorks.length > 0;
 const hasNeighborhoods = Array.isArray(zone.neighborhoods) && zone.neighborhoods.length > 0;
 
+// ── Bloques del piloto DEC-C12 (sólo zonas con `priceBlock`) ─────────────────
+// La zona es la dueña de «contratar una reforma en X»: responde al precio y nombra
+// la reforma integral en un encabezado propio. Todas las cifras se calculan aquí
+// desde calculator.ts, que manda en precios y plazos: no se escriben a mano.
+const z: any = zone;
+const showPriceBlock = z.priceBlock === true;
+const calc = (slug: string) => CALC_SERVICES.find(c => c.slug === slug)!;
+const miles = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const rango = (r: { min: number; max: number }, k = 1) => `${miles(r.min * k)}–${miles(r.max * k)} €`;
+const QS = ['esencial', 'media', 'alta'] as const;
+const plazo = (c: any) => `${c.qualities.esencial.timelineWeeks[0]}–${c.qualities.alta.timelineWeeks[1]} semanas`;
+const cInt = calc('reformas-integrales');
+const cPiso = calc('reforma-pisos');
+const cBano = calc('reforma-banos');
+const cCoc = calc('reforma-cocinas');
+const tramo = (c: any, key: string) => c.tranches.find((t: any) => t.key === key).prices;
+const priceRows = showPriceBlock ? [
+  { obra: 'Reforma integral de un piso de 80 m²', sub: 'Instalaciones nuevas, baño, cocina y acabados', precios: QS.map(q => rango(cInt.pricesPerM2![q], 80)), plazo: plazo(cInt) },
+  { obra: 'Reforma de un piso de 70 m² sin renovar instalaciones', sub: 'Suelos, pintura y puertas; baño y cocina desde calidad media', precios: QS.map(q => rango(cPiso.pricesPerM2![q], 70)), plazo: plazo(cPiso) },
+  { obra: 'Baño de 4–6 m²', sub: 'Precio por baño completo', precios: QS.map(q => rango(tramo(cBano, '4-6')[q])), plazo: plazo(cBano) },
+  { obra: 'Cocina de 8–12 m²', sub: 'Precio por cocina completa', precios: QS.map(q => rango(tramo(cCoc, '8-12')[q])), plazo: plazo(cCoc) },
+] : [];
+// Qué se puede hacer con un presupuesto dado: m² que caben, redondeados a 5.
+const PRESUPUESTO = 30000;
+const m2 = (precioM2: number) => Math.floor(PRESUPUESTO / precioM2 / 5) * 5;
+const conPresupuesto = showPriceBlock ? {
+  pisoEsencial: [m2(cPiso.pricesPerM2!.esencial.max), m2(cPiso.pricesPerM2!.esencial.min)],
+  pisoMedia:    [m2(cPiso.pricesPerM2!.media.max),    m2(cPiso.pricesPerM2!.media.min)],
+  integralMax:  m2(cInt.pricesPerM2!.esencial.min),
+} : null;
+const intEsencialSem = cInt.qualities.esencial.timelineWeeks;
+
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -39,13 +72,16 @@ const breadcrumbSchema = {
   ],
 };
 
+// Una sola descripción para <meta description> y para el schema.
+const metaDesc = zone.metaDesc ?? `Trazzo360, empresa de reformas en ${zone.name}. Reformas integrales, baños, cocinas, pisos y locales con precio cerrado y visita técnica gratuita.`;
+
 const zoneSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: `Obras y reformas en ${zone.name}`,
   url: `${SITE.url}/zonas/${zone.slug}/`,
-  description: `Trazzo360, empresa de reformas en ${zone.name}. Reformas integrales, baños, cocinas, pisos y locales. Precio cerrado y presupuesto gratuito.`,
-  provider: { '@type': 'GeneralContractor', '@id': `${SITE.url}/#business` },
+  description: metaDesc,
+  provider: { '@id': `${SITE.url}/#business` },
   areaServed: { '@type': 'City', name: zone.name },
 };
 
@@ -62,7 +98,7 @@ const faqSchema = {
 
 <Layout
   title={pageTitle}
-  description={zone.metaDesc ?? `Trazzo360, empresa de reformas en ${zone.name}. Reformas integrales, baños, cocinas, pisos y locales con precio cerrado y visita técnica gratuita.`}
+  description={metaDesc}
   schema={[zoneSchema, breadcrumbSchema, faqSchema]}
 >
 
@@ -71,8 +107,6 @@ const faqSchema = {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
       <ol class="text-sm text-gray-500 flex items-center gap-2" style="list-style:none;padding:0;margin:0">
         <li><a href="/" class="hover:text-[#A85535] transition-colors">Inicio</a></li>
-        <li aria-hidden="true" class="text-gray-300">/</li>
-        <li>Zonas</li>
         <li aria-hidden="true" class="text-gray-300">/</li>
         <li class="text-gray-800 font-medium" aria-current="page">{zone.name}</li>
       </ol>
@@ -214,6 +248,80 @@ const faqSchema = {
       </p>
     </div>
   </section>
+
+  <!-- ── Precio orientativo (piloto DEC-C12) ── -->
+  {showPriceBlock && conPresupuesto && (
+    <section class="py-20 bg-[#F9F7F4]" aria-labelledby="h-precio-zona">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <p class="eyebrow text-[#A85535] mb-4">Precio orientativo</p>
+        <h2 id="h-precio-zona" class="h4-block mb-3 reveal" style="letter-spacing:-0.02em">
+          ¿Cuánto cuesta una reforma en {zone.name}?
+        </h2>
+        <p class="text-gray-500 leading-relaxed mb-8 max-w-2xl" style="font-size:.9375rem">
+          Depende sobre todo de si hay que renovar las instalaciones. Estos son los rangos de referencia por calidad de acabado, sin IVA, para las obras que más se piden en {zone.name}.
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full border border-gray-100 border-collapse text-sm">
+            <caption class="sr-only">Precios orientativos de reforma en {zone.name}, sin IVA</caption>
+            <thead>
+              <tr class="bg-[#111827]">
+                <th scope="col" class="text-left text-xs font-bold uppercase tracking-widest text-gray-400 px-5 py-4">Obra</th>
+                <th scope="col" class="text-right text-xs font-bold uppercase tracking-widest text-gray-400 px-5 py-4">Esencial</th>
+                <th scope="col" class="text-right text-xs font-bold uppercase tracking-widest text-gray-400 px-5 py-4">Media</th>
+                <th scope="col" class="text-right text-xs font-bold uppercase tracking-widest text-gray-400 px-5 py-4">Alta</th>
+                <th scope="col" class="text-right text-xs font-bold uppercase tracking-widest text-gray-400 px-5 py-4">Plazo</th>
+              </tr>
+            </thead>
+            <tbody>
+              {priceRows.map(row => (
+                <tr class="border-t border-gray-100 bg-white">
+                  <th scope="row" class="text-left px-5 py-5 align-top" style="min-width:14rem">
+                    <span class="block font-semibold text-gray-900">{row.obra}</span>
+                    <span class="block text-xs text-gray-500 font-normal mt-1">{row.sub}</span>
+                  </th>
+                  {row.precios.map(p => (
+                    <td class="px-5 py-5 text-right font-bold text-gray-900 whitespace-nowrap align-top">{p}</td>
+                  ))}
+                  <td class="px-5 py-5 text-right text-gray-500 whitespace-nowrap align-top">{row.plazo}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-gray-400 mt-4">
+          Sin IVA. Precios orientativos, sujetos a visita técnica: el precio cerrado se fija por escrito después de ver la vivienda.
+        </p>
+
+        <h3 class="font-bold text-gray-900 mt-12 mb-2" style="font-size:1.125rem;letter-spacing:-0.01em">
+          Qué se puede reformar con {miles(PRESUPUESTO)} €
+        </h3>
+        <p class="text-gray-600 leading-relaxed max-w-2xl" style="font-size:.9375rem">
+          Con {miles(PRESUPUESTO)} € sin IVA y las instalaciones en buen estado, alcanza para reformar un piso de {conPresupuesto.pisoEsencial[0]} a {conPresupuesto.pisoEsencial[1]} m² en calidad esencial (suelos, pintura y puertas), o de {conPresupuesto.pisoMedia[0]} a {conPresupuesto.pisoMedia[1]} m² en calidad media, que suma baño y cocina. Una reforma integral con instalaciones nuevas sólo entra en esa cifra en pisos de hasta {conPresupuesto.integralMax} m² en calidad esencial.
+        </p>
+        <p class="mt-6">
+          <a href="/calculadora-precio-reforma/" class="text-sm font-bold text-[#A85535] hover:underline">Calcular el precio de tu reforma con tus metros →</a>
+        </p>
+      </div>
+    </section>
+  )}
+
+  <!-- ── Reformas integrales en la zona (piloto DEC-C12) ── -->
+  {showPriceBlock && z.integralWhen && (
+    <section class="py-20 bg-white" aria-labelledby="h-integrales-zona">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <p class="eyebrow text-[#A85535] mb-4">Reforma integral</p>
+        <h2 id="h-integrales-zona" class="h4-block mb-6 reveal" style="letter-spacing:-0.02em">
+          Reformas integrales en {zone.name}
+        </h2>
+        <div class="space-y-4 text-gray-600 leading-relaxed" style="font-size:1rem;max-width:62ch">
+          <p>Una reforma integral renueva también lo que no se ve: cuadro eléctrico, cableado y fontanería, además de baño, cocina, suelos y carpintería. {z.integralWhen}</p>
+          <p>Lleva de {intEsencialSem[0]} a {intEsencialSem[1]} semanas en calidad esencial. Durante el derribo y las instalaciones no se puede vivir con normalidad en el piso. Si no tienes alternativa, organizamos la obra por zonas para que siempre quede una parte habitable, aunque eso alarga el plazo.</p>
+          <p>Si la visita confirma que las instalaciones están en buen estado, no hace falta: una reforma de piso sin renovarlas parte de {`${cPiso.pricesPerM2!.esencial.min}\u00A0€/m²`} en lugar de {`${cInt.pricesPerM2!.esencial.min}\u00A0€/m²`}, y se termina antes.</p>
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- ── Compromisos + CTA interior ── -->
   <section class="py-16 bg-[#F9F7F4]" aria-labelledby="h-compromisos">

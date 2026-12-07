@@ -27,8 +27,12 @@ const TITLE_OVERRIDES: Record<string, Record<string, string>> = {
     'torrejon-de-ardoz': 'Reforma de Baños en Torrejón · Precio Cerrado | Trazzo360',
     'alcala-de-henares':  'Reforma de Baños en Alcalá · Precio Cerrado | Trazzo360',
   },
+  // Piloto DEC-C12: «reformas integrales X» y «reforma piso X» son de la zona.
+  'reformas-integrales': {
+    'torrejon-de-ardoz': 'Reforma Integral en Torrejón: Precio y Plazos | Trazzo360',
+  },
   'reforma-pisos': {
-    'torrejon-de-ardoz': 'Reforma de Pisos en Torrejón · Precio Cerrado | Trazzo360',
+    'torrejon-de-ardoz': 'Reforma Parcial de Piso en Torrejón de Ardoz | Trazzo360',
     'alcala-de-henares':  'Reforma de Pisos en Alcalá · Precio Cerrado | Trazzo360',
   },
   // Municipios de nombre largo: «{titleBarrio} en {municipio}» pasa de 60 caracteres.
@@ -49,6 +53,14 @@ const TITLE_OVERRIDES: Record<string, Record<string, string>> = {
 };
 
 const titlePart = (service as any).titleBarrio ?? service.title;
+
+// H1 propio de la combinada. Piloto DEC-C12 en Torrejón: la integral se enfoca en
+// precio y plazos, y la de pisos en la reforma que no renueva instalaciones.
+const H1_OVERRIDES: Record<string, Record<string, string>> = {
+  'reformas-integrales': { 'torrejon-de-ardoz': 'Reforma integral en Torrejón de Ardoz: precio y plazos' },
+  'reforma-pisos':       { 'torrejon-de-ardoz': 'Reforma de piso en Torrejón de Ardoz sin renovar instalaciones' },
+};
+const h1Text = H1_OVERRIDES[service.slug]?.[zone.slug] ?? `${titlePart} en ${zone.name}`;
 // Escalón de modificadores comerciales: se elige el más largo que quepa en 50-60
 // caracteres (CLAUDE.md §4). La versión anterior sólo probaba «· Precio Cerrado» y,
 // cuando no cabía, devolvía el título corto sin modificador: ahí se quedaban fuera
@@ -95,7 +107,9 @@ const priceFaq = {
 const faqs = [priceFaq, ...(SERVICE_ZONE_FAQS[service.slug]?.[zone.slug] ?? [])];
 
 // Agrupar body en secciones numeradas [h3 + p...]
-type BodyBlock = { type: string; text: string; link?: { text: string; serviceSlug: string } };
+// link.href, si existe, apunta a cualquier página (p. ej. el hub de zona); si no,
+// a la combinada de link.serviceSlug en la misma zona.
+type BodyBlock = { type: string; text: string; link?: { text: string; serviceSlug?: string; href?: string } };
 const bodySource: BodyBlock[] = (szc?.body ?? service.body ?? []) as BodyBlock[];
 const bodyGroups: { title: string; paras: BodyBlock[] }[] = [];
 let currentGroup: { title: string; paras: BodyBlock[] } | null = null;
@@ -111,7 +125,7 @@ for (const block of bodySource) {
 function renderBody(block: BodyBlock, zSlug: string): string {
   const lnk = block.link;
   if (!lnk) return block.text;
-  const href = `/${lnk.serviceSlug}/${zSlug}/`;
+  const href = lnk.href ?? `/${lnk.serviceSlug}/${zSlug}/`;
   return block.text.replace(lnk.text, `<a href="${href}" class="text-[#A85535] hover:underline font-medium">${lnk.text}</a>`);
 }
 
@@ -120,15 +134,27 @@ const otherZones = ZONES.filter(z => relatedZoneSlugs.includes(z.slug));
 const relatedServiceSlugs: string[] = (service as any).relatedServices ?? [];
 const relatedServices = SERVICES.filter(s => relatedServiceSlugs.includes(s.slug));
 
+// La meta se calcula una vez y la usan <meta description> y el schema: así el
+// schema describe exactamente la misma página que ve el usuario.
+const metaDesc = SERVICE_ZONE_META[service.slug]?.[zone.slug] ?? `${service.title} en ${zone.name} desde ${service.priceFrom}€. Precio cerrado y presupuesto gratuito. ${SITE.name}.`;
+// «26.000» es texto para personas. En schema.org el punto es separador decimal:
+// "26.000" se leería como 26 €. El schema lleva el número.
+const priceNum = Number(String(service.priceFrom).replace(/\./g, ''));
+
 const pageSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: `${service.title} en ${zone.name}`,
+  name: h1Text,
   url: `${SITE.url}/${service.slug}/${zone.slug}/`,
-  description: `${service.headline} Servicio en ${zone.name}. Precio cerrado, plazo garantizado y presupuesto gratuito.`,
-  provider: { '@type': 'GeneralContractor', '@id': `${SITE.url}/#business`, name: SITE.name },
+  description: metaDesc,
+  provider: { '@id': `${SITE.url}/#business` },
   areaServed: { '@type': 'City', name: zone.name },
-  offers: { '@type': 'Offer', price: service.priceFrom, priceCurrency: 'EUR', description: service.priceDesc },
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'EUR',
+    description: service.priceDesc,
+    priceSpecification: { '@type': 'PriceSpecification', minPrice: priceNum, priceCurrency: 'EUR', valueAddedTaxIncluded: false },
+  },
 };
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -152,7 +178,7 @@ const breadcrumbSchema = {
 
 <Layout
   title={pageTitle}
-  description={SERVICE_ZONE_META[service.slug]?.[zone.slug] ?? `${service.title} en ${zone.name} desde ${service.priceFrom}€. Precio cerrado y presupuesto gratuito. ${SITE.name}.`}
+  description={metaDesc}
   schema={[pageSchema, faqSchema, breadcrumbSchema]}
 >
 
@@ -176,7 +202,7 @@ const breadcrumbSchema = {
       <p class="font-bold block leading-snug mb-5" style="font-size:clamp(.75rem,1.35vw,.9375rem);letter-spacing:0.02em;color:rgba(255,255,255,.38)">
         {service.title} en {zone.name}
       </p>
-      <HeroTitle lines={[`${titlePart} en ${zone.name}`]} class="h1-hero--combinada" />
+      <HeroTitle lines={[h1Text]} class="h1-hero--combinada" />
 
       <p class="leading-relaxed mt-7 max-w-2xl" style="font-size:1rem;color:rgba(255,255,255,.6)">
         {szc?.intro ?? service.headline}

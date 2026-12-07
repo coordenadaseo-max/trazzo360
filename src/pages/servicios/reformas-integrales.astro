@@ -24,7 +24,7 @@ const serviceSchema = {
   '@type': 'Service',
   name: 'Reformas Integrales en el Corredor del Henares',
   description,
-  provider: { '@type': 'GeneralContractor', '@id': `${SITE.url}/#business`, name: SITE.name },
+  provider: { '@id': `${SITE.url}/#business` },
   areaServed: ['Torrejón de Ardoz','Alcalá de Henares','Coslada','San Fernando de Henares','Guadalajara','Azuqueca de Henares','Meco','Camarma de Esteruelas'],
 };
 
@@ -60,7 +60,7 @@ const faqs = [
   },
   {
     q: '¿Cuánto dura una reforma integral?',
-    a: 'Una reforma completa de un piso de 70–90 m² lleva entre 8 y 14 semanas según el alcance y si hay redistribución de tabiques. La fecha de entrega se fija en el contrato y, si nos retrasamos por causas propias, aplicamos las penalizaciones pactadas por escrito.',
+    a: 'Una reforma completa de un piso de 70–90 m² lleva de 10 a 14 semanas en calidad esencial, de 12 a 16 en media y de 14 a 20 en alta, según el alcance y si hay redistribución de tabiques. La fecha de entrega se fija en el contrato y, si nos retrasamos por causas propias, aplicamos las penalizaciones pactadas por escrito.',
   },
   {
     q: '¿Cómo comparo dos presupuestos de reforma integral?',
@@ -68,7 +68,7 @@ const faqs = [
   },
   {
     q: '¿Cuánto tiempo tendré que estar fuera del piso durante la reforma?',
-    a: 'En una reforma integral estándar de 70–90 m², entre 8 y 14 semanas. Durante la fase de demolición e instalaciones (primeras 4–6 semanas), no es viable vivir en el piso: los cortes de agua y luz son frecuentes y el nivel de polvo y ruido es muy alto. A partir de la fase de acabados, la situación mejora, pero el polvo sigue presente. Si puedes encontrar alojamiento alternativo para todo el período, el resultado final es mejor porque no hay que adaptar la secuencia.',
+    a: 'En una reforma integral estándar de 70–90 m², entre 10 y 20 semanas según calidades (de 10 a 14 en esencial). Durante la fase de demolición e instalaciones (primeras 4–6 semanas), no es viable vivir en el piso: los cortes de agua y luz son frecuentes y el nivel de polvo y ruido es muy alto. A partir de la fase de acabados, la situación mejora, pero el polvo sigue presente. Si puedes encontrar alojamiento alternativo para todo el período, el resultado final es mejor porque no hay que adaptar la secuencia.',
   },
   {
     q: '¿Cómo se coordinan todos los gremios para que no haya retrasos entre ellos?',
@@ -231,10 +231,10 @@ const zones = [
             <span class="price-row__sub">Sin renovar instalaciones · para comparar</span>
           </div>
           <div class="price-row__value">
-            <span class="price-row__num price-row__num--muted">300–500</span>
+            <span class="price-row__num price-row__num--muted">350–800</span>
             <span class="price-row__unit"> €/m²</span>
           </div>
-          <div class="price-row__plazo">5–8 sem.</div>
+          <div class="price-row__plazo">5–12 sem.</div>
         </div>
 
         <!-- Filas integrales -->
@@ -287,7 +287,7 @@ const zones = [
             <li>Solo quieres renovar acabados, baño, cocina y suelos</li>
             <li>El presupuesto máximo disponible no permite abordar instalaciones nuevas</li>
           </ul>
-          <p class="decision-card__price">300–500 €/m² · ejemplo: 18.000–40.000€ para un piso de 60–80 m² (sin IVA)</p>
+          <p class="decision-card__price">350–800 €/m² · ejemplo: 21.000–64.000 € para un piso de 60–80 m² (sin IVA)</p>
         </div>
         <!-- Integral — protagonista -->
         <div class="decision-card decision-card--dark">

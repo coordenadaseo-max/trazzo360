@@ -4,7 +4,7 @@
 // M3 = permisos y logística (h3 + 2 párrafos, 120-160 palabras)
 // M4 = decisión clave de presupuesto + enlace cruzado a reforma-pisos (h3 + párrafo, 120-160 palabras)
 
-export const CONTENT: Record<string, { intro: string; intersectionThesis?: string; body: { type: string; text: string; link?: { text: string; serviceSlug: string } }[] }> = {
+export const CONTENT: Record<string, { intro: string; intersectionThesis?: string; body: { type: string; text: string; link?: { text: string; serviceSlug?: string; href?: string } }[] }> = {
 
   'alcala-de-henares': {
     intro: 'El primer paso de una reforma integral en Alcalá de Henares no es elegir materiales: es saber qué estado tienen las instalaciones. En los pisos del Ensanche y el casco de los años 70 y 80, el cuadro eléctrico y la fontanería son los dos elementos que más condicionan el alcance real y el precio final antes de comprometer cualquier número.',
@@ -23,15 +23,15 @@ export const CONTENT: Record<string, { intro: string; intersectionThesis?: strin
   },
 
   'torrejon-de-ardoz': {
-    intro: 'Antes de empezar una reforma integral en Torrejón de Ardoz, la pregunta más importante no es qué muebles elegir: es si las instalaciones de la vivienda necesitan renovación completa o pueden aprovecharse. Cuando la fontanería y el cuadro eléctrico están al límite, hacer la obra en dos fases implica abrir el piso dos veces. La visita técnica determina cuál es tu caso.',
+    intro: 'Una reforma integral en Torrejón de Ardoz, en un piso de 80 m² del Ensanche, parte de 52.000 € sin IVA en calidad esencial y lleva de 10 a 14 semanas (orientativo, sujeto a visita técnica). Lo que más mueve ese precio son las instalaciones: si la fontanería y el cuadro eléctrico están al límite, se renuevan en la misma obra para no abrir el piso dos veces. La visita técnica determina cuál es tu caso.',
     body: [
       { type: 'h3', text: 'El parque de vivienda del Ensanche de Torrejón: instalaciones que piden diagnóstico' },
-      { type: 'p', text: 'Los bloques del Ensanche Norte y Sur de Torrejón de Ardoz, construidos principalmente entre los años 75 y 90, tienen pisos de 70 a 90 metros cuadrados en bloques de 4 a 6 plantas. En esa franja de antigüedad, el estado de las instalaciones varía mucho de un edificio a otro: algunos han renovado el cuadro eléctrico en intervenciones anteriores, otros mantienen la instalación original sin tocar.' },
+      { type: 'p', text: 'Los bloques del Ensanche Norte y Sur de Torrejón de Ardoz, construidos principalmente entre los años 75 y 90, tienen pisos de 70 a 90 metros cuadrados en bloques de 4 a 6 plantas. En esa franja de antigüedad, el estado de las instalaciones varía mucho de un edificio a otro: algunos han renovado el cuadro eléctrico en intervenciones anteriores, otros mantienen la instalación original sin tocar. Si todavía no sabes qué tipo de obra necesita tu piso, en la página de reformas en Torrejón de Ardoz tienes las demás opciones y sus precios.', link: { text: 'reformas en Torrejón de Ardoz', href: '/zonas/torrejon-de-ardoz/' } },
       { type: 'p', text: 'La fontanería es el otro punto crítico. En los edificios con tuberías de hierro galvanizado sin renovar, la sección interior puede estar reducida por la corrosión acumulada, lo que se traduce en presión baja y riesgo de fuga. Detectarlo antes de cerrar el presupuesto es la diferencia entre un precio cerrado que se cumple y un precio que crece a mitad de obra cuando aparecen las instalaciones.' },
       { type: 'p', text: 'En las urbanizaciones más recientes de Torrejón como Parque Europas o Soto del Henares, construidas en los años 90 y 2000, las instalaciones pueden estar en mejor estado. En esos casos, el presupuesto puede concentrarse en distribución y acabados con un alcance más acotado. La visita técnica determina el escenario real y el tipo de reforma que corresponde.' },
       { type: 'h3', text: 'Secuencia y coordinación de una reforma integral en Torrejón' },
       { type: 'p', text: 'Una reforma integral tiene una secuencia que no puede alterarse sin encarecer la obra: primero derribo y vaciado; después instalaciones empotradas (electricidad y fontanería); luego albañilería; después solados y alicatados; por último carpintería interior y pintura. Alterar ese orden implica volver a abrir lo que ya está terminado. En Torrejón coordinamos cada fase para que cada gremio aparezca en el momento correcto, sin esperas que alargan el plazo ni aperturas innecesarias.' },
-      { type: 'p', text: 'La fecha de entrega se fija en el contrato y se cumple. Los dos factores que más alargan el plazo en una reforma integral son los materiales pedidos con obra ya empezada y los cambios de distribución decididos durante la ejecución. El primero se evita pediendo los materiales antes de arrancar; el segundo, cerrando la distribución en el proyecto antes de la primera jornada.' },
+      { type: 'p', text: 'La fecha de entrega se fija en el contrato y se cumple. Los dos factores que más alargan el plazo en una reforma integral son los materiales pedidos con obra ya empezada y los cambios de distribución decididos durante la ejecución. El primero se evita pidiendo los materiales antes de arrancar; el segundo, cerrando la distribución en el proyecto antes de la primera jornada.' },
       { type: 'h3', text: 'Qué debe estar cerrado antes de firmar el presupuesto de reforma integral en Torrejón' },
       { type: 'p', text: 'La distribución final, el diseño de baño y cocina, y la selección de suelos deben estar definidos antes de empezar la obra. Si se modifican durante la ejecución, el coste se desvía y el plazo se alarga. En la visita técnica evaluamos el estado de las instalaciones, identificamos qué puede aprovecharse y qué necesita renovación y cerramos el precio con todos esos datos sobre la mesa. Si al revisar las instalaciones resultan aprovechables y la necesidad se concentra en acabados, el alcance puede resolverse con una reforma de piso.', link: { text: 'reforma de piso', serviceSlug: 'reforma-pisos' } },
     ],
@@ -161,7 +161,7 @@ export const FAQS: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: '¿Cuánto dura una reforma integral en Torrejón de Ardoz?',
-      a: 'Una reforma de 70 a 90 metros cuadrados sin redistribución y con materiales disponibles desde el inicio lleva entre 8 y 12 semanas. Con redistribución o cambio de instalaciones completo, puede extenderse hasta 14 a 16 semanas. El plazo se fija en el contrato antes de empezar y se cumple salvo causas de fuerza mayor documentadas.',
+      a: 'Una reforma integral de 70 a 90 metros cuadrados, con los materiales pedidos antes de empezar, lleva de 10 a 14 semanas en calidad esencial, de 12 a 16 en media y de 14 a 20 en alta. Si hay redistribución de tabiques, el plazo concreto se ajusta en la visita técnica. El plazo se fija en el contrato antes de empezar y se cumple salvo causas de fuerza mayor documentadas.',
     },
     {
       q: '¿Cómo se organiza la obra si hay que seguir viviendo en el piso durante la reforma integral en Torrejón?',
@@ -287,7 +287,7 @@ export const FAQS: Record<string, { q: string; a: string }[]> = {
 
 export const META: Record<string, string> = {
   'alcala-de-henares':      'Reforma integral en Alcalá de Henares: revisamos cuadro eléctrico y fontanería antes de cerrar precio. Pisos de los 70 y 80. Presupuesto por escrito.',
-  'torrejon-de-ardoz':      'Reforma integral en Torrejón de Ardoz: diagnóstico de instalaciones en visita gratuita. Todo a la vez o por fases. Precio cerrado. Plazo garantizado.',
+  'torrejon-de-ardoz':      'Reforma integral en Torrejón de Ardoz: instalaciones, baño, cocina y suelos. Desde 650 €/m² sin IVA, orientativo. Precio cerrado tras la visita técnica.',
   'coslada':                'Reforma integral en Coslada: evaluamos instalaciones y humedades en visita. Primera obra integral en vivienda social. Presupuesto que no cambia a mitad.',
   'san-fernando-de-henares':'Reforma integral en San Fernando de Henares: casco antiguo o Parque Roma, el alcance cambia. Instalaciones evaluadas en visita gratuita. Precio cerrado.',
   'guadalajara':            'Reforma integral en Guadalajara: permisos en capital de provincia. Aislamiento en clima continental. Instalaciones evaluadas en visita. Precio cerrado.',

@@ -1278,6 +1278,64 @@ Detalles:
 
 Verificación: build de 76 páginas y `npm run audit` limpio (titles y metas en rango, schema, enlaces, diseño y documentos). H1 revisados a 375 px y a 1440 px en las páginas más largas: caben sin desbordar.
 
+## 07-12-2026: acceso a Search Console por API y primera lectura de asignación
+
+- Se crea una cuenta de servicio de Google Cloud con permiso **Restringido** (solo lectura) en la propiedad `sc-domain:trazzo360.es`. La llave y el script están fuera del repositorio (`~/.config/trazzo360/` y `~/Documents/Trazzo360/gsc-tools/`), porque el repo es público.
+- Primera descarga del cruce página × búsqueda: 13-09 a 06-12 (1.359 filas) y 22-11 a 06-12 (854 filas).
+- Lectura en [asignación actual por GSC](../keywords/2026-12-07-asignacion-actual-gsc.md). Lo principal: zona e integrales se reparten las mismas búsquedas y en Torrejón, Alcalá y San Fernando el reparto está invertido. Las búsquedas de piso/vivienda y de «presupuesto reformas X» no tienen página dueña.
+- Siguiente paso, pendiente del OK del titular: volúmenes y coincidencia de resultados (SERP) con DataForSEO para cerrar el mapa de clusters.
+
+## 07-12-2026: volúmenes de DataForSEO y tráfico automatizado en Search Console
+
+- Volumen de Google Ads (España) para 185 búsquedas: solo 57 tienen volumen. Detalle en el apartado 8 de [asignación actual](../keywords/2026-12-07-asignacion-actual-gsc.md).
+- Desglose por días en Search Console: 171 búsquedas, con el 44 % de las impresiones, aparecen a diario con 1–3 impresiones. Es el patrón de un seguimiento automático de posiciones. **Las impresiones de búsquedas de cola larga no miden demanda;** las posiciones sí siguen siendo válidas.
+- Se corrige la premisa de F3-B (reenfoque de pisos de Guadalajara): sus «~830 impresiones de vivienda» eran en gran parte ese ruido.
+- Pendiente del titular: confirmar si tiene configurada alguna herramienta de seguimiento de posiciones.
+
+## 07-12-2026: análisis de resultados de Google (DataForSEO)
+
+- El titular confirma que **no tiene ninguna herramienta de seguimiento de posiciones**. Las impresiones automáticas detectadas son de terceros (posiblemente competidores o herramientas SEO que rastrean esas búsquedas).
+- 5 búsquedas analizadas de 20 previstas. Se paró porque el patrón era unánime: genérica, integral y piso son la misma intención en cada municipio, y arriba mandan el mapa y las fichas de Google. Apartados 9 y 10 de [asignación actual](../keywords/2026-12-07-asignacion-actual-gsc.md).
+
+## 07-12-2026: DEC-C12 y propuesta del piloto de Torrejón
+
+- El titular aprueba que la zona sea la página principal de cada municipio. Queda registrado como **DEC-C12**, y `keyword-map.md` se actualiza: «reformas integrales X» y «reforma piso X» pasan a la zona.
+- El titular confirma que la reforma de pisos es parcial: **no toca agua, gas, calefacción ni electricidad**. Coincide con `calculator.ts`.
+- **No hay ficha de Google Business Profile.** Es el factor que más pesa en las búsquedas locales (apartado 9 del análisis).
+- Propuesta del piloto en [piloto de Torrejón](../keywords/2026-12-07-piloto-torrejon.md). Durante la revisión salieron errores de precio y plazo frente a la calculadora que afectan a otras páginas (apartado 5 de la propuesta).
+
+## 07-12-2026: piloto de Torrejón aplicado y publicado
+
+- **Zona de Torrejón:**
+  - Meta nueva.
+  - Sección «¿Cuánto cuesta una reforma en Torrejón de Ardoz?», con tabla calculada desde la calculadora y el apartado «qué se puede reformar con 30.000 €».
+  - Sección «Reformas integrales en Torrejón de Ardoz».
+  - Se corrige el plazo de la reforma parcial en la FAQ.
+- **Integrales de Torrejón:**
+  - Title «Reforma Integral en Torrejón: Precio y Plazos».
+  - H1 «Reforma integral en Torrejón de Ardoz: precio y plazos».
+  - La entradilla abre con precio y plazo.
+  - Enlace a la zona con el anchor «reformas en Torrejón de Ardoz».
+  - Se corrigen el plazo de la FAQ, la meta y la errata.
+- **Pisos de Torrejón:**
+  - Title «Reforma Parcial de Piso en Torrejón de Ardoz».
+  - H1 «… sin renovar instalaciones».
+  - Entradilla nueva y apartado «cuándo basta».
+  - Plazos tomados de la calculadora.
+  - FAQ de vivir en el piso, con la respuesta del titular.
+  - Meta nueva.
+- **Correcciones en toda la web** (detalle en el §7 del piloto): precio de la reforma sin renovar instalaciones (300–500 → 350–800 €/m²), plazo de la integral (8–14 → 10–20 semanas), garantía (2 años sobre la ejecución; los materiales, con la del fabricante), precios de baño e integral en las FAQ de zona, cifras de la home y plazos de pisos.
+- **Lo que hay que medir en 6–8 semanas:** qué URL sale para «reformas integrales torrejón de ardoz» y para «reformas torrejón de ardoz». Antes del cambio, la combinada de integrales le quitaba la primera a la zona.
+- **Coherencia entre código y contenido** (petición del titular), aplicada en toda la web:
+  - El schema de las 48 combinadas pasa de `"price": "26.000"` (que se leía como 26 €) a `minPrice` numérico sin IVA.
+  - El nombre del servicio en el schema es el H1, y la descripción es la meta.
+  - El proveedor se referencia solo por `@id`.
+  - Se quita la miga «Zonas» de las 8 zonas, porque no es una página.
+  - Se elimina «Sin subcontratas» del headline de integrales.
+  - Queda pendiente la miga «Servicios» de los 6 hubs.
+- Cuaderno de aprendizaje: `docs/research/aprendizaje/cuaderno-piloto-torrejon.md`.
+- Fecha de publicación: **2026-12-07** (commit «seo: Torrejón pilot…»).
+
 ## Conclusiones
 
 Se rellena al cerrar cada prueba, con la fecha y con el dato que la sostiene.

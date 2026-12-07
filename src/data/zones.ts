@@ -54,7 +54,10 @@ export const ZONES = [
     name: 'Torrejón de Ardoz',
     heroVariant: 'directa' as const,
     thesis: 'Presupuesto cerrado y coordinación completa desde la primera visita hasta la entrega.',
-    metaDesc: 'Empresa de reformas en Torrejón de Ardoz. Precio cerrado y coordinación completa para toda la obra. Visita técnica gratuita y presupuesto por escrito.',
+    metaDesc: 'Reformas en Torrejón de Ardoz: integrales, pisos, baños y cocinas con precio cerrado y un solo responsable de obra. Visita técnica gratuita.',
+    // Piloto DEC-C12: bloque de precio y bloque de reformas integrales en la zona.
+    priceBlock: true,
+    integralWhen: 'En Torrejón es la obra que suele corresponder a los pisos del Centro y del Casco Antiguo, y a los bloques de los años 80 de Soto del Henares, cuando la fontanería y el cuadro llevan décadas sin tocarse.',
     primary: true,
     province: 'Madrid',
     desc: 'Municipio de referencia en el Corredor. Precio cerrado, presupuesto gratuito.',

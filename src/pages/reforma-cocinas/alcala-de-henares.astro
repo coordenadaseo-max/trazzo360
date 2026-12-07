@@ -58,7 +58,7 @@ const serviceSchema = {
   name: `Reforma de cocinas en ${zone.name}`,
   url: `${SITE.url}/reforma-cocinas/${zone.slug}/`,
   description: `Reforma de cocina en Alcalá de Henares. Extracción, instalaciones y distribución evaluados antes de presupuestar. Precio cerrado desde 5.000 €. Visita técnica gratuita.`,
-  provider: { '@type': 'GeneralContractor', '@id': `${SITE.url}/#business` },
+  provider: { '@id': `${SITE.url}/#business` },
   areaServed: { '@type': 'City', name: zone.name },
   offers: { '@type': 'Offer', price: '5000', priceCurrency: 'EUR', description: 'Cocina hasta 8 m² · calidad esencial · sin IVA' },
 };

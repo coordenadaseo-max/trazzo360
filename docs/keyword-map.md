@@ -63,6 +63,8 @@
 
 > **Nota sobre Guadalajara:** Es el municipio con más volumen (460/mes), por encima de Alcalá (280) y Torrejón (260). La arquitectura actual debe reflejar que Guadalajara es una oportunidad primaria, no secundaria.
 >
+> **Cluster de la zona (DEC-C12, 2026-12-07).** La zona no compite sólo por «empresa de reformas {ciudad}»: es la dueña de todo el cluster «contratar una reforma en {ciudad}», que incluye «reformas {ciudad}», «reformas en {ciudad}», «reformas integrales {ciudad}», «reforma piso {ciudad}» y «presupuesto reformas {ciudad}». En Google son una sola intención. Volumen real (DataForSEO, 12-2026): Guadalajara 390, Torrejón 290, Alcalá 220, Coslada 170, San Fernando 90, Azuqueca 40, Meco 10, Camarma 0 en la forma «reformas {ciudad}».
+>
 > **Variantes con preposición:** En Alcalá, Coslada y San Fernando, la forma "reformas en {ciudad}" tiene tanto volumen como la forma directa. Cubrir en H2, FAQ y anchors internos. No en el title (solo cabe una keyword principal).
 
 ---
@@ -76,9 +78,9 @@ Formato de keyword principal: `{servicio} en {ciudad}`
 | Servicio | Keyword patrón combinada | Nota |
 |---|---|---|
 | reforma-banos | reforma de baños en {ciudad} | Extraer volumen por ciudad del research |
-| reformas-integrales | reformas integrales en {ciudad} | |
+| reformas-integrales | reforma integral en {ciudad}: precio y plazos | DEC-C12: «reformas integrales {ciudad}» es de la zona. La combinada se enfoca en precio, plazo y alcance con instalaciones nuevas, y enlaza a la zona |
 | reforma-cocinas | reforma de cocinas en {ciudad} | |
-| reforma-pisos | reforma de pisos en {ciudad} | |
+| reforma-pisos | reforma de piso en {ciudad} sin renovar instalaciones (reforma parcial) | DEC-C12: reforma que no toca agua, gas, calefacción ni electricidad, igual que «Reforma de piso (solo acabados)» en `calculator.ts`. «reforma parcial piso» tiene 10 búsquedas/mes y «reforma piso» 880: el title conserva «piso» |
 | locales-comerciales | reforma locales {ciudad} | |
 | comunidades-vecinos | reformas comunidades {ciudad} | Anti-canicabización con hub de servicio: resumir "rehabilitación de edificios" y enlazar al hub |
 
@@ -123,3 +125,4 @@ porque las keywords de precio tienen alto volumen y baja dificultad en mercados 
 - **"cambio de bañera por ducha"** → asignado a `/servicios/reforma-banos/` (hub). Las combinadas no desarrollan este H2 en extenso; mencionan el servicio y enlazan al hub.
 - **"rehabilitación de edificios"** → asignado a `/servicios/comunidades-vecinos/`. Las combinadas de comunidades-vecinos en cada ciudad no repiten el desarrollo; mencionan en 2-3 frases y enlazan al hub.
 - **"empresa de reformas {ciudad}"** → asignado al hub de zona correspondiente. El home usa "Corredor del Henares" como modificador geográfico, no compite con los hubs de zona.
+- **«reformas integrales {ciudad}» y «reforma piso {ciudad}»** → asignados a la zona (DEC-C12). Las combinadas de integrales y pisos no usan esa forma en title ni H1; resumen y enlazan a la zona.

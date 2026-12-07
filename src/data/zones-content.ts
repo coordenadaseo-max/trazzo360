@@ -27,7 +27,7 @@ export const ZONE_FAQS: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: '¿Cuánto tiempo lleva una reforma integral en Alcalá de Henares?',
-      a: 'Una reforma integral de piso de 80-90 m² con instalaciones, baño, cocina, suelos y pintura lleva entre 10 y 14 semanas en condiciones normales. Si la reforma es parcial (baño y cocina con instalaciones en buen estado), el plazo habitual es de 4-6 semanas. La fecha de entrega queda fijada en el contrato.',
+      a: 'Una reforma integral de piso de 80-90 m² con instalaciones, baño, cocina, suelos y pintura lleva entre 10 y 14 semanas en condiciones normales. Si las instalaciones están en buen estado y no se renuevan, la reforma del piso (suelos, pintura, puertas, baño y cocina) lleva de 5 a 12 semanas según calidades. La fecha de entrega queda fijada en el contrato.',
     },
     {
       q: '¿Trabajáis también en chalets y adosados en Alcalá de Henares?',
@@ -55,11 +55,11 @@ export const ZONE_FAQS: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: '¿Cuánto cuesta una reforma de baño en Torrejón de Ardoz?',
-      a: 'Una reforma de baño con ducha de obra, alicatado completo hasta el techo y sanitarios nuevos parte de 3.500-4.500€ en gama media. El precio depende de los metros y las partidas incluidas. La calculadora de precios del sitio da una orientación antes de la visita técnica gratuita.',
+      a: 'Una reforma de baño con ducha de obra, alicatado completo hasta el techo y sanitarios nuevos cuesta de 3.500 a 5.000 € en calidad esencial y de 5.000 a 7.500 € en media para un baño estándar de 4–6 m², sin IVA. El precio depende de los metros y las partidas incluidas. La calculadora de precios del sitio da una orientación antes de la visita técnica gratuita.',
     },
     {
       q: '¿Cuánto tiempo tarda una reforma integral de piso en Torrejón de Ardoz?',
-      a: 'Una reforma integral de 80-90 m² que incluye instalaciones, baño, cocina, suelos y pintura lleva entre 10 y 14 semanas según el alcance. Si la reforma es parcial, baño y cocina con instalaciones en buen estado pueden completarse en 4-6 semanas. La fecha de entrega queda fijada en el contrato antes de empezar.',
+      a: 'Una reforma integral de 80-90 m² que incluye instalaciones, baño, cocina, suelos y pintura lleva entre 10 y 14 semanas según el alcance. Si las instalaciones están en buen estado y no se renuevan, la reforma del piso (suelos, pintura, puertas, baño y cocina) lleva de 5 a 12 semanas según calidades. La fecha de entrega queda fijada en el contrato antes de empezar.',
     },
     {
       q: '¿Hay diferencias en el alcance de la reforma según el barrio de Torrejón?',
@@ -87,7 +87,7 @@ export const ZONE_FAQS: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: '¿Cuánto cuesta reformar un baño en Coslada?',
-      a: 'Una reforma de baño con cambio de bañera por ducha de obra, alicatado hasta el techo, sanitarios nuevos y mueble de baño parte de 3.500-4.500€ en gama media, dependiendo de los metros y materiales elegidos. El precio exacto requiere medidas y ver el estado actual. La visita técnica es gratuita y sin compromiso.',
+      a: 'Una reforma de baño con cambio de bañera por ducha de obra, alicatado hasta el techo, sanitarios nuevos y mueble de baño cuesta de 3.500 a 5.000 € en calidad esencial y de 5.000 a 7.500 € en media para un baño estándar de 4–6 m², sin IVA, dependiendo de los metros y materiales elegidos. El precio exacto requiere medidas y ver el estado actual. La visita técnica es gratuita y sin compromiso.',
     },
     {
       q: '¿Cuánto tiempo tarda una reforma en Coslada?',
@@ -111,7 +111,7 @@ export const ZONE_FAQS: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: '¿Cuánto cuesta reformar un piso en San Fernando de Henares?',
-      a: 'Depende del alcance y el estado de partida. Una reforma de baño parte de 3.500-4.500€ en gama media. Una reforma integral de piso de 80 m² con instalaciones puede estar entre 30.000 y 50.000€ según el estado de las instalaciones y los materiales elegidos. El presupuesto cerrado lo recibes tras la visita técnica gratuita.',
+      a: 'Depende del alcance y el estado de partida. Una reforma de baño cuesta de 3.500 a 5.000 € en calidad esencial y de 5.000 a 7.500 € en media para un baño estándar de 4–6 m², sin IVA. Una reforma integral de piso de 80 m² con instalaciones parte de 52.000–64.000 € sin IVA en calidad esencial, según el estado de las instalaciones y los materiales elegidos. El presupuesto cerrado lo recibes tras la visita técnica gratuita.',
     },
     {
       q: '¿Cuánto tiempo lleva reformar un piso en San Fernando de Henares?',
@@ -135,11 +135,11 @@ export const ZONE_FAQS: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: '¿Cuánto cuesta reformar un piso en Guadalajara?',
-      a: 'El precio depende del alcance, la superficie y el estado de partida de las instalaciones. Una reforma integral de piso de 80-90 m² con instalaciones, baño, cocina, suelos y pintura en gama media parte de 35.000-50.000€. El primer paso para una cifra ajustada es la visita técnica gratuita, que evalúa el estado real antes de cerrar ningún número.',
+      a: 'El precio depende del alcance, la superficie y el estado de partida de las instalaciones. Una reforma integral de piso de 80-90 m² con instalaciones, baño, cocina, suelos y pintura parte de 52.000–72.000 € en calidad esencial y de 64.000–90.000 € en media, sin IVA. El primer paso para una cifra ajustada es la visita técnica gratuita, que evalúa el estado real antes de cerrar ningún número.',
     },
     {
       q: '¿Cuánto tiempo tarda una reforma integral en Guadalajara?',
-      a: 'Una reforma integral de 80-90 m² con instalaciones completas lleva entre 10 y 14 semanas. Una reforma parcial de baño y cocina, con instalaciones en buen estado, puede completarse en 4-6 semanas. La fecha de entrega queda fijada en el contrato antes de empezar la obra.',
+      a: 'Una reforma integral de 80-90 m² con instalaciones completas lleva entre 10 y 14 semanas. Si las instalaciones están en buen estado y no se renuevan, la reforma del piso (suelos, pintura, puertas, baño y cocina) lleva de 5 a 12 semanas según calidades. La fecha de entrega queda fijada en el contrato antes de empezar la obra.',
     },
     {
       q: '¿Qué diferencia hay entre reformar en el Balconcillo y en Aguas Vivas en Guadalajara?',
@@ -163,7 +163,7 @@ export const ZONE_FAQS: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: '¿Cuánto cuesta reformar un baño en Azuqueca de Henares?',
-      a: 'Una reforma de baño con ducha de obra, alicatado hasta el techo, sanitarios y mueble parte de 3.500-4.500€ en gama media. El precio depende de los metros, el estado actual de la fontanería y los materiales elegidos. La visita técnica gratuita da la cifra ajustada al caso concreto.',
+      a: 'Una reforma de baño con ducha de obra, alicatado hasta el techo, sanitarios y mueble cuesta de 3.500 a 5.000 € en calidad esencial y de 5.000 a 7.500 € en media para un baño estándar de 4–6 m², sin IVA. El precio depende de los metros, el estado actual de la fontanería y los materiales elegidos. La visita técnica gratuita da la cifra ajustada al caso concreto.',
     },
     {
       q: '¿El hecho de que Azuqueca pertenezca a Guadalajara afecta al proceso de reforma?',

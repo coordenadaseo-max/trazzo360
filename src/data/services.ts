@@ -6,7 +6,7 @@ export const SERVICES = [
     anchorLabel: 'Reformas integrales',
     relatedServices: ['reforma-pisos', 'reforma-banos', 'reforma-cocinas'],
     icon: '🏠',
-    headline: 'Un responsable único coordina todos los gremios. Sin subcontratas, sin extras.',
+    headline: 'Un responsable único coordina todos los gremios, y entran siempre los mismos equipos.',
     heroCopy: 'Una reforma integral no empieza eligiendo materiales ni acabados. Primero hay que decidir qué distribución quieres conservar, qué instalaciones merece la pena renovar y qué debe quedar cerrado antes de abrir la obra. Hacemos reformas integrales en el Corredor del Henares con un único interlocutor que gestiona todos los gremios, un presupuesto que deja claro qué está incluido desde el inicio y una fecha de entrega garantizada por escrito. Sin subcontratas desconocidas, sin facturas extra, sin excusas para no cumplir el plazo.',
     desc: 'Reformamos tu piso, ático o chalet completamente. Diseño, gestión de permisos, ejecución y entrega llave en mano. Sin sorpresas en el precio.',
     body: [
@@ -27,10 +27,10 @@ export const SERVICES = [
       { title: 'Proyecto y licencia', desc: 'Redactamos el proyecto y gestionamos la licencia de obras en el ayuntamiento. Nos encargamos de toda la burocracia.' },
       { title: 'Derribo e instalaciones', desc: 'Vaciado, demolición de tabiques y ejecución de instalaciones nuevas de electricidad y fontanería con materiales homologados.' },
       { title: 'Albañilería y acabados', desc: 'Solados, alicatados, falso techo, carpintería interior, baño, cocina y pintura final. Coordinación de todos los gremios. Un interlocutor único.' },
-      { title: 'Entrega llave en mano', desc: 'Revisión final contigo, limpieza de obra y entrega con garantía de 2 años en materiales y mano de obra.' },
+      { title: 'Entrega llave en mano', desc: 'Revisión final contigo, limpieza de obra y entrega con garantía de 2 años sobre la ejecución. Los materiales, con la garantía del fabricante.' },
     ],
     priceTable: [
-      { label: 'Reforma de acabados (sin renovar instalaciones)', price: '300–500 €/m²', includes: 'Suelos, pintura, carpintería, baño y cocina. Cuadro y fontanería existentes se conservan si están en buen estado.' },
+      { label: 'Reforma de acabados (sin renovar instalaciones)', price: '350–800 €/m²', includes: 'Suelos, pintura, carpintería, baño y cocina. Cuadro y fontanería existentes se conservan si están en buen estado.' },
       { label: 'Reforma integral esencial (instalaciones nuevas)', price: '650–800 €/m²', includes: 'Cuadro eléctrico nuevo, fontanería completa, redistribución, baño, cocina y acabados.' },
       { label: 'Reforma integral media', price: '800–1.000 €/m²', includes: 'Como la esencial con materiales de calidad media-alta: porcelánicos, muebles a medida, carpintería de aluminio.' },
       { label: 'Reforma integral alta', price: '1.000–1.400 €/m²', includes: 'Materiales premium, proyecto de diseño de interiores, domótica básica y acabados singulares.' },
@@ -58,7 +58,7 @@ export const SERVICES = [
       },
       {
         q: '¿Cuánto dura una reforma integral?',
-        a: 'Una reforma completa de un piso de 70–90 m² lleva entre 8 y 14 semanas según el alcance y si hay redistribución de tabiques. La fecha de entrega se fija en el contrato y, si nos retrasamos por causas propias, aplicamos las penalizaciones pactadas por escrito.',
+        a: 'Una reforma completa de un piso de 70–90 m² lleva de 10 a 14 semanas en calidad esencial, de 12 a 16 en media y de 14 a 20 en alta, según el alcance y si hay redistribución de tabiques. La fecha de entrega se fija en el contrato y, si nos retrasamos por causas propias, aplicamos las penalizaciones pactadas por escrito.',
       },
       {
         q: '¿Cómo comparo dos presupuestos de reforma integral?',

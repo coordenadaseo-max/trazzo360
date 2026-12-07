@@ -116,7 +116,7 @@ const zoneSchema = {
   name: `Obras y reformas en ${zone.name}`,
   url: `${SITE.url}/zonas/${zone.slug}/`,
   description: `Trazzo360, empresa de reformas en ${zone.name}. Reformas integrales, baños, cocinas, pisos y locales. Precio cerrado y presupuesto gratuito.`,
-  provider: { '@type': 'GeneralContractor', '@id': `${SITE.url}/#business` },
+  provider: { '@id': `${SITE.url}/#business` },
   areaServed: { '@type': 'City', name: zone.name },
 };
 const faqSchema = {
@@ -137,7 +137,7 @@ const faqSchema = {
 >
 
   <!-- Breadcrumb -->
-  <Breadcrumb items={[{ label: 'Zonas' }, { label: zone.name }]} />
+  <Breadcrumb items={[{ label: zone.name }]} />
 
   <!-- ── Hero A: dos columnas ── -->
   <section class="bg-[#111827] py-20 lg:py-28" aria-labelledby="h-hero">

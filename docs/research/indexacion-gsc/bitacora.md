@@ -1176,6 +1176,39 @@ Se marcan formalmente al cierre.
 6. Lectura de las tandas con la tabla del plan, y predicciones 3, 4 y 7.
 7. Estadísticas de rastreo, sitemaps y clics. Ojo a la ventana de 90 días.
 
+## 07-12-2026: resumen intermedio y diagnóstico de contenido
+
+Sin datos nuevos de Search Console. Tres cosas, ninguna cambia la web:
+
+- **Resumen intermedio de la fase 2**, pedido por el titular: [2026-12-07-resumen-estado.md](./2026-12-07-resumen-estado.md). No sustituye a la retrospectiva de cierre.
+- **Diagnóstico de contenido para la fase 3**, empezado a petición del titular, que no quiere esperar al 27-12 para mejorar contenidos: [2026-12-07-diagnostico-contenido.md](./2026-12-07-diagnostico-contenido.md). Se apoya en la build del 24-11 y en lo anotado aquí. Falta la exportación completa de Rendimiento (apartado 5 del diagnóstico).
+- **`CLAUDE.md` corregido:** decía que `npm run check` fallaba por `TU_TELEFONO` y `YOUR_FORM_ID`. El teléfono y Formspree están en producción desde septiembre (DEC-A13, DEC-A26) y `check` pasa desde el 11-09 (DEC-A28). Comprobado hoy sobre la build del 24-11. Es otro caso de dato sin fecha, como el «14-09» de M1.
+
+**Compatibilidad con la fase 2.** El diagnóstico confirma que el texto de cada combinada vive en `src/data/content/*.ts`, fuera de la plantilla congelada. Mejorar el contenido de las otras 46 combinadas no rompe las reglas del plan, siempre que cada cambio se anote en «Cambios» antes de publicarlo. Precaución añadida: empezar por municipios que no sean Coslada ni San Fernando, para no mover las consultas que miden M1 y la comparación de Coslada.
+
+**Decisiones pendientes del titular antes del 13-12**, que se anotan aquí cuando se tomen:
+
+1. Predicción 5: ¿se juzga con el plazo escrito (20-12) o con el alargado (27-12)? Propuesta: 20-12, con lo que pase hasta el 27-12 anotado aparte.
+2. Predicción 7: el 13-12 aún no habrá datos de ese día. Propuesta: leerla el 20-12, con el rango cerrado en el 13-12.
+3. Umbrales de M1: qué cuenta como que San Fernando «vuelve a tener impresiones» y qué es que Coslada «no cambia».
+4. Alcance de la congelación: `global.css` y los componentes compartidos también cambian las 4 páginas.
+5. Del diagnóstico: decisiones D1 a D5 (apartado 6).
+
+### 07-12: exportación completa de Rendimiento
+
+El titular exporta Rendimiento completo (pestañas «Páginas» y «Consultas»), guardado fuera del repositorio en `~/Desktop/Datos-GSC-trazzo360-curar-contenido/`. Dos rangos, con datos hasta el 05-12: «últimos 3 meses» (cubre desde la publicación) y del 22-11 al 05-12. Análisis completo en el apartado 5 del [diagnóstico de contenido](./2026-12-07-diagnostico-contenido.md). Lo que afecta a esta bitácora:
+
+- **Clics:** 9 en toda la historia, 0 del 22-11 al 05-12. Impresiones diarias del 22-11 al 05-12: de 355 a 621, sin tendencia.
+- **M1, visto antes de tiempo.** `/reformas-integrales/san-fernando-de-henares/` tiene 8 impresiones hacia la posición 53,5 del 22-11 al 05-12. Como la línea base no tenía ninguna del 21-11 al 29-11, son del 30-11 al 05-12. No se sabe si son anteriores o posteriores al rastreo del 03-12. **No es la lectura de M1** (13-12), pero los umbrales de M1 todavía no estaban fijados: si se fijan ahora, se anota que fue después de ver este dato. Control: `/reformas-integrales/coslada/`, 162 impresiones hacia la 71,4 en el mismo rango.
+- **`/reforma-cocinas/coslada/` (A8): 0 impresiones del 22-11 al 05-12**, frente a 187 hacia la 63 en la lectura del día 21. Sus consultas también están a cero. Se inspecciona: estado, último rastreo y canónica. No es una de las 4 páginas congeladas, pero es de Coslada: solicitarla o cambiarla se valora pensando en M1. También quedan a cero, con poco volumen, `/reforma-banos/san-fernando-de-henares/` (15 antes) y `/locales-comerciales/coslada/` (14).
+- **Predicción 7** («clics del 22-11 al 13-12 no pasan de 15»): 0 a 05-12.
+- **Último uso de «últimos 3 meses».** Desde el 13-12 ese rango deja fuera los primeros días de la web. Las próximas exportaciones, con rango personalizado desde el 13-09.
+
+### 07-12: inspección de cocinas de Coslada y consultas de Guadalajara por página
+
+- **`/reforma-cocinas/coslada/` sigue indexada** (inspección del titular). No se anotaron el último rastreo ni la canónica. Google la tiene y ha dejado de enseñarla, como a la combinada de integrales de San Fernando desde el 01-11. No se solicita ni se toca durante M1.
+- **Consultas filtradas por página** de la zona, integrales, pisos y locales de Guadalajara, desde el 22-11, guardadas fuera del repositorio. La zona y la combinada de integrales comparten 84 de 94 consultas: Google las alterna. La combinada de pisos tiene 6 impresiones, frente a unas 830 de búsquedas de piso y vivienda en Guadalajara. La de locales sale hacia la 6,7 en «reforma locales comerciales guadalajara». Análisis en el apartado 5.6 del [diagnóstico](./2026-12-07-diagnostico-contenido.md).
+
 ## Conclusiones
 
 Se rellena al cerrar cada prueba, con la fecha y con el dato que la sostiene.

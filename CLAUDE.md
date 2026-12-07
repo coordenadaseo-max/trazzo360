@@ -128,7 +128,8 @@ Hechos que **no** existen todavía y que no se pueden mencionar bajo ninguna for
 - `aggregateRating` y `Review` en JSON-LD solo se emiten si `SITE.reviewCount > 0` con reseñas reales. Conserva la lógica condicional; no la elimines ni la puentees.
 - `telephone` en JSON-LD solo se emite si no es placeholder. Conserva esa lógica.
 - Ninguna cifra comercial (obras, años, clientes) puede aparecer sin que yo la haya confirmado.
-- Los placeholders de lanzamiento ya identificados y aceptados (`TU_TELEFONO`, `YOUR_FORM_ID`, `TODO_CIF`, `TODO_RAZON_SOCIAL`, `TODO_DOMICILIO_FISCAL`) **no bloquean las tareas de desarrollo**. Están registrados y se resuelven antes del lanzamiento comercial, no antes de cada tarea. Ver §9.
+- **Teléfono, WhatsApp y formulario son datos reales en producción** desde septiembre de 2026 (DEC-A13 y DEC-A26). `TU_TELEFONO` y `YOUR_FORM_ID` ya no aparecen en ninguna página; solo sobreviven en las guardas del código, que se conservan.
+- Los únicos placeholders que quedan son los legales de `src/data/legal.ts` (`TODO_CIF`, `TODO_RAZON_SOCIAL`, `TODO_DOMICILIO_FISCAL`). **No se renderizan en ninguna página**: el responsable decidió no publicar esos datos por ahora (DEC-A28). No bloquean ninguna tarea. Ver §9.
 - Un placeholder **nuevo**, distinto de esa lista, sí es un fallo: márcalo como `TODO:` visible y avísame de forma destacada.
 
 ## 2. Imágenes: ilustrativas y de obra propia nunca se mezclan
@@ -606,16 +607,21 @@ Cobertura leída del código fuente de cada script. No es un resultado de ejecuc
 significa que la web sea visualmente consistente.** Ninguna comprobación automática cubre
 hoy la coherencia visual entre páginas: eso es revisión humana.
 
-### Placeholders: desarrollo frente a lanzamiento
+### Placeholders: estado
 
-`npm run check` falla hoy, y debe fallar: detecta `TU_TELEFONO` y `YOUR_FORM_ID` en `dist/`.
+`npm run check` pasa sin placeholders bloqueantes desde el 11-09-2026 (DEC-A28).
+Comprobado de nuevo el 07-12-2026 sobre la build del 24-11.
 
-- **No bloquea el desarrollo.** Son placeholders identificados y aceptados. Una tarea de
-  desarrollo se cierra con `build` + `audit`, que no los miran.
-- **Sí bloquea el lanzamiento comercial.** Mientras `check` falle, el sitio no se publica
-  para captar clientes: no hay teléfono al que llamar ni formulario que entregue el aviso.
-- La señal roja no se silencia ni se elude para dar una tarea por cerrada. Se apaga
-  sustituyendo los datos reales, y hasta entonces se acepta como estado conocido.
+- **Teléfono, WhatsApp y Formspree son reales** (DEC-A13, DEC-A26). Las guardas
+  `!== 'TU_TELEFONO'` y `!== 'YOUR_FORM_ID'` se conservan: si alguien vuelve a dejar un
+  placeholder, el bloque desaparece en vez de publicarse roto o de perder leads en silencio.
+- **CIF, razón social y domicilio fiscal** siguen como `TODO_` en `src/data/legal.ts` y no
+  se muestran en ninguna página (DEC-A28). `check` los sigue buscando: si un día se
+  renderizan sin dato real, fallará.
+- `check` también imprime **advertencias de revisión manual**. No bloquean, pero se leen
+  antes de publicar.
+- **Si `check` vuelve a fallar, es una regresión.** No se silencia ni se elude para dar una
+  tarea por cerrada: se corrige el dato.
 
 ---
 

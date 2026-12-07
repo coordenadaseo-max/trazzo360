@@ -412,8 +412,10 @@ Mínimo: 40m² (esencial mínimo real: 26.000€)
 | Dato | Valor actual | Estado | Notas |
 |---|---|---|---|
 | `SITE.name` | 'Trazzo360' | Definitivo | |
-| `SITE.phone` | 'TU_TELEFONO' | **BLOCKER** | Desbloquea: header, WhatsApp, horario, schema |
-| `SITE.whatsapp` | 'TU_TELEFONO' | **BLOCKER** | Mismo número que phone |
+| `SITE.phone` | '+34614530656' (visible: '614 53 06 56') | Definitivo (DEC-A13) | E.164 para `tel:` y el `telephone` del schema |
+| `SITE.whatsapp` | '34614530656' | Definitivo (DEC-A13) | `wa.me` exige el prefijo sin `+` |
+| `SITE.formspreeId` | 'xjyvzpal' | Definitivo (DEC-A26) | Endpoint público, no es una credencial |
+| `SITE.hours` | 'Lun-Vie 8:00-20:00 · Sáb 9:00-14:00' | Definitivo (confirmado por el titular el 2026-12-07) | Se publica en las 75 páginas y en `openingHoursSpecification` desde DEC-A13 |
 | `SITE.email` | 'info@trazzo360.es' | Definitivo | |
 | `SITE.address` | 'Corredor del Henares, Madrid' | Área descriptiva | NO usar como domicilio legal |
 | `SITE.mainCity` | 'Torrejón de Ardoz' | Definitivo | Nunca cambiar a Alcalá |
@@ -512,23 +514,24 @@ Búsqueda local
 
 ## 13. Pre-Launch Blockers
 
-Estado actual: **READY FOR PRE-LAUNCH DATA** (Lote F, 2026-08-21)
+Estado actual: **sitio publicado el 13-09-2026.** `npm run check` pasa sin placeholders bloqueantes desde el 11-09-2026 (DEC-A28); comprobado de nuevo el 07-12-2026. El estado de los placeholders se describe en `CLAUDE.md` §9.
 
-### PRE-LAUNCH BLOCKER (obligatorios antes de publicar)
+### Bloqueantes de lanzamiento: resueltos
 
-| # | Dato | Archivo(s) | Acción requerida |
-|---|---|---|---|
-| 1 | Teléfono real | `src/data/site.ts` | Sustituir 'TU_TELEFONO' en phone, phoneDisplay, whatsapp. Desbloquea: header, WhatsApp, horario, schema JSON-LD |
-| 2 | WhatsApp | `src/data/site.ts` | Mismo número que phone. Condicional ya implementado; con dato real, el botón aparece. |
-| 3 | Formspree ID | `src/pages/contacto.astro:45` | Crear cuenta en formspree.io + copiar ID + sustituir YOUR_FORM_ID |
-| 4 | CIF/NIF | `aviso-legal.astro:32`, `privacidad.astro:31` | Sustituir [Completar con tu CIF/NIF] |
-| 5 | Domicilio social | `aviso-legal.astro:33`, `privacidad.astro:32` y luego `site.ts` | Sustituir [Completar con domicilio social real] |
+| # | Dato | Cómo se resolvió |
+|---|---|---|
+| 1 | Teléfono real | Dato real en `src/data/site.ts` (DEC-A13, 2026-09-10) |
+| 2 | WhatsApp | Mismo número, en el formato de `wa.me` (DEC-A13) |
+| 3 | Formspree ID | `formspreeId` real en `src/data/site.ts` (DEC-A26, 2026-09-11) |
+| 4 | CIF/NIF | **Retirado, no rellenado**: el titular no lo publica por ahora (DEC-A28). Sigue como `TODO_CIF` en `src/data/legal.ts`, sin renderizarse |
+| 5 | Domicilio social | **Retirado, no rellenado** (DEC-A28). Sigue como `TODO_DOMICILIO_FISCAL` en `src/data/legal.ts`, sin renderizarse |
+| 6 | Años de experiencia | Publicables como experiencia de la persona, no de la empresa (DEC-A09) |
 
-### PENDIENTE DE AUTORIZACIÓN (del titular)
+### PENDIENTE DEL TITULAR
 
 | # | Dato | Archivo(s) | Condición |
 |---|---|---|---|
-| 1 | Confirmación de yearsInTrade | `index.astro:287`, `como-trabajamos.astro:93` | Cuando el titular confirme la cifra: descomentar bloques marcados `PRE-LAUNCH BLOCKER: cifra de años`. No depende del registro de empresa. |
+| 1 | Bloque «Respondemos en Xh» | `contacto.astro:140` | Comentado, pendiente de validación del titular. `CLAUDE.md` §6.2 desaconseja ese tono |
 
 ### OPCIONAL / FUTURO (no blocker)
 
@@ -549,6 +552,8 @@ Estado actual: **READY FOR PRE-LAUNCH DATA** (Lote F, 2026-08-21)
 
 ### Secuencia de lanzamiento
 
+> **Histórica.** Se ejecutó en septiembre de 2026 y el sitio se publicó el 13-09. Se conserva como registro; no es una lista de tareas pendientes.
+
 1. Titular entrega: teléfono, CIF/NIF, domicilio social
 2. Crear cuenta Formspree + copiar ID
 3. Editar `src/data/site.ts` con teléfono y domicilio social
@@ -561,4 +566,4 @@ Estado actual: **READY FOR PRE-LAUNCH DATA** (Lote F, 2026-08-21)
 10. Verificar formulario con envío real
 ---
 
-*Última actualización: 2026-08-22. Este documento no se modifica sin razón explícita y sin actualizar `docs/DECISION-REGISTER.md`.*
+*Última actualización: 2026-12-07 (§9.2 y §13 alineados con DEC-A09, DEC-A13, DEC-A26 y DEC-A28, ya registradas; sin decisión nueva). Este documento no se modifica sin razón explícita y sin actualizar `docs/DECISION-REGISTER.md`.*

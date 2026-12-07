@@ -1253,6 +1253,31 @@ Tres cambios, cada uno con su control:
 
 **Pendiente del titular antes del 13-12:** exportar «Consultas» por página de integrales de Torrejón y Alcalá, del 22-11 al 05-12 (línea base de F3-C).
 
+## 07-12-2026: el titular abandona el plan y corrige los H1
+
+El titular decide dejar el [plan de la fase 3](./2026-12-07-plan-fase-3.md) y llevar él el mando. La bitácora sigue registrando lo que se hace. **Consecuencia:** desde hoy no hay pruebas con control. Ni M1 ni F3-A, F3-B y F3-C se pueden leer como experimentos, porque esta tanda toca a la vez las páginas de prueba y las de control (las 8 zonas, incluidas Coslada y San Fernando, y la plantilla de combinadas). Lo que pase en Search Console desde aquí se lee como evolución del sitio entero, no como efecto de un cambio concreto.
+
+Cambios de esta tanda: todas las URL del punto 1 de la auditoría del 07-12, cuyo H1 no contenía la búsqueda que tenía que captar.
+
+| URL | H1 antes | H1 ahora | Title |
+|---|---|---|---|
+| 8 de `/locales-comerciales/{municipio}/` | Local Comercial en X | Reforma de Locales Comerciales en X | Empieza por «Reforma de Locales…» en las 8 |
+| 8 de `/comunidades-vecinos/{municipio}/` | Comunidades de Vecinos en X | Reforma de Comunidades de Vecinos en X | Empieza por «Reforma de Comunidades…» en las 8 |
+| 8 de `/zonas/{municipio}/` | Reformas en X | Empresa de reformas en X | Sin cambios (ya decía «Empresa de Reformas en X») |
+| `/servicios/comunidades-vecinos/` | Comunidades de propietarios en el Corredor del Henares | Rehabilitación de edificios en el Corredor del Henares | Sin cambios (ya lo llevaba) |
+| 3 guías `/guias/cuanto-cuesta-…/` | … en 2025 | … en 2027 | … en 2027 |
+| `/como-trabajamos/` | Cómo trabajamos en Trazzo360 | Cómo trabajamos con precio cerrado y garantía | Cómo Trabajamos: Precio Cerrado y Garantía |
+| `/contacto/` | Cuéntanos tu reforma | Presupuesto gratis para tu reforma | Sin cambios |
+
+Detalles:
+
+- En las zonas, la línea pequeña sobre el H1 decía «Empresa de reformas en X». Ahora que lo dice el H1, pasa a «Corredor del Henares · {provincia}» para no repetirlo.
+- En los municipios de nombre largo (San Fernando, Camarma, Torrejón, Alcalá, Azuqueca), el title se fija a mano para que quepa en 50–60 caracteres.
+- En las guías, el año 2027 se pone ya para que valga todo el año que entra. Hay que pasarlo a 2028 en diciembre de 2027.
+- De paso se quita de `Layout.astro` el comentario «PRE-LAUNCH BLOCKER» del horario, que estaba confirmado.
+
+Verificación: build de 76 páginas y `npm run audit` limpio (titles y metas en rango, schema, enlaces, diseño y documentos). H1 revisados a 375 px y a 1440 px en las páginas más largas: caben sin desbordar.
+
 ## Conclusiones
 
 Se rellena al cerrar cada prueba, con la fecha y con el dato que la sostiene.

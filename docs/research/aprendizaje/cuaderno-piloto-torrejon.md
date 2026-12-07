@@ -57,7 +57,7 @@ Al cambiar el contenido del piloto revisamos que todo coincidiera, y apareció e
 
 **La regla que te llevas:** cada vez que cambies un texto, pregúntate qué más lo repite: la meta, el schema, las migas, el texto de los enlaces que llegan a esa página, el sitemap. Todo tiene que contar la misma historia.
 
-Queda pendiente lo mismo en los 6 hubs de servicio: su miga visible incluye «Servicios», que tampoco es una página.
+Lo mismo pasaba en los 6 hubs de servicio con «Servicios». Se corrigió el 08-12 (DEC-E12, ver §10).
 
 ## 5. Qué vamos a medir
 
@@ -68,6 +68,8 @@ Dejamos pasar entre 6 y 8 semanas sin tocar estas páginas. Google necesita volv
 - La combinada de integrales, ¿empieza a salir en búsquedas de precio?
 
 Si sale bien, el patrón se extiende a los otros 7 municipios. Si no, ajustamos antes de extenderlo.
+
+**Actualización del 08-12:** decidiste extenderlo ya, sin esperar. Lo que cambia, en el §7.
 
 ## 6. La fase de diseño, al final
 
@@ -86,3 +88,51 @@ El diseño se trabaja cuando el contenido esté estable, por una razón práctic
 **Mientras tanto.** Si al tocar contenido veo una mejora de diseño clara y segura (accesibilidad, legibilidad en el móvil, un precio que se parte en dos líneas), la aplico y la anoto aquí. Lo que cambie la identidad visual espera a la fase de diseño.
 
 Ejemplo de ese tipo de mejora, aplicado ya: en la zona de Torrejón, «350 €/m²» se partía en dos líneas en el móvil. Se une con un espacio que no permite el salto de línea.
+
+---
+
+## 7. Extender sin esperar: qué ganamos y qué perdemos (08-12)
+
+Decidiste aplicar el patrón a los 8 municipios a la vez. Es una decisión legítima, pero conviene que sepas qué se cambia:
+
+- **Ganamos tiempo.** Si el patrón es bueno, los 8 municipios empiezan a mejorar ya, no dentro de dos meses.
+- **Perdemos el grupo de control.** Con Torrejón solo, podíamos comparar «lo que cambió» contra «lo que no». Ahora todo cambia a la vez. Si en enero suben las visitas, no sabremos del todo si fue por nuestros cambios o porque enero es mes de reformas.
+
+**Cómo lo compensamos:** guardamos la foto de Search Console del 07-12 como línea base y comparamos cada municipio contra sí mismo. Además, la pregunta concreta (¿la búsqueda «reformas integrales X» se queda ya en la zona?) no depende de la temporada, así que sigue siendo una medición limpia.
+
+## 8. Cómo se fija un precio que no tienes (08-12)
+
+Meco y Camarma tienen sobre todo casas, no pisos, y la calculadora solo sabía de pisos. Las FAQ decían que reformar un adosado entero costaba 50.000–90.000 €. Hecha la cuenta, salía a **333–450 €/m²**: más barato que reformar un piso *sin* cambiar instalaciones. Un precio así atrae al cliente equivocado y obliga a subirlo en la visita, que es justo lo que la web promete no hacer.
+
+**El método que usamos:**
+
+1. **Buscar el suelo y el techo del mercado.** Los agregadores (habitissimo) dan el suelo: recogen presupuestos de cualquier empresa, también de las que no renuevan instalaciones. Las empresas de gama media de Madrid dan el techo razonable.
+2. **Colocarse en medio con un motivo.** 600–750 €/m² en calidad esencial queda por encima del suelo y por debajo del techo. Eso es «ni el más barato ni el más caro».
+3. **Comprobar que encaja con tus otros precios.** Por m² sale algo menos que un piso (650 €/m²), porque los costes fijos se reparten entre más metros. El total sale más caro, porque la casa es más grande. Si hubiera salido al revés, algo estaría mal.
+4. **Decir qué no incluye.** La cubierta y la fachada cambian demasiado de una casa a otra. Se presupuestan aparte y se dice claramente.
+
+El detalle y las fuentes están en `docs/research/keywords/2026-12-08-precio-unifamiliar.md`, y la decisión en DEC-C13.
+
+## 9. No todos los servicios son la misma búsqueda (08-12)
+
+Comprobamos en Google si «reforma baño Torrejón» o «reforma local Coslada» son, en el fondo, la misma búsqueda que «reformas Torrejón». Si lo fueran, sobrarían esas páginas.
+
+- **Baño y cocina:** Google muestra especialistas, imágenes y fotos de baños o cocinas. Es otra intención: quien busca eso ya sabe qué quiere reformar. Su página se mantiene.
+- **Locales y comunidades:** casi nadie las trabaja bien. En Coslada solo aparece una página de locales, y es de Madrid. En comunidades de Alcalá salen noticias del ayuntamiento. **Eso es una oportunidad:** con poca competencia, una página buena puede subir rápido.
+
+**La regla que te llevas:** antes de fusionar o separar páginas, mira qué enseña Google para cada búsqueda. Si enseña lo mismo, es una página. Si enseña cosas distintas, son dos.
+
+## 10. Lo que arreglamos en todo el sitio (08-12)
+
+**Plantillas, no páginas.** Las 48 combinadas salen de una sola plantilla. Corregir la plantilla corrige 48 páginas de golpe, y también las equivoca de golpe. Por eso cada cambio se comprueba sobre el HTML final de todas, no sobre una:
+
+- **Dos H2 que repetían la keyword** («Reforma de baños en Coslada: qué se evalúa…» y «¿Reforma de baños en Coslada?»). Repetir la misma frase en el H1, en dos H2 y en el title no ayuda: Google lo lee como relleno. Ahora dicen lo que hay debajo: «Qué miramos en Coslada antes de cerrar el precio».
+- **Anchors que votaban por la página equivocada.** El enlace «Reformas integrales en Coslada» apuntaba a la combinada, pero esa búsqueda es de la zona. Ahora dice «Precio de una reforma integral en Coslada».
+- **«Respondemos el mismo día».** Suena a centralita y estaba prohibido (DEC-B10). Fuera.
+
+**Migas que no coincidían.** El hub de locales se llamaba de tres formas: «Locales Comerciales» en su miga, «Reforma de Locales Comerciales» en su schema y «Reformas de Locales Comerciales» en las combinadas. Ahora el nombre sale de un solo sitio (`services.ts`) y es el mismo en las 55 páginas que lo nombran. La miga «Servicios», que no lleva a ninguna página, desaparece (DEC-E12).
+
+**Un error mío, corregido.** El canon del sitio dice que toda tabla de datos se monta con el componente `DataTable`, que garantiza la accesibilidad. La tabla de precios del piloto de Torrejón la escribí a mano. Al extenderla a los 8 municipios la pasé al componente. La lección: antes de escribir un bloque nuevo, mirar si el sistema ya tiene uno.
+
+**La guía nueva** (`/guias/cuanto-cuesta-una-reforma-integral/`) apunta a «precio reforma integral», con 590 búsquedas al mes. Fíjate en un detalle: el title dice «Precio…» y el H1 dice «Cuánto cuesta…». Son la misma intención dicha de dos formas. Con eso la página cubre las dos búsquedas sin repetir la misma frase, y el H1 sigue el patrón de las otras tres guías.
+

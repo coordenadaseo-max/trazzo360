@@ -5,6 +5,16 @@ import DataTable from '../../components/ui/DataTable.astro';
 import Breadcrumb from '../../components/ui/Breadcrumb.astro';
 import { SITE } from '../../data/site';
 import FaqAccordion from '../../components/ui/FaqAccordion.astro';
+import { calcService, miles, MODIFIERS } from '../../data/calculator';
+
+// Cifras de referencia: salen de calculator.ts, que manda en precios y plazos.
+const PIS = calcService('reforma-pisos');
+const PP = PIS.pricesPerM2!;
+const REF_M2 = 70;
+const P70 = `${miles(REF_M2 * PP.esencial.min)} €`;
+const REDIST = `${miles(REF_M2 * PP.esencial.min * MODIFIERS.distribucion.options.find(o => o.key === 'parcial')!.factor)} €`;
+const semE = PIS.qualities.esencial.timelineWeeks;
+const eurM2 = (q: 'esencial' | 'media' | 'alta') => `${PP[q].min}–${PP[q].max} €/m²`;
 
 const title = 'Cuánto cuesta reformar un piso en 2027 | Trazzo360';
 const description = 'Cuánto cuesta reformar un piso en el Corredor del Henares: precios por m² y alcance, desglose por partidas y errores caros que evitar antes de firmar.';
@@ -22,7 +32,7 @@ const breadcrumbSchema = {
 const faqs = [
   {
     q: '¿Cuánto cuesta reformar un piso de 70 m²?',
-    a: 'Una reforma de acabados esencial de un piso de 60 m² (suelos, pintura y puertas, sin renovar instalaciones) parte de 21.000€ (350 €/m² · reforma-pisos · esencial · sin IVA). Para un alcance completo que incluya baño y cocina, el nivel de calidad sube y el precio también. Solo suelos y pintura en un piso de menor tamaño puede hacerse desde 8.000€. Si las instalaciones (cuadro eléctrico, fontanería) necesitan renovación, estamos ante una reforma integral. El presupuesto exacto cierra tras la visita técnica gratuita.',
+    a: `Una reforma de acabados esencial de un piso de ${REF_M2} m² (suelos, pintura y puertas, sin renovar instalaciones) parte de ${P70} sin IVA (${PP.esencial.min} €/m², orientativo y sujeto a visita técnica). Para un alcance completo que incluya baño y cocina, el nivel de calidad sube y el precio también. Solo suelos y pintura en un piso de menor tamaño puede hacerse desde 8.000€. Si las instalaciones (cuadro eléctrico, fontanería) necesitan renovación, estamos ante una reforma integral. El presupuesto exacto cierra tras la visita técnica gratuita.`,
   },
   {
     q: '¿Cuándo merece la pena hacer una reforma integral en lugar de solo baño y cocina?',
@@ -34,7 +44,7 @@ const faqs = [
   },
   {
     q: '¿Puedo seguir viviendo en el piso durante la reforma?',
-    a: 'En reformas parciales de un solo espacio (solo baño o solo cocina), sí, aunque con incomodidad. En reformas que afectan a suelos, tabiques e instalaciones a la vez, no es recomendable: el polvo y los cortes de suministros dificultan la convivencia. Si no tienes alternativa de alojamiento, diseñamos una secuencia por zonas para que siempre tengas una parte habitable.',
+    a: 'En muchos casos sí, sobre todo si la obra va por zonas y no deja sin uso a la vez el baño, la cocina y el dormitorio. Los días más incómodos son los de levantar suelos, porque el polvo llega a toda la casa. Si además hay que renovar instalaciones, ya es una reforma integral, y durante el derribo y las instalaciones no se puede vivir con normalidad.',
   },
   {
     q: '¿Qué se puede reformar con 10.000€ en un piso?',
@@ -95,7 +105,7 @@ const faqSchema = {
       </h1>
       <div class="border-l-4 border-[#A85535] pl-6 bg-[#F9F7F4] py-5 pr-6 mb-6">
         <p class="text-lg text-gray-800 leading-relaxed font-medium">
-          Una reforma de acabados esencial de un piso de 60 m² (suelos, pintura y puertas, sin renovar instalaciones) parte de 21.000€ (350 €/m² · sin IVA). Para alcances que incluyan baño y cocina, el precio es mayor según calidad elegida. Solo suelos y pintura puede hacerse desde 8.000€. Si las instalaciones necesitan renovación, es una reforma integral con un coste diferente. Estima tu caso con la <a href="/calculadora-precio-reforma/?servicio=reforma-pisos" class="text-[#A85535] underline hover:opacity-80">calculadora de precios</a>.
+          Una reforma de acabados esencial de un piso de {REF_M2} m² (suelos, pintura y puertas, sin renovar instalaciones) parte de {P70} sin IVA ({PP.esencial.min} €/m², orientativo y sujeto a visita técnica). Para alcances que incluyan baño y cocina, el precio es mayor según calidad elegida. Solo suelos y pintura puede hacerse desde 8.000€. Si las instalaciones necesitan renovación, es una reforma integral con un coste diferente. Estima tu caso con la <a href="/calculadora-precio-reforma/?servicio=reforma-pisos" class="text-[#A85535] underline hover:opacity-80">calculadora de precios</a>.
         </p>
       </div>
       <p class="text-gray-600 leading-relaxed">
@@ -123,8 +133,8 @@ const faqSchema = {
         ]}
         rows={[
           ["Suelos + pintura + carpintería (sin baño ni cocina)", "Desde 8.000€", "2–4 semanas"],
-          ["Acabados esencial · suelos, pintura y puertas (60 m²)", "Desde 21.000€", "5–8 semanas"],
-          ["Con redistribución de tabiques", "Desde 28.000€", "8–12 semanas"],
+          [`Acabados esencial · suelos, pintura y puertas (${REF_M2} m²)`, `Desde ${P70}`, `${semE[0]}–${semE[1]} semanas`],
+          [`Con redistribución de 1–2 tabiques (${REF_M2} m²)`, `Desde ${REDIST}`, "+1–3 semanas"],
           ["Si las instalaciones necesitan renovación", { v: "Ver Reformas Integrales", color: "apagado" }, "Desde 10 semanas"],
         ]}
       />
@@ -142,16 +152,16 @@ const faqSchema = {
             { head: "Incluye", soloDesktop: true, mini: true, color: "apagado" },
           ]}
           rows={[
-            ["Esencial", "350–450 €/m²", "Suelos, puertas y pintura"],
-            ["Media", "450–600 €/m²", "Baño + cocina + suelos + pintura"],
-            ["Alta", "600–800 €/m²", "Materiales premium, carpintería a medida"],
+            ["Esencial", eurM2('esencial'), "Suelos, puertas y pintura"],
+            ["Media", eurM2('media'), "Baño + cocina + suelos + pintura"],
+            ["Alta", eurM2('alta'), "Materiales premium, carpintería a medida"],
           ]}
         />
       </div>
 
       <div class="mt-4 bg-blue-50 border-l-4 border-blue-400 p-4">
         <p class="text-sm text-gray-700 leading-relaxed">
-          <span class="font-semibold">Si las instalaciones necesitan renovación:</span> una reforma integral (con cuadro eléctrico nuevo, fontanería completa y todo lo de acabados) cuesta entre 650€ y 1.400€/m² según calidad. Consulta la <a href="/servicios/reformas-integrales/" class="text-[#A85535] hover:underline font-medium">página de reformas integrales</a> para más detalles.
+          <span class="font-semibold">Si las instalaciones necesitan renovación:</span> una reforma integral (con cuadro eléctrico nuevo, fontanería completa y todo lo de acabados) cuesta entre 650€ y 1.400€/m² según calidad. El desglose por superficie y calidad está en la <a href="/guias/cuanto-cuesta-una-reforma-integral/" class="text-[#A85535] hover:underline font-medium">guía de precios de reforma integral</a>.
         </p>
       </div>
     </section>
@@ -175,7 +185,7 @@ const faqSchema = {
             <li>El objetivo es mejorar el aspecto y la funcionalidad</li>
             <li>El edificio es posterior a 1990</li>
           </ul>
-          <p class="decision-card__price">Desde 8.000€ solo suelos y pintura · desde 21.000€ acabados esencial (suelos, pintura y puertas · 60 m² · sin IVA)</p>
+          <p class="decision-card__price">Desde 8.000€ solo suelos y pintura · desde {P70} acabados esencial (suelos, pintura y puertas · {REF_M2} m² · sin IVA)</p>
         </div>
         <!-- Integral — protagonista -->
         <div class="decision-card decision-card--dark">
@@ -339,8 +349,8 @@ const faqSchema = {
           },
           {
             n: '04',
-            title: 'No planificar dónde vivir durante la reforma de vivienda',
-            desc: 'Una reforma de baño + cocina + suelos + pintura requiere 6–10 semanas en las que el piso no es habitable en condiciones normales. No planificarlo con antelación genera presión sobre los plazos y decisiones de material que no se han pensado bien.',
+            title: 'No planificar cómo vivir durante la reforma',
+            desc: 'En muchos casos se puede seguir viviendo en el piso si la obra va por zonas y no deja sin uso a la vez el baño, la cocina y el dormitorio. Pero hay que decidirlo antes de empezar, porque cambia el orden de los trabajos. Improvisarlo a mitad de obra alarga los plazos y obliga a decidir materiales con prisa.',
           },
           {
             n: '05',

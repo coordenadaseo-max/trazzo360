@@ -1,3 +1,14 @@
+import { calcService, miles, UNIFAMILIAR_INTEGRAL } from './calculator';
+
+// Cifras de las FAQ: salen de calculator.ts, nunca escritas a mano.
+const UNI = UNIFAMILIAR_INTEGRAL.pricesPerM2;
+const UNI_150_200 = `${miles(150 * UNI.esencial.min)} y ${miles(200 * UNI.esencial.max)} € sin IVA en calidad esencial (${UNI.esencial.min}–${UNI.esencial.max} €/m²), y entre ${miles(150 * UNI.media.min)} y ${miles(200 * UNI.media.max)} € en media`;
+const tramo = (slug: string, key: string) => calcService(slug).tranches!.find(t => t.key === key)!.prices;
+const BANO = tramo('reforma-banos', '4-6');
+const COCINA = tramo('reforma-cocinas', '8-12');
+const BANO_COCINA = `entre ${miles(BANO.esencial.min + COCINA.esencial.min)} y ${miles(BANO.esencial.max + COCINA.esencial.max)} € sin IVA en calidad esencial, y entre ${miles(BANO.media.min + COCINA.media.min)} y ${miles(BANO.media.max + COCINA.media.max)} € en media`;
+const sem = (slug: string) => { const q = calcService(slug).qualities; return `de ${q.esencial.timelineWeeks[0]} a ${q.alta.timelineWeeks[1]} semanas`; };
+
 export const ZONE_FAQS: Record<string, { q: string; a: string }[]> = {
   // ─── ALCALÁ — SIN CAMBIOS ───────────────────────────────────────────────
   'alcala-de-henares': [
@@ -91,7 +102,7 @@ export const ZONE_FAQS: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: '¿Cuánto tiempo tarda una reforma en Coslada?',
-      a: 'Un baño completo: 2-3 semanas. Una cocina: 4-7 semanas. Baño y cocina combinados: 3-4 semanas. Una reforma integral de 75-90 m² con instalaciones: 10-14 semanas. La fecha de entrega queda fijada en el contrato antes de empezar.',
+      a: `Un baño completo: ${sem('reforma-banos')} según calidades. Una cocina: ${sem('reforma-cocinas')}. Una reforma integral de 75-90 m² con instalaciones: de 10 a 14 semanas en calidad esencial. La fecha de entrega queda fijada en el contrato antes de empezar.`,
     },
   ],
 
@@ -115,7 +126,7 @@ export const ZONE_FAQS: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: '¿Cuánto tiempo lleva reformar un piso en San Fernando de Henares?',
-      a: 'Una reforma de baño: 2-3 semanas. Baño y cocina combinados: 3-4 semanas. Reforma integral de 75-90 m² con instalaciones: 10-14 semanas. El plazo queda fijado en el contrato antes de empezar.',
+      a: `Una reforma de baño: ${sem('reforma-banos')} según calidades. Una cocina: ${sem('reforma-cocinas')}. Una reforma integral de 75-90 m² con instalaciones: de 10 a 14 semanas en calidad esencial. El plazo queda fijado en el contrato antes de empezar.`,
     },
     {
       q: '¿Hacéis también cerramientos de terraza en San Fernando de Henares?',
@@ -187,7 +198,7 @@ export const ZONE_FAQS: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: '¿Cuánto cuesta reformar un adosado en Meco?',
-      a: 'Depende del alcance. Un cerramiento de terraza puede partir de 4.000-8.000€ según las dimensiones y el sistema constructivo. Una reforma integral de adosado de dos plantas de 150-200 m² puede estar entre 50.000 y 90.000€ según el estado de partida y los materiales. El presupuesto cerrado lo recibes tras la visita técnica gratuita.',
+      a: `Depende del alcance. Un cerramiento de terraza puede partir de 4.000-8.000€ según las dimensiones y el sistema constructivo. Una reforma integral del interior de un adosado de dos plantas de 150-200 m² está entre ${UNI_150_200}, sin cubierta ni fachada. El presupuesto cerrado lo recibes tras la visita técnica gratuita.`,
     },
     {
       q: '¿Necesito permiso del Ayuntamiento de Meco para cerrar la terraza?',
@@ -203,11 +214,11 @@ export const ZONE_FAQS: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: '¿Cuánto tarda una reforma integral en una vivienda unifamiliar de Camarma?',
-      a: 'Una reforma integral de una vivienda unifamiliar lleva entre 14 y 20 semanas según la superficie y el alcance. Si la reforma es parcial (solo una planta o solo instalaciones y acabados), el plazo puede ser significativamente menor. La fecha de entrega queda fijada en el contrato antes de empezar.',
+      a: 'Una reforma integral de una vivienda unifamiliar lleva entre 14 y 20 semanas según la superficie y el alcance. Si no se renuevan las instalaciones y la obra se limita a acabados, o a una sola planta, el plazo es bastante menor. La fecha de entrega queda fijada en el contrato antes de empezar.',
     },
     {
       q: '¿Cuánto cuesta reformar una vivienda unifamiliar en Camarma de Esteruelas?',
-      a: 'Depende de la superficie y el alcance. Una reforma integral de unifamiliar de 150-200 m² con instalaciones, baño, cocina y suelos puede estar entre 50.000 y 90.000€ según el estado de partida y los materiales. Una reforma parcial de baño y cocina puede estar entre 10.000 y 20.000€. El presupuesto cerrado lo recibes tras la visita técnica gratuita.',
+      a: `Depende de la superficie y el alcance. Una reforma integral de unifamiliar de 150-200 m² con instalaciones, baño, cocina y suelos está entre ${UNI_150_200}, sin cubierta ni fachada. Renovar un baño y una cocina cuesta ${BANO_COCINA}. El presupuesto cerrado lo recibes tras la visita técnica gratuita.`,
     },
     {
       q: '¿Podéis hacer también reforma de cubierta en viviendas de Camarma?',

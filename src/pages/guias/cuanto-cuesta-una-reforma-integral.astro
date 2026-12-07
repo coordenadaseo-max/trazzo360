@@ -1,0 +1,388 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Btn from '../../components/ui/Btn.astro';
+import DataTable from '../../components/ui/DataTable.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import FaqAccordion from '../../components/ui/FaqAccordion.astro';
+import { SITE } from '../../data/site';
+import { calcService, miles, MODIFIERS, UNIFAMILIAR_INTEGRAL, type PriceRange } from '../../data/calculator';
+
+// Guía de precio de reforma integral. Keyword principal «precio reforma integral»
+// (590/mes); variantes «cuánto cuesta reformar una casa» (390) y «cuánto cuesta una
+// reforma integral» (320). Datos: docs/research/keywords/2026-12-07-asignacion-actual-gsc.md.
+// Todas las cifras salen de calculator.ts, que manda en precios y plazos.
+
+const INT = calcService('reformas-integrales');
+const PIS = calcService('reforma-pisos');
+const UNI = UNIFAMILIAR_INTEGRAL;
+const P = INT.pricesPerM2!;
+const QS = ['esencial', 'media', 'alta'] as const;
+const QL: Record<(typeof QS)[number], string> = { esencial: 'Esencial', media: 'Media', alta: 'Alta' };
+// Cifras irrompibles: «\u2060» impide el salto tras el guion y «\u00A0» antes del €.
+const rango = (r: PriceRange, k = 1) => `${miles(r.min * k)}–\u2060${miles(r.max * k)}\u00A0€`;
+const m2 = (n: number) => `${miles(n)} €/m²`;
+const sem = (q: (typeof QS)[number]) => INT.qualities[q].timelineWeeks;
+const pct = (f: number) => `+${Math.round((f - 1) * 100)} %`;
+const opt = (mod: string, key: string) => MODIFIERS[mod].options.find(o => o.key === key)!.factor;
+
+const INT_MIN = P.esencial.min;
+const INT_MAX = P.alta.max;
+const P80 = rango(P.esencial, 80);
+const SEM_MIN = sem('esencial')[0];
+const SEM_MAX = sem('alta')[1];
+const PRESUP = 40000;
+const M2_40K = Math.floor(PRESUP / P.esencial.min / 5) * 5;
+
+const title = 'Precio de una reforma integral por m² en 2027 | Trazzo360';
+const description = `Precio de una reforma integral: de ${INT_MIN} a ${miles(INT_MAX)} €/m² sin IVA en un piso y desde ${UNI.pricesPerM2.esencial.min} €/m² en una casa. Plazos, desglose y qué hace subir el coste.`;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Guías', item: `${SITE.url}/guias/` },
+    { '@type': 'ListItem', position: 3, name: 'Cuánto cuesta una reforma integral', item: `${SITE.url}/guias/cuanto-cuesta-una-reforma-integral/` },
+  ],
+};
+
+// Precio total por superficie: la tabla que más se busca.
+const superficies = [60, 80, 100, 120];
+const filasSuperficie = superficies.map(s => [`Piso de ${s} m²`, ...QS.map(q => rango(P[q], s))]);
+const filasCalidad = QS.map(q => [
+  QL[q],
+  `${miles(P[q].min)}–\u2060${miles(P[q].max)}\u00A0€/m²`,
+  rango(P[q], 80),
+  `${sem(q)[0]}–\u2060${sem(q)[1]}\u00A0semanas`,
+]);
+const filasCasa = [120, UNI.surfaceRef, 200].map(s => [`Vivienda de ${s} m²`, ...QS.map(q => rango(UNI.pricesPerM2[q], s))]);
+
+// En qué se va el dinero: reparto por fases de la calidad esencial, sobre 80 m².
+const fases = INT.qualities.esencial.phases!.map(f => [
+  f.name,
+  `${f.pct} %`,
+  `${miles(Math.round(P.esencial.min * 80 * f.pct / 100 / 100) * 100)}–\u2060${miles(Math.round(P.esencial.max * 80 * f.pct / 100 / 100) * 100)}\u00A0€`,
+]);
+
+// Qué hace subir el precio: los mismos factores que aplica la calculadora.
+const factores = [
+  { t: 'Instalaciones en peor estado', d: `Si el cuadro y la fontanería tienen más de 30 años, la demolición y el saneamiento llevan más trabajo: ${pct(opt('instalaciones', 'malas'))} sobre el precio base. Entre 15 y 30 años, ${pct(opt('instalaciones', 'dudosas'))}.` },
+  { t: 'Redistribución de tabiques', d: `Mover uno o dos tabiques suma ${pct(opt('distribucion', 'parcial'))}; cambiar toda la distribución, ${pct(opt('distribucion', 'completo'))}. Es la decisión que más cambia el precio después de la calidad.` },
+  { t: 'Edificio anterior a 1980', d: `Soportes más irregulares, techos que hay que nivelar y sorpresas más probables al abrir: ${pct(opt('decada', 'pre1980'))}. Entre 1980 y 2000, ${pct(opt('decada', '1980-2000'))}.` },
+  { t: 'Sin ascensor', d: `Subir material y bajar escombro a mano encarece la obra un ${pct(opt('planta', 'sin-ascensor')).replace('+', '')}. Con ascensor de uso limitado, ${pct(opt('planta', 'ascensor'))}.` },
+  { t: 'Licencia gestionada por nosotros', d: `Si la obra necesita licencia y prefieres que la tramitemos, suma ${pct(opt('licencia', 'incluida'))}. Si es obra menor, no hay coste añadido.` },
+];
+
+const faqs = [
+  { q: '¿Cuánto cuesta una reforma integral de un piso de 80 m²?', a: `De ${P80} sin IVA en calidad esencial, de ${rango(P.media, 80)} en media y de ${rango(P.alta, 80)} en alta. Son precios orientativos, sujetos a visita técnica: el estado de las instalaciones, la planta y la redistribución mueven la cifra final.` },
+  { q: '¿Cuánto cuesta reformar una casa entera?', a: `Una reforma integral del interior de una vivienda unifamiliar parte de ${m2(UNI.pricesPerM2.esencial.min)} sin IVA en calidad esencial. Para una casa de ${UNI.surfaceRef} m², de ${rango(UNI.pricesPerM2.esencial, UNI.surfaceRef)}. No incluye cubierta ni fachada: se revisan en la misma visita y se presupuestan aparte.` },
+  { q: `¿Qué reforma integral se puede hacer con ${miles(PRESUP)} €?`, a: `Con ${miles(PRESUP)} € sin IVA, una reforma integral en calidad esencial alcanza para un piso de hasta unos ${M2_40K} m². En un piso mayor, esa cifra da para una reforma sin renovar instalaciones (desde ${m2(PIS.pricesPerM2!.esencial.min)}) si el cuadro y la fontanería están en buen estado.` },
+  { q: '¿El precio incluye IVA?', a: 'No. Todos los precios de esta guía son sin IVA. En la reforma de una vivienda habitual de un particular puede aplicarse el 10 % si se cumplen los requisitos de la ley; si no, el 21 %. En la visita te decimos cuál corresponde a tu caso.' },
+  { q: '¿Cuánto dura una reforma integral?', a: `De ${sem('esencial')[0]} a ${sem('esencial')[1]} semanas en calidad esencial, de ${sem('media')[0]} a ${sem('media')[1]} en media y de ${sem('alta')[0]} a ${sem('alta')[1]} en alta. En una vivienda unifamiliar, de ${UNI.timelineWeeks[0]} a ${UNI.timelineWeeks[1]} semanas. La fecha de entrega queda fijada en el contrato antes de empezar.` },
+  { q: '¿Se puede vivir en casa durante una reforma integral?', a: 'Durante el derribo y las instalaciones no se puede vivir con normalidad: hay cortes de agua y luz, y polvo en toda la vivienda. Si no tienes alternativa, organizamos la obra por zonas para que siempre quede una parte habitable, aunque eso alarga el plazo. Lo decidimos contigo antes de firmar, porque cambia el orden de los trabajos.' },
+  { q: '¿Cuándo hace falta una reforma integral y cuándo basta con una parcial?', a: 'Hace falta cuando el cuadro eléctrico o la fontanería están al final de su vida útil: alicatar o poner suelo encima obliga a romper después. Si las instalaciones están bien, basta con renovar suelos, baño, cocina y pintura, que cuesta bastante menos. Lo comprobamos en la visita técnica antes de presupuestar.' },
+  { q: '¿Una reforma integral necesita licencia?', a: 'Si no toca muros de carga ni fachada, en los ayuntamientos del Corredor suele tramitarse como obra menor o declaración responsable. Si hay cambios estructurales, necesita proyecto firmado y licencia de obra mayor. En la visita te decimos qué trámite corresponde y lo gestionamos si lo prefieres.' },
+  { q: '¿Qué pasa si al abrir aparece algo que no estaba previsto?', a: 'El precio cerrado cubre todo lo visible e inspeccionable en la visita técnica. Si al abrir aparece algo que no se podía ver antes, como una bajante deteriorada o humedad en el forjado, te llamamos antes de tocar nada y decidimos contigo si se resuelve en esta obra. Ninguna ampliación se hace sin tu aprobación.' },
+  { q: '¿Cómo se paga una reforma integral?', a: 'En tres pagos: 40 % a la firma del contrato, 40 % a mitad de obra y 20 % a la entrega, cuando la obra está terminada y conforme. El contrato recoge por escrito el alcance, el precio y la fecha.' },
+];
+const faqGrupos = [
+  { titulo: 'Cuánto cuesta', faqs: [faqs[0], faqs[1], faqs[2], faqs[3]] },
+  { titulo: 'Plazos y convivencia', faqs: [faqs[4], faqs[5]] },
+  { titulo: 'Alcance y trámites', faqs: [faqs[6], faqs[7]] },
+  { titulo: 'Imprevistos y pagos', faqs: [faqs[8], faqs[9]] },
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqGrupos.flatMap(g => g.faqs).map(f => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const zonas = [
+  ['torrejon-de-ardoz', 'Torrejón de Ardoz'], ['alcala-de-henares', 'Alcalá de Henares'], ['coslada', 'Coslada'],
+  ['san-fernando-de-henares', 'San Fernando de Henares'], ['guadalajara', 'Guadalajara'], ['azuqueca-de-henares', 'Azuqueca de Henares'],
+  ['meco', 'Meco'], ['camarma-de-esteruelas', 'Camarma de Esteruelas'],
+];
+---
+
+<Layout title={title} description={description} schema={[breadcrumbSchema, faqSchema]}>
+
+  <Breadcrumb items={[{ label: 'Guías', href: '/guias/' }, { label: 'Cuánto cuesta una reforma integral' }]} />
+
+  <article class="max-w-4xl mx-auto px-4 py-12">
+
+    <!-- M1: Respuesta directa -->
+    <header class="mb-12">
+      <p class="eyebrow text-[#A85535] mb-3">Guía de precios · Reforma integral</p>
+      <h1 class="h1-page mb-6">
+        Cuánto cuesta una reforma integral en 2027
+      </h1>
+      <div class="border-l-4 border-[#A85535] pl-6 bg-[#F9F7F4] py-5 pr-6 mb-6">
+        <p class="text-lg text-gray-800 leading-relaxed font-medium">
+          Una reforma integral cuesta de {m2(INT_MIN)} a {m2(INT_MAX)} sin IVA según la calidad. En un piso de 80 m², de {P80} en calidad esencial, con instalaciones nuevas, baño, cocina y suelos, y lleva de {sem('esencial')[0]} a {sem('esencial')[1]} semanas. Son precios orientativos, sujetos a visita técnica. Estima tu caso con la <a href="/calculadora-precio-reforma/?servicio=reformas-integrales" class="text-[#A85535] underline hover:opacity-80">calculadora de reforma integral</a>.
+        </p>
+      </div>
+      <p class="text-gray-600 leading-relaxed">
+        Esta guía explica qué entra en ese precio, cuánto cuesta según la superficie y la calidad, qué lo hace subir y cómo se vive una obra que deja la casa entera abierta durante semanas. Los rangos son los que usamos en el Corredor del Henares.
+      </p>
+    </header>
+
+    <!-- M2: Precio por calidad -->
+    <section aria-labelledby="h-precio-calidad" class="mb-12">
+      <h2 id="h-precio-calidad" class="h4-block mb-2 reveal" style="letter-spacing:-0.02em">
+        Precio de una reforma integral por m² según calidad
+      </h2>
+      <p class="text-gray-600 leading-relaxed mb-6">
+        Las tres calidades llevan instalaciones nuevas. Lo que cambia es el material que se ve y se toca cada día: el suelo, la grifería, las ventanas y la carpintería.
+      </p>
+      <DataTable
+        caption="Precio por m² de una reforma integral de piso, sin IVA. Orientativo, sujeto a visita técnica."
+        captionVisible
+        fondo="blanco-borde"
+        pad={4}
+        columns={[
+          { head: 'Calidad', peso: 'medio', color: 'oscuro' },
+          { head: '€/m²', der: true, peso: 'fuerte', color: 'marca' },
+          { head: 'Piso de 80 m²', der: true, peso: 'fuerte' },
+          { head: 'Plazo', der: true, soloDesktop: true, color: 'apagado' },
+        ]}
+        rows={filasCalidad}
+      />
+
+      <h3 class="text-lg font-bold text-gray-900 mt-10 mb-3">Qué incluye la calidad esencial</h3>
+      <ul class="list-marca">
+        {INT.qualities.esencial.includes.map(i => <li><span>{i}</span></li>)}
+      </ul>
+      <h3 class="text-lg font-bold text-gray-900 mt-8 mb-3">Qué añade la calidad media</h3>
+      <ul class="list-marca">
+        {INT.qualities.media.includes.filter(i => !i.startsWith('Todo lo de')).map(i => <li><span>{i}</span></li>)}
+      </ul>
+    </section>
+
+    <!-- M3: Precio por superficie -->
+    <section aria-labelledby="h-precio-superficie" class="mb-12">
+      <h2 id="h-precio-superficie" class="h4-block mb-2 reveal" style="letter-spacing:-0.02em">
+        Cuánto cuesta según los metros del piso
+      </h2>
+      <p class="text-gray-600 leading-relaxed mb-6">
+        El precio total es el precio por m² multiplicado por la superficie útil. Esta tabla ya hace la cuenta para los tamaños de piso más habituales en el Corredor.
+      </p>
+      <DataTable
+        caption="Precio total orientativo de una reforma integral por superficie y calidad, sin IVA."
+        captionVisible
+        fondo="blanco-borde"
+        pad={4}
+        columns={[
+          { head: 'Superficie', peso: 'medio', color: 'oscuro' },
+          { head: 'Esencial', der: true, peso: 'fuerte' },
+          { head: 'Media', der: true, peso: 'fuerte' },
+          { head: 'Alta', der: true, peso: 'fuerte' },
+        ]}
+        rows={filasSuperficie}
+      />
+    </section>
+
+    <!-- M4: Casa / unifamiliar -->
+    <section aria-labelledby="h-precio-casa" class="mb-12">
+      <h2 id="h-precio-casa" class="h4-block mb-2 reveal" style="letter-spacing:-0.02em">
+        Cuánto cuesta reformar una casa entera
+      </h2>
+      <p class="text-gray-600 leading-relaxed mb-4">
+        En una vivienda unifamiliar o un adosado, el precio por m² es algo menor que en un piso: de {m2(UNI.pricesPerM2.esencial.min)} a {m2(UNI.pricesPerM2.alta.max)}. Hay más metros sobre los que repartir los costes fijos y la logística es más sencilla, con acceso directo y sin ascensor que compartir. Pero el total sube, porque la casa es más grande y suele tener dos baños, escalera e instalaciones repartidas en dos plantas.
+      </p>
+      <DataTable
+        caption="Precio orientativo de la reforma integral del interior de una vivienda unifamiliar, sin IVA. No incluye cubierta ni fachada."
+        captionVisible
+        fondo="blanco-borde"
+        pad={4}
+        columns={[
+          { head: 'Superficie', peso: 'medio', color: 'oscuro' },
+          { head: 'Esencial', der: true, peso: 'fuerte' },
+          { head: 'Media', der: true, peso: 'fuerte' },
+          { head: 'Alta', der: true, peso: 'fuerte' },
+        ]}
+        rows={filasCasa}
+      />
+      <p class="text-gray-600 leading-relaxed mt-4">
+        Lleva de {UNI.timelineWeeks[0]} a {UNI.timelineWeeks[1]} semanas. La cubierta, la fachada y los cerramientos exteriores no entran en estos rangos: los revisamos en la misma visita y, si hace falta actuar, se presupuestan aparte para que sepas qué parte del dinero va a cada cosa.
+      </p>
+    </section>
+
+    <!-- M5: Integral o parcial (patrón «Decisión A o B», DEC-D34) -->
+    <section aria-labelledby="h-decision-integral" class="mb-12">
+      <h2 id="h-decision-integral" class="h4-block mb-4 reveal" style="letter-spacing:-0.02em">
+        Reforma integral o reforma sin renovar instalaciones
+      </h2>
+      <p class="text-gray-700 leading-relaxed mb-6">
+        La diferencia de precio entre las dos es grande, y la decide una sola pregunta: ¿aguantan el cuadro eléctrico y la fontanería otros 20 años sin dar problemas?
+      </p>
+      <div class="decision-grid mb-6">
+        <div class="decision-card decision-card--light">
+          <p class="decision-card__eyebrow">Sin renovar instalaciones</p>
+          <h3 class="decision-card__title">Basta cuando…</h3>
+          <ul class="decision-list">
+            <li>El cuadro tiene capacidad para los electrodomésticos actuales</li>
+            <li>La fontanería no ha dado fugas ni atascos en los últimos años</li>
+            <li>No quieres cambiar la distribución</li>
+            <li>El edificio es de los 90 en adelante</li>
+          </ul>
+          <p class="decision-card__price">Desde {m2(PIS.pricesPerM2!.esencial.min)} sin IVA · <a href="/guias/cuanto-cuesta-reformar-un-piso/" class="underline">precio de reformar un piso sin tocar instalaciones</a></p>
+        </div>
+        <div class="decision-card decision-card--dark">
+          <p class="decision-card__eyebrow">Reforma integral</p>
+          <h3 class="decision-card__title">Hace falta cuando…</h3>
+          <ul class="decision-list decision-list--dark">
+            <li>La instalación eléctrica es de los años 70 u 80 sin actualizar</li>
+            <li>Las tuberías son de hierro o han dado problemas</li>
+            <li>Quieres redistribuir tabiques</li>
+            <li>La vivienda no se ha reformado desde que se construyó</li>
+          </ul>
+          <p class="decision-card__price">Desde {m2(INT_MIN)} sin IVA · <a href="/servicios/reformas-integrales/" class="underline">servicio de reformas integrales</a></p>
+        </div>
+      </div>
+      <p class="text-gray-700 leading-relaxed">
+        No hace falta decidirlo solo. En la visita técnica el responsable de obra abre el cuadro, mira las tuberías que se ven y pregunta por las averías de los últimos años. Con eso te dice qué obra necesita tu casa, y si la respuesta es la parcial, te lo dice igual.
+      </p>
+    </section>
+
+    <!-- M6: Qué sube el precio -->
+    <section aria-labelledby="h-encarece-integral" class="mb-12">
+      <h2 id="h-encarece-integral" class="h4-block mb-4 reveal" style="letter-spacing:-0.02em">
+        Qué hace subir el precio de una reforma integral
+      </h2>
+      <p class="text-gray-600 leading-relaxed mb-6">
+        Son los mismos factores que aplica nuestra calculadora sobre el precio base. Ninguno es un recargo arbitrario: cada uno es trabajo que la obra necesita.
+      </p>
+      <dl style="margin:0">
+        {factores.map(f => (
+          <div class="catalogo-row">
+            <dt>{f.t}</dt>
+            <dd>{f.d}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <!-- M7: En qué se va el dinero -->
+    <section aria-labelledby="h-desglose-integral" class="mb-12">
+      <h2 id="h-desglose-integral" class="h4-block mb-2 reveal" style="letter-spacing:-0.02em">
+        En qué se va el dinero de una reforma integral
+      </h2>
+      <p class="text-gray-600 leading-relaxed mb-6">
+        Reparto orientativo en calidad esencial para un piso de 80 m². Las instalaciones son la partida más grande, y es la que no se ve cuando la obra termina: por eso es la primera que algunos presupuestos recortan.
+      </p>
+      <DataTable
+        caption="Reparto orientativo del presupuesto por fases, reforma integral esencial de 80 m², sin IVA."
+        captionVisible
+        fondo="beige"
+        pad={4}
+        columns={[
+          { head: 'Fase' },
+          { head: 'Peso', der: true, color: 'suave' },
+          { head: 'Importe en 80 m²', der: true, peso: 'fuerte' },
+        ]}
+        rows={fases}
+      />
+    </section>
+
+    <!-- M8: Qué no incluye -->
+    <section aria-labelledby="h-no-incluye-integral" class="mb-12 bg-[#F9F7F4] p-7">
+      <h2 id="h-no-incluye-integral" class="h4-block mb-4 reveal" style="letter-spacing:-0.02em">
+        Qué no incluye el precio
+      </h2>
+      <ul class="list-marca">
+        <li><span>El IVA: 10 % o 21 % según el caso, sobre el precio de la obra</span></li>
+        <li><span>Electrodomésticos y mobiliario que no va fijo a obra</span></li>
+        <li><span>Aire acondicionado y climatización, salvo que se presupueste expresamente</span></li>
+        <li><span>Cubierta, fachada y elementos comunes del edificio</span></li>
+        <li><span>Ventanas nuevas en calidad esencial (la media ya las incluye)</span></li>
+        <li><span>Tasas municipales y honorarios de proyecto, si la obra los necesita y no se incluyen por escrito</span></li>
+        <li><span>Alojamiento durante las semanas en que la casa no es habitable</span></li>
+      </ul>
+    </section>
+
+    <!-- M9: Precio cerrado e imprevistos (CLAUDE.md §6.5) -->
+    <section aria-labelledby="h-imprevistos-integral" class="mb-12">
+      <h2 id="h-imprevistos-integral" class="h4-block mb-4 reveal" style="letter-spacing:-0.02em">
+        Precio cerrado y lo que aparece al abrir
+      </h2>
+      <p class="text-gray-700 leading-relaxed mb-4">
+        En una reforma integral se abren todas las paredes y suelos de la casa, así que es la obra donde más se teme la factura sorpresa. La forma de evitarla es acordar antes qué cubre el precio.
+      </p>
+      <div class="bg-amber-50 border-l-4 border-amber-400 p-5">
+        <p class="text-sm text-gray-700 leading-relaxed">
+          El precio cerrado cubre todo lo que es visible e inspeccionable en la visita técnica. Si al abrir aparece algo que no se podía ver antes, como una bajante comunitaria deteriorada o humedad en el forjado, lo comunicamos antes de tocar nada y decidimos contigo si se resuelve en esta obra o más adelante. En la mayoría de reformas integrales del Corredor el precio cierra sin cambios. Cuando no es así, hay un responsable que llama, explica y espera tu decisión.
+        </p>
+      </div>
+    </section>
+
+    <!-- M10: Cómo se vive la obra (CLAUDE.md §6.3 y §6.4) -->
+    <section aria-labelledby="h-vivir-integral" class="mb-12">
+      <h2 id="h-vivir-integral" class="h4-block mb-4 reveal" style="letter-spacing:-0.02em">
+        Cómo se vive una reforma integral
+      </h2>
+      <div class="space-y-4 text-gray-700 leading-relaxed">
+        <p>Las primeras semanas son las más duras: derribo, rozas para las instalaciones nuevas y cortes de agua y luz. En esa fase la casa no se puede vivir con normalidad. Si no tienes otro sitio, organizamos la obra por zonas para que siempre quede una parte habitable, aunque eso alarga el plazo.</p>
+        <p>Antes de empezar protegemos el portal, el ascensor y la escalera, y al terminar cada jornada la obra queda recogida. Cada mañana sabes a qué hora se entra y qué se va a hacer ese día. Cuando llegan los suelos, la pintura y la carpintería, el ruido baja y la casa empieza a parecerse a la que imaginaste.</p>
+        <p>Y luego está el después: un cuadro que no salta al poner el horno y la lavadora a la vez, agua caliente que llega con presión a los dos grifos y una casa que no hay que volver a abrir en veinte años. Eso es lo que se paga en una integral, más que el suelo nuevo.</p>
+      </div>
+    </section>
+
+    <!-- M11: Precio por municipio -->
+    <section aria-labelledby="h-municipios-integral" class="mb-12">
+      <h2 id="h-municipios-integral" class="h4-block mb-4 reveal" style="letter-spacing:-0.02em">
+        Precio de una reforma integral en tu municipio
+      </h2>
+      <p class="text-gray-600 leading-relaxed mb-5">
+        El precio base es el mismo en todo el Corredor. Lo que cambia es el parque de vivienda: la década de los edificios, el estado típico de las instalaciones y si son pisos o casas. Cada municipio tiene su página con ese detalle.
+      </p>
+      <ul class="list-marca">
+        {zonas.map(([slug, nombre]) => (
+          <li><span><a href={`/reformas-integrales/${slug}/`} class="text-[#A85535] hover:underline font-medium">Precio de una reforma integral en {nombre}</a></span></li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Siguiente paso -->
+    <section aria-labelledby="h-siguiente-integral" class="mb-12 bg-[#111827] p-8">
+      <h2 id="h-siguiente-integral" class="text-xl font-black text-white mb-4" style="letter-spacing:-0.02em">
+        Siguiente paso: precio cerrado para tu vivienda
+      </h2>
+      <p class="text-gray-300 leading-relaxed mb-6">
+        Los rangos de esta guía orientan; no contratan. En la visita técnica gratuita el responsable de obra mide, revisa el cuadro y la fontanería y te entrega un precio cerrado por escrito, con alcance y fecha de entrega. Si prefieres una cifra antes de llamar, la calculadora trabaja con tu superficie, tu calidad y el estado de tu edificio.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <Btn href="/contacto/" tam="md">
+          Pedir visita técnica
+        </Btn>
+        <Btn href="/calculadora-precio-reforma/?servicio=reformas-integrales" tam="md" variante="secundaria">
+          Estimar el precio de mi reforma
+        </Btn>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section aria-labelledby="h-faq-integral" class="mb-12">
+      <h2 id="h-faq-integral" class="h4-block mb-6 reveal" style="letter-spacing:-0.02em">
+        Preguntas frecuentes sobre el precio de una reforma integral
+      </h2>
+      <FaqAccordion grupos={faqGrupos} />
+    </section>
+
+    <!-- Otras guías -->
+    <section aria-labelledby="h-otras-guias-integral" class="mb-8">
+      <h2 id="h-otras-guias-integral" class="text-xl font-black text-gray-900 mb-4" style="letter-spacing:-0.02em">
+        Otras guías de precios de reforma
+      </h2>
+      <ul class="space-y-2">
+        <li><a href="/guias/cuanto-cuesta-reformar-un-bano/" class="text-[#A85535] hover:underline font-medium">Cuánto cuesta reformar un baño →</a></li>
+        <li><a href="/guias/cuanto-cuesta-reformar-una-cocina/" class="text-[#A85535] hover:underline font-medium">Cuánto cuesta reformar una cocina →</a></li>
+      </ul>
+    </section>
+
+  </article>
+
+</Layout>

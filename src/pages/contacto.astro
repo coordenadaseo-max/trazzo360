@@ -3,11 +3,22 @@ import Layout from '../layouts/Layout.astro';
 import Btn from '../components/ui/Btn.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import { SITE, SERVICES, ZONES } from '../data/site';
+
+// Las migas visibles llevan su BreadcrumbList, como el resto del sitio.
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Contacto', item: `${SITE.url}/contacto/` },
+  ],
+};
 ---
 
 <Layout
   title="Presupuesto Gratis · Corredor del Henares | Trazzo360"
-  description={`Solicita tu presupuesto gratuito para reformas en Alcalá de Henares y el Corredor del Henares. Visita técnica gratuita. Precio cerrado garantizado.`}
+  description="Solicita presupuesto gratuito para tu reforma en Torrejón de Ardoz y en todo el Corredor del Henares. Visita técnica gratuita y precio cerrado por escrito."
+  schema={[breadcrumbSchema]}
 >
 
   <Breadcrumb items={[{ label: 'Contacto' }]} />

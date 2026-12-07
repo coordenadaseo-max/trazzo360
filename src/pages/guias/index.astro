@@ -3,9 +3,12 @@ import Layout from '../../layouts/Layout.astro';
 import Btn from '../../components/ui/Btn.astro';
 import Breadcrumb from '../../components/ui/Breadcrumb.astro';
 import { SITE } from '../../data/site';
+import { calcService, miles } from '../../data/calculator';
+const PP = calcService('reforma-pisos').pricesPerM2!;
+const PI = calcService('reformas-integrales').pricesPerM2!;
 
-const title = 'Guías de precios de obra: baño, cocina y piso | Trazzo360';
-const description = 'Guías de precios para reformas de baño, cocina y piso en el Corredor del Henares: tablas, desglose por partidas y cómo comparar presupuestos.';
+const title = 'Guías de precio: baño, cocina, piso e integral | Trazzo360';
+const description = 'Guías de precios de reforma de baño, cocina, piso y reforma integral en el Corredor del Henares: tablas por calidad, desglose y cómo comparar presupuestos.';
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -21,22 +24,25 @@ const guides = [
     slug: 'cuanto-cuesta-reformar-un-bano',
     title: 'Cuánto cuesta reformar un baño',
     summary: 'Desde 2.800€ para un baño hasta 4 m² · esencial. Desde 3.500€ para 4–6 m². Tabla de precios por tamaño y calidad, desglose por partidas y errores que evitar.',
-    kw: '1.900 búsquedas/mes',
     cta: 'Ver precios de reforma de baño',
   },
   {
     slug: 'cuanto-cuesta-reformar-una-cocina',
     title: 'Cuánto cuesta reformar una cocina',
     summary: 'Desde 6.000€ para una cocina de 8–12 m² en acabado esencial. El mobiliario y la encimera representan el 42 % del coste: aquí explicamos por qué.',
-    kw: '1.300 búsquedas/mes',
     cta: 'Ver precios de reforma de cocina',
   },
   {
     slug: 'cuanto-cuesta-reformar-un-piso',
     title: 'Cuánto cuesta reformar un piso',
-    summary: 'Desde 21.000€ para reforma de acabados esencial (suelos, pintura y puertas) en un piso de 60 m² · sin IVA. Qué decide si es reforma de acabados o reforma integral.',
-    kw: '260 búsquedas/mes',
+    summary: `Desde ${miles(70 * PP.esencial.min)} € para una reforma de acabados esencial (suelos, pintura y puertas) en un piso de 70 m², sin IVA. Qué decide si es reforma de acabados o reforma integral.`,
     cta: 'Ver precios de reforma de piso',
+  },
+  {
+    slug: 'cuanto-cuesta-una-reforma-integral',
+    title: 'Cuánto cuesta una reforma integral',
+    summary: `De ${PI.esencial.min} a ${miles(PI.alta.max)} €/m² sin IVA, con instalaciones nuevas. Precio por superficie y calidad, cuánto cuesta reformar una casa entera y qué hace subir el coste.`,
+    cta: 'Ver precios de reforma integral',
   },
 ];
 ---
@@ -65,14 +71,14 @@ const guides = [
       </h2>
       <div class="space-y-6">
         {guides.map(guide => (
-          <article class="border border-gray-200 bg-white p-7 hover:border-[#A85535] transition-colors">
+          <article class="relative border border-gray-200 bg-white p-7 hover:border-[#A85535] transition-colors">
             <h3 class="text-xl font-bold text-gray-900 mb-2">
-              <a href={`/guias/${guide.slug}/`} class="hover:text-[#A85535] transition-colors">{guide.title}</a>
+              <a href={`/guias/${guide.slug}/`} class="hover:text-[#A85535] transition-colors after:absolute after:inset-0">{guide.title}</a>
             </h3>
             <p class="text-gray-600 leading-relaxed mb-4">{guide.summary}</p>
-            <a href={`/guias/${guide.slug}/`} class="inline-flex items-center gap-2 text-sm font-semibold text-[#A85535] hover:underline">
-              {guide.cta} <span aria-hidden="true">→</span>
-            </a>
+            <span aria-hidden="true" class="inline-flex items-center gap-2 text-sm font-semibold text-[#A85535]">
+              {guide.cta} →
+            </span>
           </article>
         ))}
       </div>

@@ -1,8 +1,8 @@
 # Mapa de Keywords — Trazzo360
 
-> **Tres de las 21 URLs citadas no existen todavía** y están marcadas en línea:
-> `/guias/cuanto-cuesta-una-reforma-integral/` (pendiente de crear, 590 búsquedas/mes) y
-> `/proyectos/` (pendiente de decisión, sin volumen medido). Verificar con:
+> **Una URL citada no existe todavía** y está marcada en línea: `/proyectos/` (pendiente de
+> decisión, sin volumen medido). `/guias/cuanto-cuesta-una-reforma-integral/` existe desde el
+> 2026-12-08 (DEC-C14). Verificar con:
 > `npm run build` y contrastar las URLs de este fichero contra `dist/`.
 
 > **Origen de los datos:** DataForSEO (research real). No inventar ni estimar ningún volumen.
@@ -77,12 +77,12 @@ Formato de keyword principal: `{servicio} en {ciudad}`
 
 | Servicio | Keyword patrón combinada | Nota |
 |---|---|---|
-| reforma-banos | reforma de baños en {ciudad} | Extraer volumen por ciudad del research |
+| reforma-banos | reforma de baños en {ciudad} | Intención propia, distinta de la zona: Google premia páginas específicas de baño (SERP de Torrejón, 2026-12-07). Extraer volumen por ciudad del research |
 | reformas-integrales | reforma integral en {ciudad}: precio y plazos | DEC-C12: «reformas integrales {ciudad}» es de la zona. La combinada se enfoca en precio, plazo y alcance con instalaciones nuevas, y enlaza a la zona |
-| reforma-cocinas | reforma de cocinas en {ciudad} | |
-| reforma-pisos | reforma de piso en {ciudad} sin renovar instalaciones (reforma parcial) | DEC-C12: reforma que no toca agua, gas, calefacción ni electricidad, igual que «Reforma de piso (solo acabados)» en `calculator.ts`. «reforma parcial piso» tiene 10 búsquedas/mes y «reforma piso» 880: el title conserva «piso» |
-| locales-comerciales | reforma locales {ciudad} | |
-| comunidades-vecinos | reformas comunidades {ciudad} | Anti-canicabización con hub de servicio: resumir "rehabilitación de edificios" y enlazar al hub |
+| reforma-cocinas | reforma de cocinas en {ciudad} | Intención propia: un especialista en cocinas aparece en mapa y carrusel (SERP de Alcalá, 2026-12-07) |
+| reforma-pisos | reforma de piso en {ciudad} sin renovar instalaciones (reforma parcial); «vivienda» en Meco y Camarma | DEC-C12: reforma que no toca agua, gas, calefacción ni electricidad, igual que «Reforma de piso (solo acabados)» en `calculator.ts`. «reforma parcial piso» tiene 10 búsquedas/mes y «reforma piso» 880: el title conserva «piso» |
+| locales-comerciales | reforma locales {ciudad} | Intención propia y poco trabajada: la SERP de Coslada (2026-12-08) muestra empresas genéricas y directorios |
+| comunidades-vecinos | reformas comunidades {ciudad} | Intención propia, sin mapa y casi sin competencia comercial (SERP de Alcalá, 2026-12-08). Anti-canibalización con hub de servicio: resumir "rehabilitación de edificios" y enlazar al hub |
 
 > **TODO:** Insertar volúmenes por ciudad×servicio del research DataForSEO original.
 
@@ -110,11 +110,11 @@ porque las keywords de precio tienen alto volumen y baja dificultad en mercados 
 | /calculadora-precio-reforma/ | calculadora presupuesto reforma | TODO: | TODO: | — | Herramienta |
 | /guias/cuanto-cuesta-reformar-un-bano/ | cuánto cuesta reformar un baño | 1.900 | — | 2,00€ | Guía |
 | /guias/cuanto-cuesta-reformar-una-cocina/ | cuánto cuesta reformar una cocina | 1.300 | 1 | 1,31€ | Guía |
-| /guias/cuanto-cuesta-una-reforma-integral/ **PENDIENTE de crear** | cuánto cuesta reformar una casa | 590 | 6 | 3,52€ | Guía |
+| /guias/cuanto-cuesta-una-reforma-integral/ | precio reforma integral (title) · cuánto cuesta una reforma integral (H1) · cuánto cuesta reformar una casa (sección) | 590 · 320 · 390 | 6 | 3,52€ | Guía (DEC-C14) |
 
 > **Volumen total del cluster de precios: ~10.000 búsquedas/mes** (incluyendo variantes de cada keyword). KD rango: 1–7. Es el cluster más fácil de posicionar de todo el research.
 > El KD de "cuánto cuesta reformar un baño" no está disponible en el research; el de la variante "reformar un baño cuánto cuesta" es KD:7.
-> "cuánto cuesta reformar un piso" = 260/mes, KD:6, CPC: 2,40€ — incluir como variante en la guía integral.
+> "cuánto cuesta reformar un piso" = 170/mes (medición 2026-12-07; el research original daba 260) — es de `/guias/cuanto-cuesta-reformar-un-piso/`, no de la guía integral. Volúmenes de 2026-12-07 en `docs/research/keywords/2026-12-07-asignacion-actual-gsc.md`; «cuánto cuesta reformar una casa» pasa de 590 a 390 y «precio reforma integral» mide 590.
 
 > Las páginas combinadas `/{service}/{zone}/` incluirán un resumen de 2-3 frases sobre el precio y un enlace a la guía correspondiente. Las guías son las páginas canónicas para el intent informacional de precio.
 

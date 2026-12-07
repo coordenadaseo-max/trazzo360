@@ -1,0 +1,33 @@
+---
+// «Reformas integrales en X» — la zona es la dueña de esa búsqueda (DEC-C12) y
+// la nombra en un encabezado propio. No enlaza a la combinada de integrales: la
+// lista de servicios de la misma página ya lo hace (R3, un enlace por URL).
+import { calcService, UNIFAMILIAR_INTEGRAL } from '../../data/calculator';
+
+interface Props { zone: { name: string; priceBlock?: 'piso' | 'unifamiliar'; integralWhen?: string } }
+const { zone } = Astro.props;
+const unifamiliar = zone.priceBlock === 'unifamiliar';
+const cInt = calcService('reformas-integrales');
+const cPiso = calcService('reforma-pisos');
+const sem = unifamiliar ? UNIFAMILIAR_INTEGRAL.timelineWeeks : cInt.qualities.esencial.timelineWeeks;
+const m2 = (n: number) => `${n} €/m²`;   // sin salto de línea entre cifra y unidad
+---
+{zone.priceBlock && zone.integralWhen && (
+  <section class="py-20 bg-white" aria-labelledby="h-integrales-zona">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <p class="eyebrow text-[#A85535] mb-4">Reforma integral</p>
+      <h2 id="h-integrales-zona" class="h4-block mb-6 reveal" style="letter-spacing:-0.02em">
+        Reformas integrales en {zone.name}
+      </h2>
+      <div class="space-y-4 text-gray-600 leading-relaxed" style="font-size:1rem;max-width:62ch">
+        <p>Una reforma integral renueva también lo que no se ve: cuadro eléctrico, cableado y fontanería, además de {unifamiliar ? 'baños' : 'baño'}, cocina, suelos y carpintería. {zone.integralWhen}</p>
+        <p>Lleva de {sem[0]} a {sem[1]} semanas en calidad esencial. Durante el derribo y las instalaciones no se puede vivir con normalidad en {unifamiliar ? 'la casa' : 'el piso'}. Si no tienes alternativa, organizamos la obra por zonas para que siempre quede una parte habitable, aunque eso alarga el plazo.</p>
+        {unifamiliar ? (
+          <p>Si la visita confirma que las instalaciones están en buen estado, no hace falta renovar toda la casa: se puede actuar por estancias, empezando por baños y cocina.</p>
+        ) : (
+          <p>Si la visita confirma que las instalaciones están en buen estado, no hace falta: una reforma de piso sin renovarlas parte de {m2(cPiso.pricesPerM2!.esencial.min)} en lugar de {m2(cInt.pricesPerM2!.esencial.min)}, y se termina antes.</p>
+        )}
+      </div>
+    </div>
+  </section>
+)}

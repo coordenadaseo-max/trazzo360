@@ -1038,3 +1038,33 @@ export const CALC_SERVICES: CalcService[] = [
     ],
   },
 ];
+
+// ── Referencia: reforma integral de vivienda unifamiliar (DEC-C13) ───────────
+// No forma parte de la calculadora interactiva: es el dato que usan los textos
+// y tablas de los municipios de unifamiliares (Meco, Camarma). Precio fijado por
+// el titular el 2026-12-08 a partir de un estudio de mercado del Corredor y
+// Madrid (docs/research/keywords/2026-12-08-precio-unifamiliar.md): franja media,
+// algo por debajo del €/m² de piso porque la mayor superficie reparte el coste
+// fijo de baños y cocina.
+// Alcance: interior completo con instalaciones nuevas (cuadro, cableado,
+// fontanería), baños, cocina, suelos, carpintería interior y pintura.
+// No incluye cubierta, fachada ni cerramientos exteriores, que se presupuestan aparte.
+export const UNIFAMILIAR_INTEGRAL: { pricesPerM2: Record<Quality, PriceRange>; timelineWeeks: [number, number]; surfaceRef: number } = {
+  pricesPerM2: {
+    esencial: { min: 600, max: 750  },
+    media:    { min: 750, max: 950  },
+    alta:     { min: 950, max: 1300 },
+  },
+  timelineWeeks: [14, 20],
+  surfaceRef: 150,
+};
+
+// ── Utilidades de formato para textos ────────────────────────────────────────
+// Separador de miles con punto también en 4 cifras (Intl con 'es-ES' no agrupa
+// los números de 4 cifras). Para texto visible, nunca para schema.
+export const miles = (n: number): string => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+export const calcService = (slug: string): CalcService => {
+  const c = CALC_SERVICES.find(s => s.slug === slug);
+  if (!c) throw new Error(`calculator.ts: servicio desconocido «${slug}»`);
+  return c;
+};

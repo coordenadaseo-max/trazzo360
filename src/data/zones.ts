@@ -7,6 +7,9 @@ export const ZONES = [
     name: 'Alcalá de Henares',
     primary: true,
     province: 'Madrid',
+    // DEC-C12: bloque de precio y bloque de reformas integrales en la zona.
+    priceBlock: 'piso',
+    integralWhen: 'En Alcalá es la obra que suele corresponder a los bloques de los años 70 y 80 de El Val y el Barrio del Pilar, donde el cuadro eléctrico lleva en muchos casos décadas sin actualizar.',
     desc: 'Ciudad histórica a 35 km de Madrid. Reformas de pisos, baños, cocinas y locales en Alcalá y sus barrios.',
     heroIntro: 'Si tienes un proyecto de reforma en Alcalá de Henares, lo gestionamos todo desde la primera visita hasta la entrega: un único interlocutor, precio cerrado y plazo garantizado por escrito. La visita técnica evalúa el estado real de la vivienda antes de comprometer ningún número.',
     localAngle: 'es una ciudad con gran parque de edificios de los años 70 y 80 en barrios como El Val, Barrio del Pilar y Reyes Católicos, donde la actualización de instalaciones eléctricas, fontanería y acabados es una intervención habitual',
@@ -56,7 +59,7 @@ export const ZONES = [
     thesis: 'Presupuesto cerrado y coordinación completa desde la primera visita hasta la entrega.',
     metaDesc: 'Reformas en Torrejón de Ardoz: integrales, pisos, baños y cocinas con precio cerrado y un solo responsable de obra. Visita técnica gratuita.',
     // Piloto DEC-C12: bloque de precio y bloque de reformas integrales en la zona.
-    priceBlock: true,
+    priceBlock: 'piso',
     integralWhen: 'En Torrejón es la obra que suele corresponder a los pisos del Centro y del Casco Antiguo, y a los bloques de los años 80 de Soto del Henares, cuando la fontanería y el cuadro llevan décadas sin tocarse.',
     primary: true,
     province: 'Madrid',
@@ -107,7 +110,10 @@ export const ZONES = [
     name: 'Coslada',
     heroVariant: 'directa' as const,
     thesis: 'Presupuesto cerrado. Pisos de bloque y locales comerciales.',
-    metaDesc: 'Reformas en Coslada con precio cerrado: pisos de bloque y locales comerciales. El mismo equipo del Corredor del Henares. Visita técnica gratuita.',
+    metaDesc: 'Reformas en Coslada: integrales, pisos, baños, cocinas y locales comerciales con precio cerrado y un solo responsable de obra. Visita técnica gratuita.',
+    // DEC-C12: bloque de precio y bloque de reformas integrales en la zona.
+    priceBlock: 'piso',
+    integralWhen: 'En Coslada es la obra que suele corresponder a los bloques de los años 80 de Valleaguado y Ciudad 70 cuando la fontanería lleva muchos años sin revisarse, y en muchos casos es la primera desde que se construyó el edificio.',
     primary: true,
     province: 'Madrid',
     desc: 'Reformas en Coslada con profesionales de confianza. Presupuesto gratuito.',
@@ -157,7 +163,10 @@ export const ZONES = [
     name: 'San Fernando de Henares',
     heroVariant: 'editorial' as const,
     thesis: 'El año del edificio condiciona el alcance. Evaluamos el estado real antes de presupuestar.',
-    metaDesc: 'Reformas en San Fernando de Henares. El año del edificio condiciona el alcance. Evaluamos el estado real antes de presupuestar. Precio cerrado.',
+    metaDesc: 'Reformas en San Fernando de Henares: integrales, pisos, baños y cocinas con precio cerrado. El año del edificio decide el alcance. Visita gratuita.',
+    // DEC-C12: bloque de precio y bloque de reformas integrales en la zona.
+    priceBlock: 'piso',
+    integralWhen: 'En San Fernando es la obra que suele corresponder a los pisos de los años 60 a 80 del centro y el casco histórico, donde las instalaciones pueden llevar décadas sin actualizarse.',
     heroContext: {
       label: 'Dos perfiles de vivienda',
       items: [
@@ -222,7 +231,10 @@ export const ZONES = [
     name: 'Guadalajara',
     heroVariant: 'editorial' as const,
     thesis: 'El clima también cuenta al decidir qué merece la pena renovar en una vivienda de Guadalajara.',
-    metaDesc: 'Reformas en Guadalajara capital. El clima también cuenta al decidir qué renovar. Precio cerrado y tramitación gestionada desde la propia ciudad.',
+    metaDesc: 'Reformas en Guadalajara: integrales, pisos, baños y cocinas con precio cerrado y un solo responsable de obra. Tramitación en el propio Ayuntamiento.',
+    // DEC-C12: bloque de precio y bloque de reformas integrales en la zona.
+    priceBlock: 'piso',
+    integralWhen: 'En Guadalajara es la obra que suele corresponder a los bloques de los años 70 y 80 de El Balconcillo, y es el momento de cambiar también la carpintería exterior si las ventanas son las originales.',
     heroContext: {
       label: 'Contexto territorial',
       text: 'Guadalajara es provincia propia con tramitación municipal independiente de los ayuntamientos madrileños del Corredor. El clima continental de la ciudad (con mayor amplitud térmica que en la zona madrileña del Corredor) puede hacer que la carpintería exterior forme parte del alcance cuando el confort térmico lo justifique.',
@@ -277,7 +289,10 @@ export const ZONES = [
     name: 'Azuqueca de Henares',
     heroVariant: 'directa' as const,
     thesis: 'Precio cerrado. Tramitación en el Ayuntamiento de Azuqueca de Henares, provincia de Guadalajara.',
-    metaDesc: 'Empresa de reformas en Azuqueca de Henares, provincia de Guadalajara. Mismo equipo y precio cerrado que en el Corredor madrileño. Visita técnica gratuita.',
+    metaDesc: 'Empresa de reformas en Azuqueca de Henares: integrales, pisos, baños y cocinas con precio cerrado y un solo responsable de obra. Visita gratuita.',
+    // DEC-C12: bloque de precio y bloque de reformas integrales en la zona.
+    priceBlock: 'piso',
+    integralWhen: 'En Azuqueca es menos frecuente que en otros municipios del Corredor, porque muchos bloques de los años 90 tienen las instalaciones en buen estado. Corresponde cuando la fontanería acumula años sin revisión o el cuadro se ha quedado corto.',
     compact: true as const,
     primary: false,
     province: 'Guadalajara',
@@ -307,7 +322,10 @@ export const ZONES = [
     name: 'Meco',
     heroVariant: 'tipologica' as const,
     thesis: 'Adosados y unifamiliares. Variables de alcance distintas a las de un piso de bloque.',
-    metaDesc: 'Reformas en Meco: adosados y viviendas unifamiliares. Variables de alcance distintas al piso de bloque. Cerramiento, cubierta y distribución.',
+    metaDesc: 'Reformas en Meco: adosados y unifamiliares, integrales o por estancias, con cubierta y cerramientos evaluados en la visita técnica. Precio cerrado.',
+    // DEC-C12: bloque de precio y bloque de reformas integrales en la zona.
+    priceBlock: 'unifamiliar',
+    integralWhen: 'En Meco suele plantearse en los adosados de dos plantas y en las viviendas más antiguas del casco, y añade partidas que un piso no tiene: escalera e instalaciones en las dos plantas. La cubierta se revisa en la misma visita y se presupuesta aparte.',
     heroContext: {
       label: 'Tipología predominante',
       text: 'La mayor parte del parque residencial de Meco son urbanizaciones con adosados y viviendas unifamiliares. El alcance de una reforma en vivienda de dos plantas puede incluir cerramiento de terraza, cubierta o coordinación en más de una planta, además del interior habitual.',
@@ -362,7 +380,10 @@ export const ZONES = [
     name: 'Camarma de Esteruelas',
     heroVariant: 'directa' as const,
     thesis: 'Precio cerrado en vivienda unifamiliar. La visita técnica evalúa interior, cubierta y cerramientos.',
-    metaDesc: 'Reformas en Camarma de Esteruelas. Precio cerrado en vivienda unifamiliar: interior, cubierta y cerramientos evaluados en visita técnica gratuita.',
+    metaDesc: 'Reformas en Camarma de Esteruelas: viviendas unifamiliares, integrales o por estancias, con precio cerrado. Cubierta y cerramientos, en la visita.',
+    // DEC-C12: bloque de precio y bloque de reformas integrales en la zona.
+    priceBlock: 'unifamiliar',
+    integralWhen: 'En Camarma suele ser la primera gran reforma de viviendas unifamiliares de 15 a 20 años. La cubierta y la carpintería exterior se revisan en la misma visita y se presupuestan aparte.',
     compact: true as const,
     primary: false,
     province: 'Madrid',

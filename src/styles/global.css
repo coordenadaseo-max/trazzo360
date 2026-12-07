@@ -974,7 +974,9 @@
 .tabla-dato .td-mini        { @apply text-xs; }
 
 /* Pie de tabla. Visible por defecto en las guías, oculto en el resto. */
-.tabla-dato__cap            { @apply text-left text-xs text-gray-400 mb-3 block; }
+/* Sin `block`: un <caption> con display:block sale de la tabla y se pinta dentro de la
+   primera columna en el móvil. Como table-caption ocupa el ancho de la tabla, arriba. */
+.tabla-dato__cap            { @apply text-left text-xs text-gray-400 pb-3; caption-side: top; }
 
 .catalogo-row {
   padding: 1.25rem 0.5rem; border-bottom: 1px solid #F3F4F6;

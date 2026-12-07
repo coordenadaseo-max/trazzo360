@@ -14,7 +14,9 @@ import HeroMetrics from '../../components/ui/HeroMetrics.astro';
 import HeroCtaGroup from '../../components/ui/HeroCtaGroup.astro';
 import EraTimeline from '../../components/ui/EraTimeline.astro';
 import CtaStrip from '../../components/ui/CtaStrip.astro';
-import { SITE } from '../../data/site';
+import { SITE, SERVICES } from '../../data/site';
+// Nombre del hub en las migas: el mismo en el hub, en sus 8 combinadas y en el schema.
+const crumbName = SERVICES.find(s => s.slug === 'reformas-integrales')!.title;
 
 const title = 'Reformas Integrales en el Corredor del Henares | Trazzo360';
 const description = 'Reformas integrales en el Corredor del Henares: redistribución, instalaciones, baño, cocina y acabados. Un interlocutor, precio cerrado, plazo garantizado.';
@@ -33,7 +35,7 @@ const breadcrumbSchema = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE.url}/` },
-    { '@type': 'ListItem', position: 2, name: 'Reformas Integrales', item: `${SITE.url}/servicios/reformas-integrales/` },
+    { '@type': 'ListItem', position: 2, name: crumbName, item: `${SITE.url}/servicios/reformas-integrales/` },
   ],
 };
 
@@ -127,7 +129,7 @@ const zones = [
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&display=swap" />
   </Fragment>
 
-  <Breadcrumb items={[{ label: 'Servicios' }, { label: 'Reformas Integrales' }]} />
+  <Breadcrumb items={[{ label: crumbName }]} />
 
   <!-- Hero -->
   <section class="bg-[#111827] flex flex-col justify-center lg:justify-end"
@@ -209,9 +211,10 @@ const zones = [
         Opciones y precios orientativos
       </h2>
       <p class="text-gray-600 leading-relaxed mb-4">
-        El precio de una reforma integral depende del estado de las instalaciones, del alcance de la redistribución y de los materiales elegidos. Los siguientes rangos son orientativos para el Corredor del Henares; el presupuesto exacto se cierra tras la visita técnica gratuita. Puedes obtener una estimación inicial ajustada a tu superficie y calidad en la <a href="/calculadora-precio-reforma/" class="text-[#A85535] hover:underline font-medium">calculadora de precios de reforma</a>. Si tu reforma no incluye renovación de instalaciones, consulta también las guías de precios de reforma parcial:
+        El precio de una reforma integral depende del estado de las instalaciones, del alcance de la redistribución y de los materiales elegidos. Los siguientes rangos son orientativos para el Corredor del Henares; el presupuesto exacto se cierra tras la visita técnica gratuita. Puedes obtener una estimación inicial ajustada a tu superficie y calidad en la <a href="/calculadora-precio-reforma/" class="text-[#A85535] hover:underline font-medium">calculadora de precios de reforma</a>. El desglose completo, con precio por superficie, por calidad y para casas, está en la guía de precios de reforma integral. Si tu reforma no incluye renovación de instalaciones, consulta también las de reforma parcial:
       </p>
       <div class="price-guides mb-8">
+        <PriceGuideChip href="/guias/cuanto-cuesta-una-reforma-integral/" label="Guía" text="¿Cuánto cuesta una reforma integral?" />
         <PriceGuideChip href="/guias/cuanto-cuesta-reformar-un-bano/" label="Guía" text="¿Cuánto cuesta reformar un baño?" />
         <PriceGuideChip href="/guias/cuanto-cuesta-reformar-una-cocina/" label="Guía" text="¿Cuánto cuesta reformar una cocina?" />
         <PriceGuideChip href="/guias/cuanto-cuesta-reformar-un-piso/" label="Guía" text="¿Cuánto cuesta reformar un piso?" />

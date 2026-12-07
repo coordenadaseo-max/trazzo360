@@ -1336,6 +1336,46 @@ Verificación: build de 76 páginas y `npm run audit` limpio (titles y metas en 
 - Cuaderno de aprendizaje: `docs/research/aprendizaje/cuaderno-piloto-torrejon.md`.
 - Fecha de publicación: **2026-12-07** (commit «seo: Torrejón pilot…»).
 
+## 08-12-2026: DEC-C12 extendido a los 8 municipios y lote de optimización
+
+- **Decisión del titular:** extender el patrón de Torrejón ya, sin esperar las 6–8 semanas. Se pierde el grupo de control; la medición pasa a ser antes/después contra la línea base del 07-12 (`docs/research/keywords/2026-12-07-asignacion-actual-gsc.md`).
+- **Zonas (8):**
+  - Bloque de precio con tabla calculada desde `calculator.ts`.
+  - Bloque «Reformas integrales en X» con texto local.
+  - Metas nuevas.
+  - Variante unifamiliar en Meco y Camarma.
+- **Integrales (8):**
+  - Title y H1 «Reforma integral en X: precio y plazos».
+  - Entradilla con precio y plazo.
+  - Enlace a la zona.
+  - Metas nuevas.
+- **Pisos (8):**
+  - Title «Reforma Parcial de Piso/Vivienda en X».
+  - H1 «… sin renovar instalaciones».
+  - Apartado «Cuándo basta…» con barrios.
+  - FAQ de vivir en la casa.
+  - Metas nuevas.
+- **Plantilla de combinadas (48):**
+  - Fuera los dos H2 automáticos que repetían la keyword.
+  - Los anchors de navegación hacia integrales y pisos dejan de usar la búsqueda de la zona.
+  - Fuera «Respondemos el mismo día» (DEC-B10).
+- **Precio de unifamiliar (DEC-C13):**
+  - 600–750 / 750–950 / 950–1.300 €/m², 14–20 semanas, solo interior.
+  - Investigación de mercado en `docs/research/keywords/2026-12-08-precio-unifamiliar.md`.
+- **Guía nueva (DEC-C14):** `/guias/cuanto-cuesta-una-reforma-integral/`, con «precio reforma integral» (590/mes) en el title.
+- **Migas (DEC-E12):**
+  - Fuera «Servicios» en los 6 hubs.
+  - El nombre de cada hub sale de `services.ts` en las 55 páginas que lo nombran.
+- **SERP por servicio:** baño, cocina, locales y comunidades tienen intención propia y conservan su combinada. Detalle en `docs/research/keywords/2026-12-08-despliegue-dec-c12.md` §2.
+- **Correcciones de datos:**
+  - Plazo «baño y cocina: 3–4 semanas» (Coslada, San Fernando).
+  - Plazo selectivo de pisos en San Fernando.
+  - Guía de pisos: 70 m², vivir en el piso y redistribución calculada.
+  - Meta y migas de `/contacto/`.
+  - «Mismo día» en cocinas de Alcalá.
+- **Qué medir en 6–8 semanas:** en cada municipio, qué URL sale para «reformas integrales X» y «reformas X», y si las combinadas de integrales empiezan a salir en búsquedas de precio.
+- Fecha de publicación: **2026-12-08**.
+
 ## Conclusiones
 
 Se rellena al cerrar cada prueba, con la fecha y con el dato que la sostiene.

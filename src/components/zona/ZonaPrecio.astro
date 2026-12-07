@@ -1,0 +1,94 @@
+---
+// «¿Cuánto cuesta una reforma en X?» — bloque de precio del hub de zona (DEC-C12).
+// Todas las cifras se calculan aquí desde calculator.ts, que manda en precios y
+// plazos: ningún número se escribe a mano. Dos variantes según el parque de
+// vivienda del municipio (`zone.priceBlock`): 'piso' o 'unifamiliar'.
+import DataTable from '../ui/DataTable.astro';
+import { calcService, miles, UNIFAMILIAR_INTEGRAL, type PriceRange } from '../../data/calculator';
+
+interface Props { zone: { name: string; priceBlock?: 'piso' | 'unifamiliar' } }
+const { zone } = Astro.props;
+const tipo = zone.priceBlock;
+
+const QS = ['esencial', 'media', 'alta'] as const;
+// Cifras irrompibles: «\u2060» impide el salto tras el guion y «\u00A0» antes del €.
+const rango = (r: PriceRange, k = 1) => `${miles(r.min * k)}–\u2060${miles(r.max * k)}\u00A0€`;
+const plazoDe = (q: Record<string, { timelineWeeks: [number, number] }>) => `${q.esencial.timelineWeeks[0]}–\u2060${q.alta.timelineWeeks[1]}\u00A0sem.`;
+
+const cInt = calcService('reformas-integrales');
+const cPiso = calcService('reforma-pisos');
+const cBano = calcService('reforma-banos');
+const cCoc = calcService('reforma-cocinas');
+const tramo = (c: typeof cBano, key: string) => c.tranches!.find(t => t.key === key)!.prices;
+const bano = tramo(cBano, '4-6');
+const cocina = tramo(cCoc, '8-12');
+const uni = UNIFAMILIAR_INTEGRAL;
+
+// Tabla por DataTable (DEC-D37): cada fila es [obra, esencial, media, alta, plazo].
+const fila = (obra: string, precios: string[], plazo: string) => [obra, ...precios, plazo];
+const filaBano = fila('Baño de 4–6 m²', QS.map(q => rango(bano[q]!)), plazoDe(cBano.qualities));
+const filaCocina = fila('Cocina de 8–12 m²', QS.map(q => rango(cocina[q]!)), plazoDe(cCoc.qualities));
+
+const filas = tipo === 'unifamiliar' ? [
+  fila(`Integral, casa de ${uni.surfaceRef} m²`, QS.map(q => rango(uni.pricesPerM2[q], uni.surfaceRef)), `${uni.timelineWeeks[0]}–\u2060${uni.timelineWeeks[1]}\u00A0sem.`),
+  filaBano,
+  filaCocina,
+] : [
+  fila('Integral, piso de 80 m²', QS.map(q => rango(cInt.pricesPerM2![q], 80)), plazoDe(cInt.qualities)),
+  fila('Sin renovar instalaciones, piso de 70 m²', QS.map(q => rango(cPiso.pricesPerM2![q], 70)), plazoDe(cPiso.qualities)),
+  filaBano,
+  filaCocina,
+];
+
+// Qué se puede hacer con un presupuesto dado.
+const PRESUPUESTO = 30000;
+const m2 = (precioM2: number) => Math.floor(PRESUPUESTO / precioM2 / 5) * 5;   // m² que caben, redondeados a 5
+const suma = (a: PriceRange, b: PriceRange, n = 1) => `${miles(a.min * n + b.min)}–${miles(a.max * n + b.max)} €`;
+---
+{tipo && (
+  <section class="py-20 bg-[#F9F7F4]" aria-labelledby="h-precio-zona">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <p class="eyebrow text-[#A85535] mb-4">Precio orientativo</p>
+      <h2 id="h-precio-zona" class="h4-block mb-3 reveal" style="letter-spacing:-0.02em">
+        ¿Cuánto cuesta una reforma en {zone.name}?
+      </h2>
+      <p class="text-gray-500 leading-relaxed mb-8 max-w-2xl" style="font-size:.9375rem">
+        Depende sobre todo de si hay que renovar las instalaciones. Estos son los rangos de referencia por calidad de acabado, sin IVA, para las obras que más se piden en {zone.name}.
+      </p>
+
+      <DataTable
+        caption={`Precios orientativos de reforma en ${zone.name} por calidad, sin IVA`}
+        fondo="blanco-borde"
+        columns={[
+          { head: 'Obra', peso: 'medio', color: 'oscuro' },
+          { head: 'Esencial', der: true, peso: 'fuerte' },
+          { head: 'Media', der: true, peso: 'fuerte' },
+          { head: 'Alta', der: true, peso: 'fuerte', soloDesktop: true },
+          { head: 'Plazo', der: true, color: 'apagado' },
+        ]}
+        rows={filas}
+      />
+      <p class="text-xs text-gray-500 leading-relaxed mt-4 max-w-2xl">
+        Sin IVA. Precios orientativos, sujetos a visita técnica: el precio cerrado se fija por escrito después de ver la vivienda. {tipo === 'unifamiliar'
+          ? 'La integral renueva todo el interior con instalaciones nuevas; la cubierta y la fachada se presupuestan aparte.'
+          : 'La integral incluye instalaciones nuevas, baño, cocina y acabados. Sin renovar instalaciones se cambian suelos, pintura y puertas, y desde la calidad media también baño y cocina.'} Plazo de la calidad esencial a la alta.
+      </p>
+
+      <h3 class="font-bold text-gray-900 mt-12 mb-2" style="font-size:1.125rem;letter-spacing:-0.01em">
+        Qué se puede reformar con {miles(PRESUPUESTO)} €
+      </h3>
+      {tipo === 'unifamiliar' ? (
+        <p class="text-gray-600 leading-relaxed max-w-2xl" style="font-size:.9375rem">
+          Con {miles(PRESUPUESTO)} € sin IVA alcanza para renovar un baño y una cocina en calidad media ({suma(bano.media!, cocina.media!)}) o dos baños y una cocina en calidad esencial ({suma(bano.esencial!, cocina.esencial!, 2)}). Una reforma integral de toda la vivienda, con instalaciones nuevas, empieza bastante más arriba: desde {miles(uni.surfaceRef * uni.pricesPerM2.esencial.min)} € para {uni.surfaceRef} m² en calidad esencial.
+        </p>
+      ) : (
+        <p class="text-gray-600 leading-relaxed max-w-2xl" style="font-size:.9375rem">
+          Con {miles(PRESUPUESTO)} € sin IVA y las instalaciones en buen estado, alcanza para reformar un piso de {m2(cPiso.pricesPerM2!.esencial.max)} a {m2(cPiso.pricesPerM2!.esencial.min)} m² en calidad esencial (suelos, pintura y puertas), o de {m2(cPiso.pricesPerM2!.media.max)} a {m2(cPiso.pricesPerM2!.media.min)} m² en calidad media, que suma baño y cocina. Una reforma integral con instalaciones nuevas sólo entra en esa cifra en pisos de hasta {m2(cInt.pricesPerM2!.esencial.min)} m² en calidad esencial.
+        </p>
+      )}
+      <p class="mt-6">
+        <a href="/calculadora-precio-reforma/" class="text-sm font-bold text-[#A85535] hover:underline">Calcular el precio de tu reforma con tus metros →</a>
+      </p>
+    </div>
+  </section>
+)}

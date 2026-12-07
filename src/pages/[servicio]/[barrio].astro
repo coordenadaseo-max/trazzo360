@@ -27,14 +27,6 @@ const TITLE_OVERRIDES: Record<string, Record<string, string>> = {
     'torrejon-de-ardoz': 'Reforma de Baños en Torrejón · Precio Cerrado | Trazzo360',
     'alcala-de-henares':  'Reforma de Baños en Alcalá · Precio Cerrado | Trazzo360',
   },
-  // Piloto DEC-C12: «reformas integrales X» y «reforma piso X» son de la zona.
-  'reformas-integrales': {
-    'torrejon-de-ardoz': 'Reforma Integral en Torrejón: Precio y Plazos | Trazzo360',
-  },
-  'reforma-pisos': {
-    'torrejon-de-ardoz': 'Reforma Parcial de Piso en Torrejón de Ardoz | Trazzo360',
-    'alcala-de-henares':  'Reforma de Pisos en Alcalá · Precio Cerrado | Trazzo360',
-  },
   // Municipios de nombre largo: «{titleBarrio} en {municipio}» pasa de 60 caracteres.
   'comunidades-vecinos': {
     'san-fernando-de-henares': 'Reforma de Comunidades en San Fernando | Trazzo360',
@@ -54,13 +46,32 @@ const TITLE_OVERRIDES: Record<string, Record<string, string>> = {
 
 const titlePart = (service as any).titleBarrio ?? service.title;
 
-// H1 propio de la combinada. Piloto DEC-C12 en Torrejón: la integral se enfoca en
-// precio y plazos, y la de pisos en la reforma que no renueva instalaciones.
-const H1_OVERRIDES: Record<string, Record<string, string>> = {
-  'reformas-integrales': { 'torrejon-de-ardoz': 'Reforma integral en Torrejón de Ardoz: precio y plazos' },
-  'reforma-pisos':       { 'torrejon-de-ardoz': 'Reforma de piso en Torrejón de Ardoz sin renovar instalaciones' },
+// DEC-C12: «reformas integrales X» y «reforma piso X» pertenecen a la zona. La
+// combinada de integrales se enfoca en precio y plazos; la de pisos, en la reforma
+// que no renueva instalaciones. En los municipios de unifamiliares (Meco, Camarma)
+// se habla de vivienda, no de piso.
+const unifamiliar = (z: any) => z.priceBlock === 'unifamiliar';
+const vivienda = (z: any) => unifamiliar(z) ? 'vivienda' : 'piso';
+const shortName = (z: any) => z.name.split(' de ')[0];          // «Torrejón», «San Fernando»…
+const enRango = (cands: string[]) => cands.map(c => c + ` | ${SITE.name}`).find(t => t.length >= 50 && t.length <= 60);
+const DEC_C12: Record<string, { h1: string; title?: string }> = {
+  'reformas-integrales': {
+    h1: `Reforma integral en ${zone.name}: precio y plazos`,
+    title: enRango([`Reforma Integral en ${zone.name}: Precio y Plazos`, `Reforma Integral en ${shortName(zone)}: Precio y Plazos`, `Reforma Integral en ${zone.name}: Precio`, `Reforma Integral en ${shortName(zone)}: Precio`]),
+  },
+  'reforma-pisos': {
+    h1: `Reforma de ${vivienda(zone)} en ${zone.name} sin renovar instalaciones`,
+    title: (() => { const V = unifamiliar(zone) ? 'Vivienda' : 'Piso'; return enRango([`Reforma Parcial de ${V} en ${zone.name}`, `Reforma Parcial de ${V} en ${shortName(zone)}`, `Reforma Parcial de ${V} en ${zone.name} · Precio`, `Reforma Parcial de ${V} en ${shortName(zone)} · Precio`]); })(),
+  },
 };
-const h1Text = H1_OVERRIDES[service.slug]?.[zone.slug] ?? `${titlePart} en ${zone.name}`;
+const h1Text = DEC_C12[service.slug]?.h1 ?? `${titlePart} en ${zone.name}`;
+
+// Anchor de los enlaces hacia una combinada: no puede usar la búsqueda que es de
+// la zona («Reformas integrales en X») porque votaría por la URL equivocada.
+const navAnchor = (s: any, z: any) =>
+  s.slug === 'reformas-integrales' ? `Precio de una reforma integral en ${z.name}`
+  : s.slug === 'reforma-pisos'     ? `Reforma parcial de ${vivienda(z)} en ${z.name}`
+  : `${s.anchorLabel} en ${z.name}`;
 // Escalón de modificadores comerciales: se elige el más largo que quepa en 50-60
 // caracteres (CLAUDE.md §4). La versión anterior sólo probaba «· Precio Cerrado» y,
 // cuando no cabía, devolvía el título corto sin modificador: ahí se quedaban fuera
@@ -69,6 +80,7 @@ const TITLE_MODS = [' · Precio Cerrado', ' · Presupuesto Gratis', ' · Presupu
 const tBase = `${titlePart} en ${zone.name}`;
 const tSuf  = ` | ${SITE.name}`;
 const pageTitle = TITLE_OVERRIDES[service.slug]?.[zone.slug]
+  ?? DEC_C12[service.slug]?.title
   ?? (TITLE_MODS.map(m => tBase + m + tSuf).find(t => t.length >= 50 && t.length <= 60) ?? tBase + tSuf);
 
 const szc = SERVICE_ZONE_CONTENT[service.slug]?.[zone.slug];
@@ -83,13 +95,13 @@ const priceLbl: Record<string, string> = {
   'reformas-integrales': 'una reforma integral',
   'reforma-banos':       'reformar un baño',
   'reforma-cocinas':     'reformar una cocina',
-  'reforma-pisos':       'reformar un piso',
+  'reforma-pisos':       unifamiliar(zone) ? 'reformar una vivienda' : 'reformar un piso',
   'locales-comerciales': 'reformar un local comercial',
   'comunidades-vecinos': 'una reforma de zonas comunes',
 };
 const costar = priceLbl[service.slug] ?? service.title.toLowerCase();
 
-// Guía de precios detallada, sólo para los 3 servicios que tienen una. Regla
+// Guía de precios detallada, sólo para los servicios que tienen una. Regla
 // documentada en blueprint/internal-linking.yaml (price_cluster) y nunca
 // implementada en la combinada: las 48 páginas enlazaban a la calculadora
 // pero no a la guía. Ver R12: sin guía, sin enlace.
@@ -97,6 +109,7 @@ const GUIDE_BY_SERVICE: Record<string, { href: string; label: string }> = {
   'reforma-banos':   { href: '/guias/cuanto-cuesta-reformar-un-bano/',      label: 'Guía de precios de reforma de baño' },
   'reforma-cocinas': { href: '/guias/cuanto-cuesta-reformar-una-cocina/',   label: 'Guía de precios de reforma de cocina' },
   'reforma-pisos':   { href: '/guias/cuanto-cuesta-reformar-un-piso/',      label: 'Guía de precios de reforma de piso' },
+  'reformas-integrales': { href: '/guias/cuanto-cuesta-una-reforma-integral/', label: 'Guía de precios de reforma integral' },
 };
 const guide = GUIDE_BY_SERVICE[service.slug];
 
@@ -200,7 +213,7 @@ const breadcrumbSchema = {
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
 
       <p class="font-bold block leading-snug mb-5" style="font-size:clamp(.75rem,1.35vw,.9375rem);letter-spacing:0.02em;color:rgba(255,255,255,.38)">
-        {service.title} en {zone.name}
+        {service.title} · {zone.name}
       </p>
       <HeroTitle lines={[h1Text]} class="h1-hero--combinada" />
 
@@ -245,7 +258,7 @@ const breadcrumbSchema = {
 
         <p class="eyebrow text-[#A85535] mb-4">Antes de presupuestar</p>
         <h2 id="h-contenido" class="h4-block mb-6 reveal" style="letter-spacing:-0.02em">
-          {service.title} en {zone.name}: qué se evalúa antes de cerrar el precio
+          Qué miramos en {zone.name} antes de cerrar el precio
         </h2>
 
         {zone.localAngle && (
@@ -365,7 +378,7 @@ const breadcrumbSchema = {
         Dudas habituales sobre {costar} en {zone.name}
       </h2>
       <p class="text-gray-500 leading-relaxed mb-8" style="font-size:.9375rem">
-        Si no encuentras tu duda aquí, escríbenos o llámanos. Respondemos el mismo día.
+        Si no encuentras tu duda aquí, escríbenos o llámanos.
       </p>
 
       <FaqAccordion faqs={faqs} />
@@ -384,12 +397,12 @@ const breadcrumbSchema = {
       </a>
       {relatedServices.map(s => (
         <a href={`/${s.slug}/${zone.slug}/`} class="text-sm text-gray-500 hover:text-[#A85535] transition-colors">
-          {s.anchorLabel} en {zone.name}
+          {navAnchor(s, zone)}
         </a>
       ))}
       {otherZones.map(z => (
         <a href={`/${service.slug}/${z.slug}/`} class="text-sm text-gray-500 hover:text-[#A85535] transition-colors">
-          {service.anchorLabel} en {z.name}
+          {navAnchor(service, z)}
         </a>
       ))}
     </div>
@@ -400,7 +413,7 @@ const breadcrumbSchema = {
     <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
       <p class="eyebrow text-[#A85535] mb-4">Visita técnica gratuita</p>
       <h2 id="h-cta-final" class="h3-sub h3-sub--dark mb-3 reveal" style="letter-spacing:-0.02em">
-        ¿{service.title} en {zone.name}?
+        ¿Quieres presupuesto para {costar} en {zone.name}?
       </h2>
       <p class="leading-relaxed mb-8" style="color:rgba(255,255,255,.6)">
         La visita técnica evalúa el estado previo antes de cerrar ningún número. Presupuesto cerrado por escrito. Sin letra pequeña.

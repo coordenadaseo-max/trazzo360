@@ -1209,6 +1209,50 @@ El titular exporta Rendimiento completo (pestañas «Páginas» y «Consultas»)
 - **`/reforma-cocinas/coslada/` sigue indexada** (inspección del titular). No se anotaron el último rastreo ni la canónica. Google la tiene y ha dejado de enseñarla, como a la combinada de integrales de San Fernando desde el 01-11. No se solicita ni se toca durante M1.
 - **Consultas filtradas por página** de la zona, integrales, pisos y locales de Guadalajara, desde el 22-11, guardadas fuera del repositorio. La zona y la combinada de integrales comparten 84 de 94 consultas: Google las alterna. La combinada de pisos tiene 6 impresiones, frente a unas 830 de búsquedas de piso y vivienda en Guadalajara. La de locales sale hacia la 6,7 en «reforma locales comerciales guadalajara». Análisis en el apartado 5.6 del [diagnóstico](./2026-12-07-diagnostico-contenido.md).
 
+### 07-12: umbrales de M1
+
+**Fijados por Claude el 07-12, por delegación expresa del titular**, que pidió un criterio de experto. **Se fijaron después de ver** las 8 impresiones de la combinada de San Fernando en la exportación del 22-11 al 05-12 (ver «07-12: exportación completa de Rendimiento»). Queda dicho para la retrospectiva.
+
+**Cómo se mide.** Rendimiento, filtro de página por URL exacta, pestaña «Consultas». Cuentan solo las consultas que contienen «integral» (reforma integral, reformas integrales). Lectura final el 27-12, con datos hasta el 24-12 (Search Console va 2 o 3 días por detrás). El 13-12 es una lectura intermedia: informa, pero no decide.
+
+**San Fernando** (`/reformas-integrales/san-fernando-de-henares/`), del 04-12 (día siguiente al rastreo) al 24-12:
+
+| Impresiones en consultas de reforma integral | Lectura |
+|---|---|
+| 10 o más | **Vuelve a salir** |
+| 4 a 9 | **No concluyente.** Se anota y no se actúa |
+| 0 a 3 | **No vuelve.** Lo que salga así puede ser casualidad |
+
+Por qué 10: antes de desaparecer tuvo 14 impresiones en unas 7 semanas (unas 2 por semana). Diez en 3 semanas es volver a su nivel anterior. La franja intermedia existe porque con estos volúmenes un resultado de 5 o 6 no permite afirmar nada en ningún sentido, y forzarlo a un sí o un no sería inventar precisión.
+
+**Coslada, el control** (`/reformas-integrales/coslada/`), consulta «reformas integrales coslada»:
+
+- Referencia: semana del 21-11 al 29-11, posición **78,3** (24 impresiones).
+- Comparación: semana del 18-12 al 24-12.
+- **«No cambia»** si la posición media es **68,3 o peor**, es decir, si no mejora más de 10 puestos. Por qué 10: a estas profundidades las posiciones varían varios puestos de una semana a otra sin intervención (de ~76 a ~78 en la combinada y de ~55 a ~46 en la zona, entre semanas seguidas).
+- Si esa semana la combinada tiene menos de 5 impresiones en esa consulta, su posición no es fiable y el control se da por **no concluyente**.
+
+**Cómo se combinan** (las mismas filas de la tabla de M1 del plan, ahora con números):
+
+| San Fernando | Coslada | Lectura |
+|---|---|---|
+| Vuelve a salir | No cambia | La visita antigua pesaba |
+| No vuelve | Cualquiera | La visita no lo explica: se pasa a la hipótesis de contenido |
+| Vuelve a salir | Mejora más de 10 puestos | Cambio general de Google: no se atribuye a M1 |
+| No concluyente, o control no concluyente | | M1 no decide nada. Se cierra sin conclusión y la pregunta pasa a la fase 3 |
+
+## Fase 3: plan escrito (07-12-2026)
+
+[Plan de la fase 3](./2026-12-07-plan-fase-3.md), del 07-12 al 24-01, escrito por Claude por delegación del titular, que también le delegó las decisiones D1, D2 y D4 a D8 del diagnóstico. D3 («48 horas») queda pendiente del titular: es un compromiso del negocio. Convive con la fase 2 hasta el 27-12, cuyas reglas siguen vigentes.
+
+Tres cambios, cada uno con su control:
+
+- **F3-A:** H1 y `<title>` de las 16 combinadas de locales y comunidades. Control: familias de baños y cocinas.
+- **F3-B:** reenfoque de `/reforma-pisos/guadalajara/`. Control: pisos de Torrejón y Alcalá.
+- **F3-C:** capas de §6 en `/reformas-integrales/guadalajara/`. Control: integrales de Torrejón y Alcalá.
+
+**Pendiente del titular antes del 13-12:** exportar «Consultas» por página de integrales de Torrejón y Alcalá, del 22-11 al 05-12 (línea base de F3-C).
+
 ## Conclusiones
 
 Se rellena al cerrar cada prueba, con la fecha y con el dato que la sostiene.

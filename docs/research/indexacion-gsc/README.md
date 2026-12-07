@@ -18,6 +18,7 @@ Carpeta de seguimiento de todo lo que se haga para que Google rastree e indexe e
 | [`2026-11-22-resumen-estado.md`](./2026-11-22-resumen-estado.md) | Resumen didáctico del estado de la estrategia al cerrar la prueba controlada: qué se ha hecho, por qué, qué se ha detectado y el criterio de oficio detrás de cada paso |
 | [`2026-12-07-resumen-estado.md`](./2026-12-07-resumen-estado.md) | Resumen intermedio de la fase 2, pedido por el titular antes del cierre: objetivo de indexación conseguido, estado de M1 y Coslada, predicciones a 07-12 y decisiones pendientes. No sustituye a la retrospectiva de cierre |
 | [`2026-12-07-diagnostico-contenido.md`](./2026-12-07-diagnostico-contenido.md) | Diagnóstico de contenido para la fase 3: hallazgos en las combinadas y las zonas, qué se puede cambiar ya y qué después del 27-12, y datos de Search Console que faltan |
+| [`2026-12-07-plan-fase-3.md`](./2026-12-07-plan-fase-3.md) | Plan de la fase 3 (07-12 a 24-01): tres cambios de contenido con control (H1 de locales y comunidades, reenfoque de pisos de Guadalajara, capas de §6 en integrales de Guadalajara), tablas de lectura y predicciones |
 
 ## Cómo se trabaja aquí
 

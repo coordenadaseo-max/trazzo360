@@ -190,4 +190,193 @@ export const IMAGE_SLOTS: ImageSlot[] = [
     usedIn: ['/servicios/comunidades-vecinos/'],
     promptHint: 'Comparativa antes/después de una escalera de comunidad de vecinos: pavimento desgastado frente a pavimento y pintura renovados',
   },
+
+  // ── Ilustrativas: hub de zona de Alcalá de Henares ──────────────────────────
+  // Sin localidad en alt ni en nombre de archivo: el municipio lo pone la página,
+  // no la imagen, porque la imagen no es una obra ejecutada allí.
+  {
+    id: 'ilustrativa-hero-zona-alcala-salon',
+    file: 'img/ilustrativas/pisos/reforma-salon-suelo-terrazo-sofa-azul.webp',
+    type: 'ilustrativa',
+    alt: 'Salón reformado con suelo de terrazo, paredes blancas, sofá azul y puerta de madera',
+    width: 1200,
+    height: 600,
+    usedIn: ['/zonas/alcala-de-henares/'],
+    promptHint: 'Salón de piso reformado: suelo de terrazo claro, paredes blancas, sofá azul, aparador y puerta de madera, ventana a la calle',
+  },
+  {
+    id: 'ilustrativa-bano-plato-ducha-azulejo-azul',
+    file: 'img/ilustrativas/banos/reforma-bano-plato-ducha-mampara-azulejo-azul.webp',
+    type: 'ilustrativa',
+    alt: 'Baño reformado con plato de ducha extraplano, mampara de cristal fija, azulejo azul grisáceo y mueble de lavabo blanco suspendido',
+    width: 400,
+    height: 300,
+    usedIn: ['/zonas/alcala-de-henares/'],
+    promptHint: 'Baño tras cambiar la bañera por ducha: plato extraplano, mampara fija, azulejo azul grisáceo en la zona de ducha, mueble suspendido blanco',
+  },
+  {
+    id: 'ilustrativa-cocina-dos-frentes-arcilla',
+    file: 'img/ilustrativas/cocinas/reforma-cocina-dos-frentes-muebles-arcilla.webp',
+    type: 'ilustrativa',
+    alt: 'Cocina reformada de dos frentes con muebles bajos color arcilla, armarios altos blancos y puerta acristalada a la galería',
+    width: 400,
+    height: 300,
+    usedIn: ['/zonas/alcala-de-henares/'],
+    promptHint: 'Cocina estrecha de dos frentes recién reformada: bajos color arcilla, altos blancos, encimera gris, suelo hidráulico y salida a galería',
+  },
+  {
+    id: 'ilustrativa-proceso-bano-en-obra-cisterna',
+    file: 'img/ilustrativas/proceso/reforma-bano-en-obra-cisterna-empotrada-fontaneria.webp',
+    type: 'ilustrativa',
+    alt: 'Baño en obra con la cisterna empotrada sobre su bastidor y las tuberías nuevas de agua fría y caliente antes de cerrar la pared',
+    width: 1200,
+    height: 800,
+    usedIn: ['/zonas/alcala-de-henares/'],
+    promptHint: 'Fase de instalaciones: bastidor con cisterna empotrada, tuberías de agua fría y caliente y desagüe sobre tabique de ladrillo, antes de alicatar',
+  },
+
+  // ── Ilustrativas: hub de zona de Torrejón de Ardoz ──────────────────────────
+  {
+    id: 'ilustrativa-hero-zona-torrejon-recibidor',
+    file: 'img/ilustrativas/pisos/reforma-recibidor-salon-suelo-porcelanico.webp',
+    type: 'ilustrativa',
+    alt: 'Recibidor reformado con puertas blancas y vista al salón comedor, con suelo porcelánico efecto piedra',
+    width: 1200,
+    height: 600,
+    usedIn: ['/zonas/torrejon-de-ardoz/'],
+    promptHint: 'Recibidor luminoso con vista al salón comedor, suelo porcelánico efecto piedra continuo y puertas lisas blancas',
+  },
+  {
+    id: 'ilustrativa-bano-plato-ducha-mampara-corredera',
+    file: 'img/ilustrativas/banos/reforma-bano-plato-ducha-mampara-corredera.webp',
+    type: 'ilustrativa',
+    alt: 'Baño reformado con plato de ducha gris claro, mampara corredera, revestimiento color arena y mueble de lavabo blanco',
+    width: 400,
+    height: 300,
+    usedIn: ['/zonas/torrejon-de-ardoz/'],
+    promptHint: 'Baño tras cambiar la bañera por ducha: plato gris claro, mampara corredera, revestimiento arena y mueble lacado blanco, vista diagonal',
+  },
+  {
+    id: 'ilustrativa-cocina-lineal-grafito',
+    file: 'img/ilustrativas/cocinas/reforma-cocina-lineal-gris-grafito.webp',
+    type: 'ilustrativa',
+    alt: 'Cocina reformada de un solo frente con muebles gris grafito, encimera clara, horno y placa integrados y mesa pequeña junto a la ventana',
+    width: 400,
+    height: 300,
+    usedIn: ['/zonas/torrejon-de-ardoz/'],
+    promptHint: 'Cocina lineal de un frente: muebles gris grafito, encimera clara, electrodomésticos integrados y mesa pequeña que no invade el paso',
+  },
+  {
+    id: 'ilustrativa-proceso-tabique-en-obra',
+    file: 'img/ilustrativas/proceso/reforma-tabique-en-obra-aislamiento-cajas-electricas.webp',
+    type: 'ilustrativa',
+    alt: 'Tabique en obra con perfilería metálica, lana mineral, placas de yeso a medio colocar y tubos eléctricos con sus cajas',
+    width: 1200,
+    height: 800,
+    usedIn: ['/zonas/torrejon-de-ardoz/'],
+    promptHint: 'Tabique de placa de yeso en montaje: perfilería metálica, aislamiento de lana mineral, placas parcialmente colocadas y canalizaciones con cajas eléctricas',
+  },
+
+  // ── Ilustrativa: bloque «Tu reforma en el Corredor, paso a paso» de la home ──
+  {
+    id: 'ilustrativa-proceso-vivienda-en-obra',
+    file: 'img/ilustrativas/proceso/reforma-vivienda-en-obra-rozas-instalaciones-protecciones.webp',
+    type: 'ilustrativa',
+    alt: 'Vivienda en plena reforma con rozas de la nueva instalación eléctrica, tabique abierto hacia la cocina y puertas y ventanas protegidas',
+    width: 1200,
+    height: 600,
+    usedIn: ['/'],
+    promptHint: 'Vivienda en fase de instalaciones: rozas con tubo corrugado, tabique abierto hacia la cocina con tomas de agua, marcos y ventana protegidos, material acopiado en el suelo',
+  },
+
+  // ── Ilustrativas: tarjetas de servicio de la home («¿Qué quieres reformar?») ──
+  // Una por servicio. El id termina en el slug de SERVICES para que la home las
+  // encuentre sin tabla intermedia. Sin localidad ni autoría. Ver docs/imagenes.md.
+  {
+    id: 'ilustrativa-servicio-reformas-integrales',
+    file: 'img/ilustrativas/servicios/reforma-integral-piso-salon-cocina-abierta.webp',
+    type: 'ilustrativa',
+    alt: 'Piso reformado con salón, comedor y cocina abierta al fondo, suelo de madera clara y paredes blancas',
+    width: 400,
+    height: 300,
+    usedIn: ['/'],
+    promptHint: 'Piso tras una reforma integral: vista del salón hacia el comedor y la cocina abierta, suelo continuo de madera clara',
+  },
+  {
+    id: 'ilustrativa-servicio-reforma-banos',
+    file: 'img/ilustrativas/servicios/reforma-bano-plato-ducha-mueble-suspendido.webp',
+    type: 'ilustrativa',
+    alt: 'Baño reformado con plato de ducha extraplano, mampara de cristal y mueble de lavabo suspendido de madera',
+    width: 400,
+    height: 300,
+    usedIn: ['/'],
+    promptHint: 'Baño reformado visto desde la puerta: ducha con plato enrasado y mampara, mueble suspendido de madera, porcelánico color piedra',
+  },
+  {
+    id: 'ilustrativa-servicio-reforma-cocinas',
+    file: 'img/ilustrativas/servicios/reforma-cocina-en-l-madera-blanco.webp',
+    type: 'ilustrativa',
+    alt: 'Cocina reformada en L con muebles bajos de madera, armarios altos blancos y fregadero bajo la ventana',
+    width: 400,
+    height: 300,
+    usedIn: ['/'],
+    promptHint: 'Cocina en L recién reformada: muebles bajos de madera, altos blancos, encimera clara, placa de inducción y fregadero bajo la ventana',
+  },
+  {
+    id: 'ilustrativa-servicio-reforma-pisos',
+    file: 'img/ilustrativas/servicios/reforma-piso-salon-comedor-suelo-madera.webp',
+    type: 'ilustrativa',
+    alt: 'Salón comedor con suelo nuevo de madera clara, paredes recién pintadas y puertas blancas hacia el pasillo',
+    width: 400,
+    height: 300,
+    usedIn: ['/'],
+    promptHint: 'Salón comedor tras renovar acabados: suelo continuo de madera clara, pintura blanca cálida, puertas lisas blancas',
+  },
+  {
+    id: 'ilustrativa-servicio-locales-comerciales',
+    file: 'img/ilustrativas/servicios/reforma-local-comercial-tienda-ropa.webp',
+    type: 'ilustrativa',
+    alt: 'Tienda de ropa reformada con mostrador de madera, focos en carril y suelo porcelánico continuo',
+    width: 400,
+    height: 300,
+    usedIn: ['/'],
+    promptHint: 'Pequeña tienda de barrio recién reformada: mostrador de madera al fondo, carriles de focos, percheros laterales, escaparate a la calle',
+  },
+  {
+    id: 'ilustrativa-servicio-comunidades-vecinos',
+    file: 'img/ilustrativas/servicios/reforma-portal-comunidad-vecinos.webp',
+    type: 'ilustrativa',
+    alt: 'Portal de comunidad de vecinos reformado con buzones, zócalo de piedra, suelo porcelánico y escalera con pasamanos',
+    width: 400,
+    height: 300,
+    usedIn: ['/'],
+    promptHint: 'Portal de edificio residencial tras reformar zonas comunes: buzones, zócalo de piedra clara, pavimento antideslizante y arranque de escalera',
+  },
 ];
+
+// ── Imágenes por hub de zona ─────────────────────────────────────────────────
+// Qué foto ilustrativa lleva cada zona en el hero (de fondo, DEC-D42), en la lista
+// de servicios (clave = slug de SERVICES) y al pie de «Reformas integrales en …».
+// Una zona sin entrada sale como siempre, sin fotos.
+export interface ZoneImageSet {
+  hero?: string;
+  servicios?: Record<string, string>;
+  integral?: string;
+}
+export const ZONE_IMAGES: Record<string, ZoneImageSet> = {
+  'torrejon-de-ardoz': {
+    hero: 'ilustrativa-hero-zona-torrejon-recibidor',
+    servicios: {
+      'reforma-banos':   'ilustrativa-bano-plato-ducha-mampara-corredera',
+      'reforma-cocinas': 'ilustrativa-cocina-lineal-grafito',
+    },
+    integral: 'ilustrativa-proceso-tabique-en-obra',
+  },
+};
+
+/** Datos listos para un <img> de una ilustrativa registrada, o undefined. */
+export function ilustrativa(id?: string) {
+  if (!id) return undefined;
+  const i = IMAGE_SLOTS.find(x => x.id === id && x.type === 'ilustrativa');
+  return i ? { src: `/${i.file}`, alt: i.alt, width: i.width, height: i.height } : undefined;
+}

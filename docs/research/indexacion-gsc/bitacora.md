@@ -1402,6 +1402,47 @@ El titular solicita la indexación en Search Console de las 10 URL de la tanda 1
 - **Cocinas en Coslada:** pasó de ~10 impresiones diarias a 0 el 20-11. No es una caída: la página sigue indexada, y lo que se detuvo fue el seguimiento automático de terceros. Queda cerrado sin cambios.
 - **Lectura:** reescribir las 32 combinadas de servicio tiene poco rendimiento con 0–10 búsquedas por municipio. La palanca con más impacto es la ficha de Google Business Profile, que no es contenido. Se plantea al titular antes de escribir nada.
 
+## 08-12-2026: imágenes en las tarjetas de servicio de la home
+
+- El titular entrega 6 imágenes ilustrativas para «¿Qué quieres reformar?», una por servicio. Son WebP de 400×300 y pesan entre 6 y 17 KB.
+- **Limpieza:** los archivos no llevaban metadatos incrustados; dentro solo estaba el bloque de imagen. La ficha que acompañaba a las imágenes se saca del repositorio, que es público.
+- **Nombres:** se pasan de «reforma-banos.webp» a nombres que describen la escena, del tipo `reforma-bano-plato-ducha-mueble-suspendido.webp`, en `public/img/ilustrativas/servicios/`.
+- **Alt:** describe lo que se ve, sin municipio, superficie ni autoría, como exige la regla de las imágenes ilustrativas.
+- **Registro:** quedan como 6 slots `ilustrativa-servicio-*` en `src/data/images.ts` y en `docs/imagenes.md`.
+- **Tarjetas:** la foto sustituye al icono. Lleva `width` y `height`, carga diferida y zoom suave al pasar el ratón, desactivado si el usuario pide menos movimiento.
+- **Verificación:** build de 77 páginas y auditorías limpias. Revisado en escritorio (1440) y móvil (390).
+- **Segunda pasada (mismo día, a petición del titular):** imagen panorámica 16:9 recortada por CSS, tarjetas separadas (20–24 px), marco fino que se vuelve terracota al pasar el ratón o al enfocar con teclado, margen interior y precio alineado abajo con filete. La imagen se pinta a 374 px en escritorio y 326 px en móvil, por debajo de sus 400 px reales: ya no se amplía en pantallas normales. El titular decide que no hacen falta los originales grandes.
+- **Séptima imagen, bloque «Tu reforma en el Corredor, paso a paso»:** vivienda en fase de instalaciones (rozas, tabique abierto, protecciones), WebP 1200×600 de 61 KB, sin metadatos incrustados. Mismo proceso: nombre descriptivo (`reforma-vivienda-en-obra-rozas-instalaciones-protecciones.webp`, en `ilustrativas/proceso/`), alt de lo que se ve, slot `ilustrativa-proceso-vivienda-en-obra`. Va entre el encabezado y los cuatro pasos, recortada por CSS a 21:9 en escritorio (1248×535) y 16:9 en móvil (352×198).
+- **Medición:** el efecto esperable está en la búsqueda de imágenes de Search Console y en la permanencia en la home, no en posiciones.
+
+## 08-12-2026: imágenes en el hub de zona de Alcalá de Henares
+
+- El titular entrega 4 imágenes ilustrativas para `/zonas/alcala-de-henares/`, con una propuesta de ubicación para cada una. Ninguna llevaba metadatos incrustados.
+- **Colocadas (3):**
+  - **Baño con bañera y alicatado verde:** bajo el caso «Reforma de baño». Se pinta a 208×156 en escritorio, la mitad de su tamaño real, así que se ve nítida también en pantallas retina.
+  - **Cocina de dos frentes color arcilla:** bajo el caso «Reforma de cocina», con el mismo tamaño.
+  - **Baño en obra con cisterna empotrada y tuberías nuevas:** al pie de «Reformas integrales en Alcalá de Henares», a 16:9 (848×477). `ZonaIntegrales` gana una prop opcional `img`; las otras 7 zonas no cambian.
+- **Nombres y alt:** sin municipio, por la regla de las ilustrativas. La carpeta `img/zonas/alcala-de-henares/` se deshace; los archivos pasan a `img/ilustrativas/{banos,cocinas,proceso}/`.
+- **Salón con suelo de terrazo, en el hero:** la anatomía canónica del hero A fija dos columnas: texto a la izquierda e índice de barrios a la derecha. Se consulta al titular, que decide ponerla de fondo. Así la anatomía se conserva y queda registrado como DEC-D42.
+  - Velo más oscuro que el del sistema y velo propio en el índice.
+  - Los textos tenues suben de opacidad para no bajar de AA sobre las zonas claras de la foto.
+  - En móvil el hero es muy alto, así que la foto queda como textura de fondo.
+- **Segunda pasada (a petición del titular):**
+  - **Hero:** la foto apenas se veía. El velo se aclara (degradado de 0,78 a 0,18 en escritorio) y los textos pasan a blanco. El índice de barrios queda como panel oscuro con desenfoque. Contraste medido sobre la foto real: todo por encima de 5,9:1.
+  - **Baño y cocina:** pasan de miniaturas de 208 px bajo el rótulo a una lista editorial de tres columnas: rótulo, texto y foto a la derecha, a 352×235 (3:2). Las filas sin foto conservan el mismo arranque y la misma medida de línea, con un máximo de 42rem. En móvil la foto va debajo del texto, a todo el ancho.
+- **Incoherencia resuelta:** el texto del caso de baño habla de «cambio de bañera por ducha de obra» y la foto mostraba una bañera. El titular entrega una foto de baño con plato de ducha, que sustituye a la de la bañera. El archivo de la bañera sale del repositorio.
+
+## 08-12-2026: imágenes en el hub de zona de Torrejón de Ardoz
+
+- 4 ilustrativas, sin metadatos incrustados. Mismo tratamiento que en Alcalá: nombre descriptivo sin municipio, carpeta `img/ilustrativas/…` y alt de lo que se ve.
+- **Hero:** el recibidor con vista al salón va de fondo (DEC-D42).
+- **Servicios:** el baño con plato de ducha y mampara corredera va en la fila «Reforma de Baños», cuyo texto incluye «cambio de bañera por ducha». La cocina lineal gris grafito va en «Reforma de Cocinas». Misma lista editorial que en Alcalá: rótulo, texto y foto a 352×235.
+- **Integral:** el tabique en obra (perfilería, lana mineral, placas y cajas eléctricas) va al pie de «Reformas integrales en Torrejón de Ardoz».
+- **Ubicación del baño, decisión técnica:** el titular lo situaba en «Cambio de bañera por ducha». Ese texto es una fila del catálogo «Qué se reforma más» (`<dl>`, DEC-D36), donde una foto rompería el patrón. Se pone en la fila de baños de la lista de servicios, que dice lo mismo, y queda junto a la de cocina.
+- **Plantilla compartida:** Torrejón sale de `[slug].astro`, que sirve a 7 zonas. Las fotos se asignan por zona en `ZONE_IMAGES`; las otras 6 zonas se comprobaron sin cambios (sin fotos y con el mismo hero y la misma rejilla).
+- **Estilos:** el `<style>` duplicado de las dos plantillas de zona pasa a `global.css` §26.
+- **Contraste:** con esta foto, más clara, dos textos pequeños bajaban de AA. Se ajustan el velo y la opacidad (DEC-D42) y todo queda por encima de 5:1.
+
 ## Conclusiones
 
 Se rellena al cerrar cada prueba, con la fecha y con el dato que la sostiene.

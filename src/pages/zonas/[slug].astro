@@ -8,6 +8,7 @@ import FaqAccordion from '../../components/ui/FaqAccordion.astro';
 import HeroTitle from '../../components/ui/HeroTitle.astro';
 import ZonaPrecio from '../../components/zona/ZonaPrecio.astro';
 import ZonaIntegrales from '../../components/zona/ZonaIntegrales.astro';
+import { ZONE_IMAGES, ilustrativa } from '../../data/images';
 
 export const getStaticPaths: GetStaticPaths = () =>
   ZONES.filter(z => z.slug !== 'alcala-de-henares')
@@ -31,6 +32,17 @@ const pageTitle = TITLE_MODS.map(m => tBase + m + tSuf).find(t => t.length >= 50
 const hasBarrioNotes = Array.isArray(zone.m2BarrioNotes) && zone.m2BarrioNotes.length > 0;
 const hasTopWorks = Array.isArray(zone.topWorks) && zone.topWorks.length > 0;
 const hasNeighborhoods = Array.isArray(zone.neighborhoods) && zone.neighborhoods.length > 0;
+
+// Fotos ilustrativas de la zona (src/data/images.ts · ZONE_IMAGES). Sin entrada,
+// la página sale como siempre: hero sin foto y servicios sin imagen.
+const zImgs    = ZONE_IMAGES[zone.slug] ?? {};
+const heroImg  = ilustrativa(zImgs.hero);
+const srvImg   = (slug: string) => ilustrativa(zImgs.servicios?.[slug]);
+const intImg   = ilustrativa(zImgs.integral);
+// Con foto de fondo, los textos del hero pasan a blanco (DEC-D42).
+const hc = heroImg
+  ? { rotulo: 'rgba(255,255,255,.95)', texto: '#fff', filete: 'rgba(255,255,255,.2)', garantia: 'rgba(255,255,255,.92)', fuerte: '#fff', nota: 'rgba(255,255,255,.85)' }
+  : { rotulo: 'rgba(255,255,255,.38)', texto: 'rgba(255,255,255,.6)', filete: 'rgba(255,255,255,.08)', garantia: 'rgba(255,255,255,.3)', fuerte: 'rgba(255,255,255,.65)', nota: 'rgba(255,255,255,.45)' };
 
 
 const breadcrumbSchema = {
@@ -84,18 +96,25 @@ const faqSchema = {
   </nav>
 
   <!-- ── Hero A: dos columnas ── -->
-  <section class="bg-[#111827] py-20 lg:py-28" aria-labelledby="h-hero">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+  <section class="bg-[#111827] py-20 lg:py-28" style="position:relative" aria-labelledby="h-hero">
+    {heroImg && (
+      <div class="hero-img-wrap" aria-hidden="true">
+        <img src={heroImg.src} alt="" class="hero-img" loading="eager" fetchpriority="high"
+             decoding="async" width={heroImg.width} height={heroImg.height} />
+        <div class="hero-img-overlay hero-img-overlay--zona"></div>
+      </div>
+    )}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6" style="position:relative;z-index:1">
       <div class={hasBarrioNotes ? 'hero-a-grid' : 'max-w-3xl'}>
 
         <!-- Columna izquierda: H1 + intro + CTAs + trust badges -->
         <div>
-          <p class="font-bold block leading-snug mb-5" style="font-size:clamp(.75rem,1.35vw,.9375rem);letter-spacing:0.02em;color:rgba(255,255,255,.38)">
+          <p class="font-bold block leading-snug mb-5" style={`font-size:clamp(.75rem,1.35vw,.9375rem);letter-spacing:0.02em;color:${hc.rotulo}`}>
             Corredor del Henares · {zone.province}
           </p>
           <HeroTitle lines={[`Empresa de reformas en ${zone.name}`]} class="h1-hero--zona" />
 
-          <p class="leading-relaxed mt-7 max-w-prose" style="font-size:1rem;color:rgba(255,255,255,.6)">
+          <p class:list={['leading-relaxed mt-7 max-w-prose', { 'hero-texto': heroImg }]} style={`font-size:1rem;color:${hc.texto}`}>
             {zone.heroIntro}
           </p>
 
@@ -108,26 +127,26 @@ const faqSchema = {
             </Btn>
           </div>
 
-          <div class="flex flex-wrap gap-7 mt-7 pt-7" style="border-top:1px solid rgba(255,255,255,.08)">
-            <span class="eyebrow" style="color:rgba(255,255,255,.3)">
-              <strong style="color:rgba(255,255,255,.65)">Precio cerrado</strong> por contrato
+          <div class="flex flex-wrap gap-7 mt-7 pt-7" style={`border-top:1px solid ${hc.filete}`}>
+            <span class="eyebrow" style={`color:${hc.garantia}`}>
+              <strong style={`color:${hc.fuerte}`}>Precio cerrado</strong> por contrato
             </span>
-            <span class="eyebrow" style="color:rgba(255,255,255,.3)">
-              <strong style="color:rgba(255,255,255,.65)">Plazo</strong> garantizado
+            <span class="eyebrow" style={`color:${hc.garantia}`}>
+              <strong style={`color:${hc.fuerte}`}>Plazo</strong> garantizado
             </span>
-            <span class="eyebrow" style="color:rgba(255,255,255,.3)">
-              <strong style="color:rgba(255,255,255,.65)">2 años</strong> de garantía
+            <span class="eyebrow" style={`color:${hc.garantia}`}>
+              <strong style={`color:${hc.fuerte}`}>2 años</strong> de garantía
             </span>
           </div>
         </div>
 
         <!-- Columna derecha: índice tipológico (solo si hay datos de barrio) -->
         {hasBarrioNotes && (
-          <nav aria-label={`Perfiles de barrio en ${zone.name}`} style="border-top:1px solid rgba(255,255,255,.08)">
+          <nav aria-label={`Perfiles de barrio en ${zone.name}`} class:list={[{ 'hero-indice': heroImg }]} style={heroImg ? undefined : 'border-top:1px solid rgba(255,255,255,.08)'}>
             {zone.m2BarrioNotes.map((note: { barrio: string; text: string }) => (
               <div class="py-5" style="border-bottom:1px solid rgba(255,255,255,.08)">
                 <p class="font-bold text-white mb-3" style="font-size:.9375rem">{note.barrio}</p>
-                <p style="font-size:.8125rem;color:rgba(255,255,255,.45);line-height:1.6">{note.text}</p>
+                <p style={`font-size:.8125rem;color:${hc.nota};line-height:1.6`}>{note.text}</p>
               </div>
             ))}
           </nav>
@@ -187,7 +206,7 @@ const faqSchema = {
 
   <!-- ── Servicios editorial ── -->
   <section class="py-20 bg-white" aria-labelledby="h-servicios">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <div class:list={[zImgs.servicios ? 'max-w-6xl' : 'max-w-5xl', 'mx-auto px-4 sm:px-6']}>
       <p class="eyebrow text-[#A85535] mb-4">Reformas en {zone.name}</p>
       <h2 id="h-servicios" class="h4-block mb-3 reveal" style="letter-spacing:-0.02em">
         Cubrimos todas las obras con precio cerrado
@@ -198,17 +217,24 @@ const faqSchema = {
 
       <div>
         {SERVICES.map((s: any) => (
-          <div class="srv-item">
+          <div class:list={['srv-item', { 'srv-item--foto': srvImg(s.slug) }]}>
             <div>
               <p class="srv-caso">{s.anchorLabel}</p>
             </div>
-            <div>
+            <div class="srv-cuerpo">
               <p class="font-bold text-gray-900 mb-2" style="font-size:1.125rem;letter-spacing:-0.01em">{s.title} en {zone.name}</p>
               <p class="text-gray-500 leading-relaxed mb-4" style="font-size:.9375rem">{s.desc}</p>
               <div class="flex flex-wrap gap-5">
                 <a href={`/${s.slug}/${zone.slug}/`} class="srv-link">Ver precios de {s.anchorLabel.toLowerCase()} en {zone.name} →</a>
               </div>
             </div>
+            {srvImg(s.slug) && (
+              <figure class="srv-img m-0 overflow-hidden bg-[#f0ede8]">
+                <img src={srvImg(s.slug)!.src} alt={srvImg(s.slug)!.alt}
+                     width={srvImg(s.slug)!.width} height={srvImg(s.slug)!.height}
+                     loading="lazy" decoding="async" class="w-full h-full object-cover block" />
+              </figure>
+            )}
           </div>
         ))}
       </div>
@@ -221,7 +247,7 @@ const faqSchema = {
 
   <!-- ── Bloques DEC-C12: precio y reformas integrales en la zona ── -->
   <ZonaPrecio zone={zone as any} />
-  <ZonaIntegrales zone={zone as any} />
+  <ZonaIntegrales zone={zone as any} img={intImg} />
 
   <!-- ── Compromisos + CTA interior ── -->
   <section class="py-16 bg-[#F9F7F4]" aria-labelledby="h-compromisos">
@@ -316,70 +342,3 @@ const faqSchema = {
 
 </Layout>
 
-<style>
-  /* Hero A — 2 columnas responsive */
-  .hero-a-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
-  @media (min-width: 1024px) {
-    .hero-a-grid {
-      grid-template-columns: 9fr 7fr;
-      gap: 5rem;
-      align-items: center;
-    }
-  }
-
-  /* Matriz tipológica — 3 columnas responsive */
-  .matriz-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-  @media (min-width: 768px) {
-    .matriz-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .matriz-grid > div + div {
-      border-left: 1px solid rgba(255, 255, 255, 0.06);
-    }
-  }
-
-  /* Servicios editorial */
-  .srv-item {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-    padding: 2.25rem 0;
-    border-top: 1px solid #e5e7eb;
-  }
-  .srv-item:last-child {
-    border-bottom: 1px solid #e5e7eb;
-  }
-  @media (min-width: 768px) {
-    .srv-item {
-      grid-template-columns: 13rem 1fr;
-      gap: 3rem;
-      align-items: start;
-    }
-  }
-  .srv-caso {
-    font-size: 0.5625rem;
-    font-weight: 900;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #a85535;
-    line-height: 1.5;
-    padding-top: 0.25rem;
-  }
-  .srv-link {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    color: #a85535;
-    text-decoration: none;
-    letter-spacing: 0.04em;
-  }
-  .srv-link:hover {
-    text-decoration: underline;
-  }
-</style>

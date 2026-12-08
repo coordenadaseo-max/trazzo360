@@ -4,8 +4,16 @@ import { SITE, SERVICES, ZONES, AUTHOR, COMPROMISOS, SERVICE_ICONS } from '../da
 import FaqAccordion from '../components/ui/FaqAccordion.astro';
 import HeroTitle from '../components/ui/HeroTitle.astro';
 import HeroMetrics from '../components/ui/HeroMetrics.astro';
+import { IMAGE_SLOTS } from '../data/images';
 
 const hasRealProjectImages = true;
+
+// Imagen ilustrativa del bloque de proceso
+const procesoImg = IMAGE_SLOTS.find(i => i.id === 'ilustrativa-proceso-vivienda-en-obra' && i.type === 'ilustrativa');
+
+// Imagen ilustrativa de cada tarjeta de servicio: id = 'ilustrativa-servicio-' + slug
+const serviceImg = (slug: string) =>
+  IMAGE_SLOTS.find(i => i.id === `ilustrativa-servicio-${slug}` && i.type === 'ilustrativa');
 
 const primaryZoneDescs: Record<string, string> = {
   'alcala-de-henares': 'Zona prioritaria de actuación. Trabajamos en toda la ciudad: El Val, El Ensanche, Nueva Alcalá y el centro histórico. Reformas integrales de pisos de los setenta y ochenta que necesitan instalaciones completamente nuevas, así como chalets y adosados en las urbanizaciones del extrarradio que buscan redistribución y acabados de calidad.',
@@ -134,21 +142,33 @@ const trustCompromisos = COMPROMISOS.filter(c =>
       </div>
 
       <!-- 6 cards de servicio -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-gray-100 mb-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 mb-14">
         {SERVICES.map(s => (
-          <article class="group relative p-7 bg-white hover:bg-gray-50 transition-colors">
-            <div class="w-8 h-8 text-[#A85535] mb-4">
-              <Fragment set:html={SERVICE_ICONS[s.slug] ?? ''} />
+          <article class="group relative flex flex-col bg-white border border-gray-200 p-3 transition-colors duration-200 hover:border-[#A85535] focus-within:border-[#A85535]">
+            {serviceImg(s.slug) ? (
+              <figure class="m-0 mb-5 overflow-hidden bg-[#f0ede8]" style="aspect-ratio:16/9">
+                <img src={`/${serviceImg(s.slug)!.file}`}
+                     alt={serviceImg(s.slug)!.alt}
+                     width={serviceImg(s.slug)!.width} height={serviceImg(s.slug)!.height}
+                     loading="lazy" decoding="async"
+                     class="w-full h-full object-cover block transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+              </figure>
+            ) : (
+              <div class="w-8 h-8 text-[#A85535] mx-3 mt-3 mb-4">
+                <Fragment set:html={SERVICE_ICONS[s.slug] ?? ''} />
+              </div>
+            )}
+            <div class="flex flex-col flex-1 px-3 pb-3">
+              <h3 class="text-base font-bold text-gray-900 mb-2 m-0">
+                <a href={`/servicios/${s.slug}/`} class="after:absolute after:inset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A85535]">
+                  {s.title}
+                </a>
+              </h3>
+              <p class="text-sm text-gray-500 leading-relaxed mb-5">{s.desc}</p>
+              <p class="mt-auto pt-4 border-t border-gray-100 text-xs font-bold text-gray-400">
+                Desde <span class="text-[#A85535] text-sm font-black">{s.priceFrom}€</span>
+              </p>
             </div>
-            <h3 class="text-base font-bold text-gray-900 mb-2 m-0">
-              <a href={`/servicios/${s.slug}/`} class="after:absolute after:inset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A85535]">
-                {s.title}
-              </a>
-            </h3>
-            <p class="text-sm text-gray-500 leading-relaxed mb-4">{s.desc}</p>
-            <p class="text-xs font-bold text-gray-400">
-              Desde <span class="text-[#A85535] text-sm font-black">{s.priceFrom}€</span>
-            </p>
           </article>
         ))}
       </div>
@@ -329,6 +349,15 @@ const trustCompromisos = COMPROMISOS.filter(c =>
           Tu reforma en el Corredor, paso a paso
         </h2>
       </div>
+      {procesoImg && (
+        <figure class="proceso-figura m-0 mb-14 overflow-hidden bg-[#ece6dd]">
+          <img src={`/${procesoImg.file}`}
+               alt={procesoImg.alt}
+               width={procesoImg.width} height={procesoImg.height}
+               loading="lazy" decoding="async"
+               class="w-full h-full object-cover block" />
+        </figure>
+      )}
       <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
           style="list-style:none;padding:0;margin:0">
         {[
@@ -515,6 +544,15 @@ const trustCompromisos = COMPROMISOS.filter(c =>
 </Layout>
 
 <style>
+  /* ── Proceso: imagen de obra en ejecución ──
+     El archivo es 2:1. En móvil se recorta a 16:9 para que no quede una
+     franja; en escritorio, a 21:9 para que no empuje los pasos fuera de la
+     pantalla. El recorte se reparte arriba y abajo: la escena está centrada. */
+  .proceso-figura { aspect-ratio: 16 / 9; }
+  @media (min-width: 1024px) {
+    .proceso-figura { aspect-ratio: 21 / 9; }
+  }
+
   /* ── Hero ──────────────────────────────── */
   .hero-root {
     min-height: 100vh;

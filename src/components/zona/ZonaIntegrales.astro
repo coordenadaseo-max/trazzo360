@@ -4,8 +4,12 @@
 // lista de servicios de la misma página ya lo hace (R3, un enlace por URL).
 import { calcService, UNIFAMILIAR_INTEGRAL } from '../../data/calculator';
 
-interface Props { zone: { name: string; priceBlock?: 'piso' | 'unifamiliar'; integralWhen?: string } }
-const { zone } = Astro.props;
+// `img` es opcional: hoy sólo lo pasa Alcalá. Sin él, el bloque sale igual que siempre.
+interface Props {
+  zone: { name: string; priceBlock?: 'piso' | 'unifamiliar'; integralWhen?: string };
+  img?: { src: string; alt: string; width: number; height: number };
+}
+const { zone, img } = Astro.props;
 const unifamiliar = zone.priceBlock === 'unifamiliar';
 const cInt = calcService('reformas-integrales');
 const cPiso = calcService('reforma-pisos');
@@ -28,6 +32,12 @@ const m2 = (n: number) => `${n} €/m²`;   // sin salto de línea entre cifra 
           <p>Si la visita confirma que las instalaciones están en buen estado, no hace falta: una reforma de piso sin renovarlas parte de {m2(cPiso.pricesPerM2!.esencial.min)} en lugar de {m2(cInt.pricesPerM2!.esencial.min)}, y se termina antes.</p>
         )}
       </div>
+      {img && (
+        <figure class="m-0 mt-10 overflow-hidden bg-[#f0ede8]" style="aspect-ratio:16/9">
+          <img src={img.src} alt={img.alt} width={img.width} height={img.height}
+               loading="lazy" decoding="async" class="w-full h-full object-cover block" />
+        </figure>
+      )}
     </div>
   </section>
 )}

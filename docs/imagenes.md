@@ -58,7 +58,48 @@ En cuanto añades el archivo al directorio y lanzas `npm run build`, se sustituy
 | `ilustrativa-proceso-tuberia-pex` | `img/ilustrativas/proceso/instalacion-tuberia-pex-fontaneria-bano.webp` | ilustrativa | disponible | 1400×900 | Tubería de fontanería PEX instalada en pared de baño en fase de obra |
 | `ilustrativa-comunidad-escalera-antes-despues` | `img/ilustrativas/comunidades/escalera-comunidad-antes-despues.webp` | ilustrativa | disponible | 1400×900 | Escalera de comunidad de vecinos antes y después de una reforma de portal |
 
-Estas siete son fotos genéricas subidas directamente por el cliente (carpeta original
+| `ilustrativa-hero-zona-alcala-salon` | `img/ilustrativas/pisos/reforma-salon-suelo-terrazo-sofa-azul.webp` | ilustrativa | disponible | 1200×600 | Salón reformado con suelo de terrazo, paredes blancas, sofá azul y puerta de madera (en página: fondo decorativo, `alt=""`) |
+| `ilustrativa-bano-plato-ducha-azulejo-azul` | `img/ilustrativas/banos/reforma-bano-plato-ducha-mampara-azulejo-azul.webp` | ilustrativa | disponible | 400×300 | Baño reformado con plato de ducha extraplano, mampara de cristal fija, azulejo azul grisáceo y mueble de lavabo blanco suspendido |
+| `ilustrativa-cocina-dos-frentes-arcilla` | `img/ilustrativas/cocinas/reforma-cocina-dos-frentes-muebles-arcilla.webp` | ilustrativa | disponible | 400×300 | Cocina reformada de dos frentes con muebles bajos color arcilla, armarios altos blancos y puerta acristalada a la galería |
+| `ilustrativa-proceso-bano-en-obra-cisterna` | `img/ilustrativas/proceso/reforma-bano-en-obra-cisterna-empotrada-fontaneria.webp` | ilustrativa | disponible | 1200×800 | Baño en obra con la cisterna empotrada sobre su bastidor y las tuberías nuevas de agua fría y caliente antes de cerrar la pared |
+| `ilustrativa-hero-zona-torrejon-recibidor` | `img/ilustrativas/pisos/reforma-recibidor-salon-suelo-porcelanico.webp` | ilustrativa | disponible | 1200×600 | Recibidor reformado con puertas blancas y vista al salón comedor, con suelo porcelánico efecto piedra (en página: fondo decorativo, `alt=""`) |
+| `ilustrativa-bano-plato-ducha-mampara-corredera` | `img/ilustrativas/banos/reforma-bano-plato-ducha-mampara-corredera.webp` | ilustrativa | disponible | 400×300 | Baño reformado con plato de ducha gris claro, mampara corredera, revestimiento color arena y mueble de lavabo blanco |
+| `ilustrativa-cocina-lineal-grafito` | `img/ilustrativas/cocinas/reforma-cocina-lineal-gris-grafito.webp` | ilustrativa | disponible | 400×300 | Cocina reformada de un solo frente con muebles gris grafito, encimera clara, horno y placa integrados y mesa pequeña junto a la ventana |
+| `ilustrativa-proceso-tabique-en-obra` | `img/ilustrativas/proceso/reforma-tabique-en-obra-aislamiento-cajas-electricas.webp` | ilustrativa | disponible | 1200×800 | Tabique en obra con perfilería metálica, lana mineral, placas de yeso a medio colocar y tubos eléctricos con sus cajas |
+| `ilustrativa-proceso-vivienda-en-obra` | `img/ilustrativas/proceso/reforma-vivienda-en-obra-rozas-instalaciones-protecciones.webp` | ilustrativa | disponible | 1200×600 | Vivienda en plena reforma con rozas de la nueva instalación eléctrica, tabique abierto hacia la cocina y puertas y ventanas protegidas |
+| `ilustrativa-servicio-reformas-integrales` | `img/ilustrativas/servicios/reforma-integral-piso-salon-cocina-abierta.webp` | ilustrativa | disponible | 400×300 | Piso reformado con salón, comedor y cocina abierta al fondo, suelo de madera clara y paredes blancas |
+| `ilustrativa-servicio-reforma-banos` | `img/ilustrativas/servicios/reforma-bano-plato-ducha-mueble-suspendido.webp` | ilustrativa | disponible | 400×300 | Baño reformado con plato de ducha extraplano, mampara de cristal y mueble de lavabo suspendido de madera |
+| `ilustrativa-servicio-reforma-cocinas` | `img/ilustrativas/servicios/reforma-cocina-en-l-madera-blanco.webp` | ilustrativa | disponible | 400×300 | Cocina reformada en L con muebles bajos de madera, armarios altos blancos y fregadero bajo la ventana |
+| `ilustrativa-servicio-reforma-pisos` | `img/ilustrativas/servicios/reforma-piso-salon-comedor-suelo-madera.webp` | ilustrativa | disponible | 400×300 | Salón comedor con suelo nuevo de madera clara, paredes recién pintadas y puertas blancas hacia el pasillo |
+| `ilustrativa-servicio-locales-comerciales` | `img/ilustrativas/servicios/reforma-local-comercial-tienda-ropa.webp` | ilustrativa | disponible | 400×300 | Tienda de ropa reformada con mostrador de madera, focos en carril y suelo porcelánico continuo |
+| `ilustrativa-servicio-comunidades-vecinos` | `img/ilustrativas/servicios/reforma-portal-comunidad-vecinos.webp` | ilustrativa | disponible | 400×300 | Portal de comunidad de vecinos reformado con buzones, zócalo de piedra, suelo porcelánico y escalera con pasamanos |
+
+Las seis `ilustrativa-servicio-*` (08-12-2026) ilustran las tarjetas de «¿Qué quieres
+reformar?» en la home. El id termina en el slug de `SERVICES` y la home las busca por ese
+id; si un servicio no tiene imagen, su tarjeta vuelve al icono. Son ilustrativas: sin
+localidad, superficie ni plazo, y nunca en «Proyectos reales». Los archivos llegaron sin
+metadatos incrustados (sólo el bloque de imagen WebP); la ficha de origen con su
+descripción de encargo se guarda fuera del repositorio, porque el repositorio es público.
+
+`ilustrativa-proceso-vivienda-en-obra` (08-12-2026) ilustra el bloque «Tu reforma en el
+Corredor, paso a paso» de la home, entre el encabezado y los cuatro pasos. Mismo tratamiento:
+sin metadatos incrustados, sin localidad ni autoría. Se recorta por CSS a 16:9 en móvil y
+21:9 en escritorio.
+
+Las tres de baño, cocina y obra (08-12-2026; la de baño con bañera se sustituyó el mismo día por la de plato de ducha, que es lo que describe el texto) están en `/zonas/alcala-de-henares/`: las dos
+primeras bajo el caso de su servicio, y la de obra al pie de «Reformas integrales en …», que
+la recibe por la prop opcional `img` de `ZonaIntegrales` (las otras zonas no la pasan). El
+municipio no va ni en el alt ni en el nombre del archivo: llegaron en una carpeta
+`img/zonas/alcala-de-henares/`, que se deshizo, porque la ruta ya decía que eran de Alcalá.
+La del salón (`ilustrativa-hero-zona-alcala-salon`) va de fondo en el hero de la misma
+página, con `alt=""` porque es decorativa detrás del texto. Ver DEC-D42.
+
+**Hubs de zona servidos por `[slug].astro`** (todas menos Alcalá): las fotos se asignan en
+`ZONE_IMAGES` de `src/data/images.ts` (hero, servicios por slug e integral). Una zona sin
+entrada sale sin fotos y con el hero de siempre. Primera zona con entrada: Torrejón de Ardoz
+(08-12-2026). Los estilos de hero con foto y de lista con foto viven en `global.css` §26.
+
+Las siete anteriores son fotos genéricas subidas directamente por el cliente (carpeta original
 `imagenes-nuevas/`, sept. 2026): sin localidad, sin autoría, sin metadata de obra. No van
 en la sección "Proyectos reales" ni en ningún bloque que las atribuya a Trazzo360.
 

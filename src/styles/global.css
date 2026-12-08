@@ -1208,3 +1208,115 @@ a[style*="background: #A85535"]:hover {
 }
 .cta-inline__nota { font-size: 0.8125rem; color: #6B7280; margin: 0; flex: 1 1 16rem; }
 .cta-inline__link { flex-shrink: 0; }
+
+/* ── 26. HUB DE ZONA ─────────────────────────────────────────
+   Hero A, matriz tipológica y lista editorial de servicios de las páginas
+   /zonas/*. Antes vivía duplicado en el <style> de alcala-de-henares.astro y
+   de [slug].astro; desde que ambas usan fotos (DEC-D42) se define una sola vez.
+   ──────────────────────────────────────────────────────────── */
+/* Foto de fondo del hero (DEC-D42). Velo ligero para que la foto se vea:
+   más denso sólo a la izquierda, donde va el párrafo, y casi transparente a
+   la derecha. Los textos son blancos; el párrafo lleva una sombra mínima que
+   lo separa de la foto sin que se note como efecto. */
+.hero-img-overlay--zona {
+  background: linear-gradient(to bottom, rgba(17,24,39,.55) 0%, rgba(17,24,39,.7) 100%);
+}
+@media (min-width: 1024px) {
+  .hero-img-overlay--zona {
+    background: linear-gradient(to right,
+      rgba(17,24,39,.82) 0%, rgba(17,24,39,.72) 42%,
+      rgba(17,24,39,.34) 66%, rgba(17,24,39,.18) 100%);
+  }
+}
+.hero-texto { text-shadow: 0 1px 2px rgba(17,24,39,.45); }
+/* El índice de barrios es un panel con velo propio y desenfoque: sus notas
+   y las etiquetas terracota no dependen del trozo de foto que tengan detrás. */
+.hero-indice {
+  background: rgba(17,24,39,.8);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  padding: .25rem 1.25rem;
+  border-top: 2px solid #A85535;
+}
+.hero-indice > div:last-child { border-bottom: 0 !important; }
+@media (min-width: 1024px) {
+  .hero-indice { padding: .25rem 1.75rem; }
+}
+.hero-a-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+@media (min-width: 1024px) {
+  .hero-a-grid {
+    grid-template-columns: 9fr 7fr;
+    gap: 5rem;
+    align-items: center;
+  }
+}
+
+
+/* Matriz tipológica — 3 columnas responsive */
+.matriz-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .matriz-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .matriz-grid > div + div {
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+  }
+}
+
+/* Servicios editorial */
+.srv-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  padding: 2.25rem 0;
+  border-top: 1px solid #e5e7eb;
+}
+.srv-item:last-child {
+  border-bottom: 1px solid #e5e7eb;
+}
+@media (min-width: 768px) {
+  .srv-item {
+    grid-template-columns: 13rem 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+}
+/* Lista editorial: rótulo del caso | texto | foto. La foto sólo aparece en los
+   casos que la tienen y siempre a la derecha, a la altura del texto; las filas
+   sin foto mantienen el mismo arranque y la misma medida de línea. */
+.srv-cuerpo { max-width: 42rem; }
+.srv-img { aspect-ratio: 3 / 2; width: 100%; }
+@media (max-width: 767px) { .srv-item--foto .srv-img { margin-top: .75rem; } }
+@media (min-width: 768px) {
+  .srv-item--foto .srv-img { grid-column: 2; max-width: 26rem; }
+}
+@media (min-width: 1024px) {
+  .srv-item--foto { grid-template-columns: 13rem 1fr 22rem; }
+  .srv-item--foto .srv-img { grid-column: 3; max-width: none; }
+}
+.srv-caso {
+  font-size: 0.5625rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a85535;
+  line-height: 1.5;
+  padding-top: 0.25rem;
+}
+.srv-link {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #a85535;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+.srv-link:hover {
+  text-decoration: underline;
+}

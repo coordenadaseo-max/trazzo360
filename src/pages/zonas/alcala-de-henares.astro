@@ -8,8 +8,16 @@ import FaqAccordion from '../../components/ui/FaqAccordion.astro';
 import HeroTitle from '../../components/ui/HeroTitle.astro';
 import ZonaPrecio from '../../components/zona/ZonaPrecio.astro';
 import ZonaIntegrales from '../../components/zona/ZonaIntegrales.astro';
+import { ilustrativa } from '../../data/images';
 
 const zone = ZONES.find(z => z.slug === 'alcala-de-henares')!;
+
+// Imágenes ilustrativas de esta página (registro: src/data/images.ts)
+const ilus = ilustrativa;
+const imgHero    = ilus('ilustrativa-hero-zona-alcala-salon');
+const imgBano    = ilus('ilustrativa-bano-plato-ducha-azulejo-azul');
+const imgCocina  = ilus('ilustrativa-cocina-dos-frentes-arcilla');
+const imgObra    = ilus('ilustrativa-proceso-bano-en-obra-cisterna');
 const faqs  = ZONE_FAQS['alcala-de-henares'] ?? [];
 
 // Agrupadas por tema: nueve títulos seguidos que empiezan igual son un muro.
@@ -67,7 +75,7 @@ const matrizData = [
 ];
 
 // Servicios editorial — 5 casos de necesidad · fuente: zones.ts · topWorks
-const servicios = [
+const servicios: { caso: string; nombre: string; desc: string; links: { href: string; label: string }[]; img?: ReturnType<typeof ilus> }[] = [
   {
     caso:   'Si la vivienda tiene instalaciones de los años 70–80',
     nombre: 'Reforma integral con instalaciones',
@@ -79,12 +87,14 @@ const servicios = [
     nombre: 'Reforma de baño',
     desc:   'Cambio de bañera por ducha de obra, alicatado hasta el techo, sanitarios y mueble. En bloques de los años 70-80 conviene evaluar la fontanería de la vivienda en la misma visita técnica, para no tener que reabrir el alicatado una vez terminado el baño.',
     links:  [{ href: '/reforma-banos/alcala-de-henares/', label: 'Reforma de baño en Alcalá de Henares' }],
+    img:    imgBano,
   },
   {
     caso:   'Si la cocina está desfasada en acabados o distribución',
     nombre: 'Reforma de cocina',
     desc:   'Muebles, encimera y alicatado con electrodomésticos integrados. En Alcalá es frecuente combinar la reforma de cocina con la renovación del suelo de toda la vivienda en la misma obra, para aprovechar la movilización y evitar cortes de suministro en dos momentos distintos.',
     links:  [{ href: '/reforma-cocinas/alcala-de-henares/', label: 'Reforma de cocina en Alcalá de Henares' }],
+    img:    imgCocina,
   },
   {
     caso:   'Si las instalaciones están bien y el objetivo son los acabados',
@@ -145,18 +155,25 @@ const faqSchema = {
   <Breadcrumb items={[{ label: zone.name }]} />
 
   <!-- ── Hero A: dos columnas ── -->
-  <section class="bg-[#111827] py-20 lg:py-28" aria-labelledby="h-hero">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+  <section class="bg-[#111827] py-20 lg:py-28" style="position:relative" aria-labelledby="h-hero">
+    {imgHero && (
+      <div class="hero-img-wrap" aria-hidden="true">
+        <img src={imgHero.src} alt="" class="hero-img" style="object-position:42% center" loading="eager" fetchpriority="high"
+             decoding="async" width={imgHero.width} height={imgHero.height} />
+        <div class="hero-img-overlay hero-img-overlay--zona"></div>
+      </div>
+    )}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6" style="position:relative;z-index:1">
       <div class="hero-a-grid">
 
         <!-- Columna izquierda: H1 + tesis + CTAs -->
         <div>
-          <p class="font-bold block leading-snug mb-5" style="font-size:clamp(.75rem,1.35vw,.9375rem);letter-spacing:0.02em;color:rgba(255,255,255,.38)">
+          <p class="font-bold block leading-snug mb-5" style="font-size:clamp(.75rem,1.35vw,.9375rem);letter-spacing:0.02em;color:rgba(255,255,255,.95)">
             Corredor del Henares · {zone.province}
           </p>
           <HeroTitle lines={[`Empresa de reformas en ${zone.name}`]} class="h1-hero--zona" />
 
-          <p class="leading-relaxed mt-7 max-w-prose" style="font-size:1rem;color:rgba(255,255,255,.6)">
+          <p class="hero-texto leading-relaxed mt-7 max-w-prose" style="font-size:1rem;color:#fff">
             El parque residencial de Alcalá no es homogéneo. Los bloques de los años 70 y 80 en El Val y Barrio del Pilar tienen instalaciones que condicionan el alcance antes de elegir materiales. Las zonas de crecimiento más reciente permiten centrarse directamente en los acabados.
           </p>
 
@@ -169,26 +186,26 @@ const faqSchema = {
             </Btn>
           </div>
 
-          <div class="flex flex-wrap gap-7 mt-7 pt-7" style="border-top:1px solid rgba(255,255,255,.08)">
-            <span class="eyebrow" style="color:rgba(255,255,255,.3)">
-              <strong style="color:rgba(255,255,255,.65)">Precio cerrado</strong> por contrato
+          <div class="flex flex-wrap gap-7 mt-7 pt-7" style="border-top:1px solid rgba(255,255,255,.2)">
+            <span class="eyebrow" style="color:rgba(255,255,255,.92)">
+              <strong style="color:#fff">Precio cerrado</strong> por contrato
             </span>
-            <span class="eyebrow" style="color:rgba(255,255,255,.3)">
-              <strong style="color:rgba(255,255,255,.65)">Plazo</strong> garantizado
+            <span class="eyebrow" style="color:rgba(255,255,255,.92)">
+              <strong style="color:#fff">Plazo</strong> garantizado
             </span>
-            <span class="eyebrow" style="color:rgba(255,255,255,.3)">
-              <strong style="color:rgba(255,255,255,.65)">2 años</strong> de garantía
+            <span class="eyebrow" style="color:rgba(255,255,255,.92)">
+              <strong style="color:#fff">2 años</strong> de garantía
             </span>
           </div>
         </div>
 
         <!-- Columna derecha: índice tipológico editorial -->
-        <nav aria-label="Perfiles de barrio en Alcalá de Henares" style="border-top:1px solid rgba(255,255,255,.08)">
+        <nav aria-label="Perfiles de barrio en Alcalá de Henares" class="hero-indice">
           {typoIndex.map(item => (
             <div class="py-5" style="border-bottom:1px solid rgba(255,255,255,.08)">
               <p class="font-bold text-white mb-1" style="font-size:.9375rem">{item.barrios}</p>
               <p class="eyebrow eyebrow--min mb-2" style="color:#A85535">{item.epoca}</p>
-              <p style="font-size:.8125rem;color:rgba(255,255,255,.45);line-height:1.6">{item.note}</p>
+              <p style="font-size:.8125rem;color:rgba(255,255,255,.85);line-height:1.6">{item.note}</p>
             </div>
           ))}
         </nav>
@@ -233,7 +250,7 @@ const faqSchema = {
 
   <!-- ── Servicios editorial ── -->
   <section class="py-20 bg-white" aria-labelledby="h-servicios">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <p class="eyebrow text-[#A85535] mb-4">Reformas en {zone.name}</p>
       <h2 id="h-servicios" class="h4-block mb-3 reveal" style="letter-spacing:-0.02em">
         Cubrimos todas las obras con precio cerrado
@@ -244,11 +261,11 @@ const faqSchema = {
 
       <div>
         {servicios.map(srv => (
-          <div class="srv-item">
+          <div class:list={['srv-item', { 'srv-item--foto': srv.img }]}>
             <div>
               <p class="srv-caso">{srv.caso}</p>
             </div>
-            <div>
+            <div class="srv-cuerpo">
               <p class="font-bold text-gray-900 mb-2" style="font-size:1.125rem;letter-spacing:-0.01em">{srv.nombre}</p>
               <p class="text-gray-500 leading-relaxed mb-4" style="font-size:.9375rem">{srv.desc}</p>
               <div class="flex flex-wrap gap-5">
@@ -257,6 +274,12 @@ const faqSchema = {
                 ))}
               </div>
             </div>
+            {srv.img && (
+              <figure class="srv-img m-0 overflow-hidden bg-[#f0ede8]">
+                <img src={srv.img.src} alt={srv.img.alt} width={srv.img.width} height={srv.img.height}
+                     loading="lazy" decoding="async" class="w-full h-full object-cover block" />
+              </figure>
+            )}
           </div>
         ))}
       </div>
@@ -269,7 +292,7 @@ const faqSchema = {
 
   <!-- ── Bloques DEC-C12: precio y reformas integrales en la zona ── -->
   <ZonaPrecio zone={zone as any} />
-  <ZonaIntegrales zone={zone as any} />
+  <ZonaIntegrales zone={zone as any} img={imgObra} />
 
   <!-- ── Compromisos + CTA interior ── -->
   <section class="py-16 bg-[#F9F7F4]" aria-labelledby="h-compromisos">
@@ -367,70 +390,3 @@ const faqSchema = {
 
 </Layout>
 
-<style>
-  /* Hero A — 2 columnas responsive */
-  .hero-a-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
-  @media (min-width: 1024px) {
-    .hero-a-grid {
-      grid-template-columns: 9fr 7fr;
-      gap: 5rem;
-      align-items: center;
-    }
-  }
-
-  /* Matriz tipológica — 3 columnas responsive */
-  .matriz-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-  @media (min-width: 768px) {
-    .matriz-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .matriz-grid > div + div {
-      border-left: 1px solid rgba(255, 255, 255, 0.06);
-    }
-  }
-
-  /* Servicios editorial */
-  .srv-item {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-    padding: 2.25rem 0;
-    border-top: 1px solid #e5e7eb;
-  }
-  .srv-item:last-child {
-    border-bottom: 1px solid #e5e7eb;
-  }
-  @media (min-width: 768px) {
-    .srv-item {
-      grid-template-columns: 13rem 1fr;
-      gap: 3rem;
-      align-items: start;
-    }
-  }
-  .srv-caso {
-    font-size: 0.5625rem;
-    font-weight: 900;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #a85535;
-    line-height: 1.5;
-    padding-top: 0.25rem;
-  }
-  .srv-link {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    color: #a85535;
-    text-decoration: none;
-    letter-spacing: 0.04em;
-  }
-  .srv-link:hover {
-    text-decoration: underline;
-  }
-</style>

@@ -31,3 +31,6 @@ skills-lock.json
 .codex/
 .agents/
 .impeccable/
+
+# capturas e instantáneas del navegador automático (revisiones visuales locales)
+.playwright-mcp/

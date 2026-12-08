@@ -1376,6 +1376,32 @@ Verificación: build de 76 páginas y `npm run audit` limpio (titles y metas en 
 - **Qué medir en 6–8 semanas:** en cada municipio, qué URL sale para «reformas integrales X» y «reformas X», y si las combinadas de integrales empiezan a salir en búsquedas de precio.
 - Fecha de publicación: **2026-12-08**.
 
+## 08-12-2026: solicitud de indexación, tanda 1 de 3
+
+El titular solicita la indexación en Search Console de las 10 URL de la tanda 1, el mismo día de la publicación (commit `bcbe1d3`):
+
+- `/guias/cuanto-cuesta-una-reforma-integral/` (página nueva)
+- Las 8 zonas: `/zonas/torrejon-de-ardoz/`, `/zonas/alcala-de-henares/`, `/zonas/guadalajara/`, `/zonas/coslada/`, `/zonas/san-fernando-de-henares/`, `/zonas/azuqueca-de-henares/`, `/zonas/meco/`, `/zonas/camarma-de-esteruelas/`
+- `/reformas-integrales/torrejon-de-ardoz/`
+
+**Por qué las zonas primero:** son las dueñas de «reformas integrales X» (DEC-C12). Si Google relee antes la combinada que la zona, la búsqueda puede quedarse unos días sin una página clara.
+
+**Pendiente:**
+- Tanda 2: las 7 integrales restantes, más pisos de Torrejón, Alcalá y Guadalajara.
+- Tanda 3: las 5 de pisos restantes, la guía de pisos, el índice de guías, los hubs de integrales y pisos, y contacto.
+- Tanda 4, opcional: los otros 4 hubs.
+- Las otras 32 combinadas no se solicitan: solo cambiaron encabezados y enlaces de la plantilla.
+
+**Qué comprobar:** en la prueba del 22-11, las páginas solicitadas se indexaron en el día. Si el 11-12 alguna de estas sigue mostrando la versión anterior en «Inspeccionar URL», se anota aquí.
+
+## 08-12-2026: datos de locales y caso de cocinas en Coslada
+
+- Antes de optimizar locales se consultan Search Console (cruce página × búsqueda, serie diaria e inspección de URL) y DataForSEO (26 búsquedas). Detalle en `docs/research/keywords/2026-12-08-locales-demanda.md`.
+- **Demanda muy pequeña:** «reforma de locales» 210 al mes y «reforma local comercial» 170, en toda España. Por municipio, por debajo de 10. Las de precio, unas 10.
+- **Posiciones:** Azuqueca en la 4,1 y Guadalajara en la 6,7. Las otras 6 combinadas, casi sin impresiones. Las 8 están indexadas, con canónica propia.
+- **Cocinas en Coslada:** pasó de ~10 impresiones diarias a 0 el 20-11. No es una caída: la página sigue indexada, y lo que se detuvo fue el seguimiento automático de terceros. Queda cerrado sin cambios.
+- **Lectura:** reescribir las 32 combinadas de servicio tiene poco rendimiento con 0–10 búsquedas por municipio. La palanca con más impacto es la ficha de Google Business Profile, que no es contenido. Se plantea al titular antes de escribir nada.
+
 ## Conclusiones
 
 Se rellena al cerrar cada prueba, con la fecha y con el dato que la sostiene.

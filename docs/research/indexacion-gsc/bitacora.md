@@ -1513,6 +1513,17 @@ Páginas: `/reforma-cocinas/san-fernando-de-henares/`, `/reforma-banos/torrejon-
 - **Pendiente:** solicitar la indexación de las tres URL en Search Console tras el despliegue.
 - **Lectura:** a las 3–4 semanas, hacia el 10-01-2027. Se mira si suben las búsquedas genéricas («reforma cocina torrejón», «reformas baños torrejón»), no solo las de precio, que ya están en primera página. Si se mueven las tres y el control no, el patrón se extiende al resto de combinadas.
 
+## 13-12-2026: imágenes en los hubs de zona de Azuqueca de Henares y Guadalajara
+
+- **Qué:** cinco fotos ilustrativas en Azuqueca y cuatro en Guadalajara, renombradas sin municipio y registradas en `src/data/images.ts`. Detalle y criterio de colocación en `docs/imagenes.md`.
+- **Dónde:**
+  - Azuqueca: salón en el hero; baño, cocina, pisos (suelo y puertas) y comunidades (escalera) en sus filas.
+  - Guadalajara: dormitorio en el hero; baño y cocina en sus filas; la ventana en el bloque de integrales, que habla de cambiar la carpintería.
+- **Contraste del hero,** medido como en las zonas anteriores, todo por encima de AA sin tocar el velo:
+  - Azuqueca: párrafo 6,1:1, rótulo 6,4, garantías 9,4, H1 6,1.
+  - Guadalajara: párrafo 5,3, rótulo 5,8, garantías 6,5, H1 5,7.
+- **Medición:** como en las demás zonas, el efecto esperable está en la búsqueda de imágenes y en la permanencia, no en posiciones.
+
 ## Conclusiones
 
 Se rellena al cerrar cada prueba, con la fecha y con el dato que la sostiene.

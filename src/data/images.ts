@@ -381,6 +381,100 @@ export const IMAGE_SLOTS: ImageSlot[] = [
     promptHint: 'Local en planta baja acondicionado como oficina: puesto de atención con dos sillas, sala de reuniones acristalada al fondo y escaparate a la calle',
   },
 
+  // ── Ilustrativas: hub de zona de Azuqueca de Henares ─────────────────────────
+  {
+    id: 'ilustrativa-hero-zona-azuqueca-salon',
+    file: 'img/ilustrativas/pisos/reforma-salon-sofa-chaise-longue-teja-porcelanico.webp',
+    type: 'ilustrativa',
+    alt: 'Salón reformado con sofá chaise longue color teja, estantería blanca empotrada, mesa auxiliar negra y suelo porcelánico gris claro',
+    width: 1200,
+    height: 600,
+    usedIn: ['/zonas/azuqueca-de-henares/'],
+    promptHint: 'Salón de piso reformado: sofá con chaise longue en tono teja, librería blanca de obra, ventana con cortina de lino y porcelánico gris claro',
+  },
+  {
+    id: 'ilustrativa-bano-ducha-salvia-espejo-redondo',
+    file: 'img/ilustrativas/banos/reforma-bano-ducha-mueble-verde-salvia-espejo-redondo.webp',
+    type: 'ilustrativa',
+    alt: 'Baño reformado con ducha y mampara de cristal, mueble de lavabo verde salvia, espejo redondo y suelo de mosaico hexagonal',
+    width: 400,
+    height: 300,
+    usedIn: ['/zonas/azuqueca-de-henares/'],
+    promptHint: 'Baño compacto reformado con ducha de mampara corredera, mueble de lavabo verde salvia, espejo redondo, ventana alta y mosaico hexagonal en el suelo',
+  },
+  {
+    id: 'ilustrativa-cocina-crema-mesa-abatible',
+    file: 'img/ilustrativas/cocinas/reforma-cocina-muebles-crema-encimera-gris-mesa-abatible.webp',
+    type: 'ilustrativa',
+    alt: 'Cocina reformada con muebles color crema, encimera gris oscura, horno integrado, columna de frigorífico y mesa abatible con dos taburetes',
+    width: 400,
+    height: 300,
+    usedIn: ['/zonas/azuqueca-de-henares/'],
+    promptHint: 'Cocina de piso reformada en dos frentes: muebles crema, encimera antracita, fregadero bajo la ventana y mesa abatible de pared con taburetes',
+  },
+  {
+    id: 'ilustrativa-piso-suelo-laminado-puertas',
+    file: 'img/ilustrativas/pisos/reforma-piso-suelo-laminado-roble-puertas-gris-claro.webp',
+    type: 'ilustrativa',
+    alt: 'Dormitorio y pasillo reformados con suelo laminado de roble, rodapié blanco, puertas lacadas en gris claro y paredes recién pintadas',
+    width: 800,
+    height: 533,
+    usedIn: ['/zonas/azuqueca-de-henares/'],
+    promptHint: 'Interior de piso recién reformado: laminado efecto roble, rodapié blanco, puertas lisas gris claro con manilla de acero y luz de ventana',
+  },
+  {
+    id: 'ilustrativa-escalera-comunidad-granito',
+    file: 'img/ilustrativas/comunidades/reforma-escalera-comunidad-pasamanos-acero-peldanos-granito.webp',
+    type: 'ilustrativa',
+    alt: 'Escalera de comunidad reformada con peldaños de granito pulido, barandilla de hierro gris, pasamanos de acero en la pared y luz de emergencia',
+    width: 800,
+    height: 533,
+    usedIn: ['/zonas/azuqueca-de-henares/'],
+    promptHint: 'Escalera de bloque de viviendas tras la reforma de zonas comunes: granito pulido, zócalo de piedra, barandilla metálica, pasamanos de acero y paredes pintadas',
+  },
+
+  // ── Ilustrativas: hub de zona de Guadalajara ────────────────────────────────
+  {
+    id: 'ilustrativa-hero-zona-guadalajara-dormitorio',
+    file: 'img/ilustrativas/pisos/reforma-dormitorio-cabecero-azul-suelo-laminado.webp',
+    type: 'ilustrativa',
+    alt: 'Dormitorio reformado con cama de matrimonio y cabecero azul, mesillas blancas, ventana de dos hojas y suelo laminado de madera',
+    width: 1200,
+    height: 600,
+    usedIn: ['/zonas/guadalajara/'],
+    promptHint: 'Dormitorio de piso reformado: cabecero tapizado azul, mesillas blancas con lámparas, colcha mostaza, ventana con persiana y laminado de madera',
+  },
+  {
+    id: 'ilustrativa-bano-doble-lavabo-grafito',
+    file: 'img/ilustrativas/banos/reforma-bano-ducha-doble-lavabo-gris-grafito.webp',
+    type: 'ilustrativa',
+    alt: 'Baño reformado con revestimiento gris grafito, ducha con mampara fija, mueble blanco con doble lavabo y espejo ancho',
+    width: 400,
+    height: 300,
+    usedIn: ['/zonas/guadalajara/'],
+    promptHint: 'Baño reformado en gris grafito de gran formato: ducha con plato blanco y mampara fija, inodoro, mueble suspendido blanco con dos senos',
+  },
+  {
+    id: 'ilustrativa-cocina-pasaplatos-azul',
+    file: 'img/ilustrativas/cocinas/reforma-cocina-semiabierta-pasaplatos-muebles-azul-grisaceo.webp',
+    type: 'ilustrativa',
+    alt: 'Cocina reformada semiabierta al comedor por un pasaplatos, con muebles azul grisáceo, campana de acero y placa de inducción',
+    width: 400,
+    height: 300,
+    usedIn: ['/zonas/guadalajara/'],
+    promptHint: 'Cocina de piso abierta al comedor mediante un hueco pasaplatos con barra blanca: muebles azul grisáceo, campana de acero, horno bajo la placa',
+  },
+  {
+    id: 'ilustrativa-ventana-oscilobatiente',
+    file: 'img/ilustrativas/pisos/ventana-oscilobatiente-blanca-doble-acristalamiento.webp',
+    type: 'ilustrativa',
+    alt: 'Ventana nueva de carpintería blanca oscilobatiente abierta, con doble acristalamiento y herrajes perimetrales, frente a un bloque de ladrillo',
+    width: 800,
+    height: 533,
+    usedIn: ['/zonas/guadalajara/'],
+    promptHint: 'Detalle de ventana renovada en un piso: hoja oscilobatiente blanca abierta, doble acristalamiento, juntas y herrajes visibles, vista a bloques de ladrillo',
+  },
+
   // ── Ilustrativa: bloque «Tu reforma en el Corredor, paso a paso» de la home ──
   {
     id: 'ilustrativa-proceso-vivienda-en-obra',
@@ -496,6 +590,26 @@ export const ZONE_IMAGES: Record<string, ZoneImageSet> = {
       // La fila de locales dice «locales comerciales y oficinas».
       'locales-comerciales': 'ilustrativa-local-oficina',
     },
+  },
+  'azuqueca-de-henares': {
+    hero: 'ilustrativa-hero-zona-azuqueca-salon',
+    servicios: {
+      'reforma-banos':       'ilustrativa-bano-ducha-salvia-espejo-redondo',
+      'reforma-cocinas':     'ilustrativa-cocina-crema-mesa-abatible',
+      // La fila de pisos nombra suelos y carpintería.
+      'reforma-pisos':       'ilustrativa-piso-suelo-laminado-puertas',
+      // La fila de comunidades nombra escaleras y portales.
+      'comunidades-vecinos': 'ilustrativa-escalera-comunidad-granito',
+    },
+  },
+  'guadalajara': {
+    hero: 'ilustrativa-hero-zona-guadalajara-dormitorio',
+    servicios: {
+      'reforma-banos':   'ilustrativa-bano-doble-lavabo-grafito',
+      'reforma-cocinas': 'ilustrativa-cocina-pasaplatos-azul',
+    },
+    // integralWhen de Guadalajara dice que es el momento de cambiar la carpintería exterior.
+    integral: 'ilustrativa-ventana-oscilobatiente',
   },
 };
 

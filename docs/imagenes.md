@@ -76,6 +76,15 @@ En cuanto añades el archivo al directorio y lanzas `npm run build`, se sustituy
 | `ilustrativa-cocina-peninsula-salvia` | `img/ilustrativas/cocinas/reforma-cocina-peninsula-verde-salvia.webp` | ilustrativa | disponible | 400×300 | Cocina reformada con muebles verde salvia, encimera blanca, península con taburetes y horno integrado en columna |
 | `ilustrativa-cerramiento-terraza` | `img/ilustrativas/pisos/cerramiento-terraza-ventanas-blancas-oscilobatientes.webp` | ilustrativa | disponible | 800×533 | Terraza cerrada con ventanas blancas oscilobatientes, suelo de baldosa cerámica y vista a los bloques de enfrente |
 | `ilustrativa-local-oficina` | `img/ilustrativas/locales/reforma-oficina-atencion-publico-mampara-cristal.webp` | ilustrativa | disponible | 600×400 | Oficina a pie de calle reformada con mesa de atención al público, sala de reuniones tras una mampara de cristal y suelo porcelánico |
+| `ilustrativa-hero-zona-azuqueca-salon` | `img/ilustrativas/pisos/reforma-salon-sofa-chaise-longue-teja-porcelanico.webp` | ilustrativa | disponible | 1200×600 | Salón reformado con sofá chaise longue color teja, estantería blanca empotrada, mesa auxiliar negra y suelo porcelánico gris claro (en página: fondo decorativo, `alt=""`) |
+| `ilustrativa-bano-ducha-salvia-espejo-redondo` | `img/ilustrativas/banos/reforma-bano-ducha-mueble-verde-salvia-espejo-redondo.webp` | ilustrativa | disponible | 400×300 | Baño reformado con ducha y mampara de cristal, mueble de lavabo verde salvia, espejo redondo y suelo de mosaico hexagonal |
+| `ilustrativa-cocina-crema-mesa-abatible` | `img/ilustrativas/cocinas/reforma-cocina-muebles-crema-encimera-gris-mesa-abatible.webp` | ilustrativa | disponible | 400×300 | Cocina reformada con muebles color crema, encimera gris oscura, horno integrado, columna de frigorífico y mesa abatible con dos taburetes |
+| `ilustrativa-piso-suelo-laminado-puertas` | `img/ilustrativas/pisos/reforma-piso-suelo-laminado-roble-puertas-gris-claro.webp` | ilustrativa | disponible | 800×533 | Dormitorio y pasillo reformados con suelo laminado de roble, rodapié blanco, puertas lacadas en gris claro y paredes recién pintadas |
+| `ilustrativa-escalera-comunidad-granito` | `img/ilustrativas/comunidades/reforma-escalera-comunidad-pasamanos-acero-peldanos-granito.webp` | ilustrativa | disponible | 800×533 | Escalera de comunidad reformada con peldaños de granito pulido, barandilla de hierro gris, pasamanos de acero en la pared y luz de emergencia |
+| `ilustrativa-hero-zona-guadalajara-dormitorio` | `img/ilustrativas/pisos/reforma-dormitorio-cabecero-azul-suelo-laminado.webp` | ilustrativa | disponible | 1200×600 | Dormitorio reformado con cama de matrimonio y cabecero azul, mesillas blancas, ventana de dos hojas y suelo laminado de madera (en página: fondo decorativo, `alt=""`) |
+| `ilustrativa-bano-doble-lavabo-grafito` | `img/ilustrativas/banos/reforma-bano-ducha-doble-lavabo-gris-grafito.webp` | ilustrativa | disponible | 400×300 | Baño reformado con revestimiento gris grafito, ducha con mampara fija, mueble blanco con doble lavabo y espejo ancho |
+| `ilustrativa-cocina-pasaplatos-azul` | `img/ilustrativas/cocinas/reforma-cocina-semiabierta-pasaplatos-muebles-azul-grisaceo.webp` | ilustrativa | disponible | 400×300 | Cocina reformada semiabierta al comedor por un pasaplatos, con muebles azul grisáceo, campana de acero y placa de inducción |
+| `ilustrativa-ventana-oscilobatiente` | `img/ilustrativas/pisos/ventana-oscilobatiente-blanca-doble-acristalamiento.webp` | ilustrativa | disponible | 800×533 | Ventana nueva de carpintería blanca oscilobatiente abierta, con doble acristalamiento y herrajes perimetrales, frente a un bloque de ladrillo |
 | `ilustrativa-proceso-vivienda-en-obra` | `img/ilustrativas/proceso/reforma-vivienda-en-obra-rozas-instalaciones-protecciones.webp` | ilustrativa | disponible | 1200×600 | Vivienda en plena reforma con rozas de la nueva instalación eléctrica, tabique abierto hacia la cocina y puertas y ventanas protegidas |
 | `ilustrativa-servicio-reformas-integrales` | `img/ilustrativas/servicios/reforma-integral-piso-salon-cocina-abierta.webp` | ilustrativa | disponible | 400×300 | Piso reformado con salón, comedor y cocina abierta al fondo, suelo de madera clara y paredes blancas |
 | `ilustrativa-servicio-reforma-banos` | `img/ilustrativas/servicios/reforma-bano-plato-ducha-mueble-suspendido.webp` | ilustrativa | disponible | 400×300 | Baño reformado con plato de ducha extraplano, mampara de cristal y mueble de lavabo suspendido de madera |
@@ -123,6 +132,21 @@ imagen WebP (`VP8`), sin EXIF, XMP, ICC ni marca C2PA. Dónde va cada una, y por
   la fila de pisos: no hay fila propia de cerramientos, el catálogo «Qué se reforma más» es
   un `<dl>` sin fotos (DEC-D36) y el texto de pisos nombra la carpintería. El bloque de
   integrales de San Fernando sale sin foto, porque ninguna de las cinco muestra instalaciones.
+
+Azuqueca de Henares y Guadalajara (13-12-2026), cinco y cuatro fotos. Llegaron igual, en
+`img/zonas/{zona}/`, con nombres que llevaban el municipio: se renombraron al moverlas. Cada
+archivo contenía sólo el bloque `VP8`, sin EXIF, XMP, ICC ni marca C2PA.
+
+- **Azuqueca:** salón de fondo en el hero. Baño y cocina en sus filas. El suelo laminado con
+  puertas en la fila de pisos, que nombra suelos y carpintería. La escalera en la fila de
+  comunidades, que nombra escaleras y portales: es la primera foto de comunidades en un hub de
+  zona. El bloque de integrales sale sin foto: su texto dice que en Azuqueca esa obra es menos
+  frecuente, y ninguna de las cinco muestra instalaciones.
+- **Guadalajara:** dormitorio de fondo en el hero. Baño y cocina en sus filas. La ventana
+  oscilobatiente al pie de «Reformas integrales en Guadalajara», cuyo texto dice que es el
+  momento de cambiar la carpintería exterior si las ventanas son las originales. Mide 800 px y
+  se pinta a 848, como la de Coslada.
+- Las fotos de Camarma de Esteruelas y Meco siguen en `img/zonas/` sin colocar.
 
 Las siete anteriores son fotos genéricas subidas directamente por el cliente (carpeta original
 `imagenes-nuevas/`, sept. 2026): sin localidad, sin autoría, sin metadata de obra. No van

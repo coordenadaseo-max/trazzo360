@@ -66,6 +66,16 @@ En cuanto añades el archivo al directorio y lanzas `npm run build`, se sustituy
 | `ilustrativa-bano-plato-ducha-mampara-corredera` | `img/ilustrativas/banos/reforma-bano-plato-ducha-mampara-corredera.webp` | ilustrativa | disponible | 400×300 | Baño reformado con plato de ducha gris claro, mampara corredera, revestimiento color arena y mueble de lavabo blanco |
 | `ilustrativa-cocina-lineal-grafito` | `img/ilustrativas/cocinas/reforma-cocina-lineal-gris-grafito.webp` | ilustrativa | disponible | 400×300 | Cocina reformada de un solo frente con muebles gris grafito, encimera clara, horno y placa integrados y mesa pequeña junto a la ventana |
 | `ilustrativa-proceso-tabique-en-obra` | `img/ilustrativas/proceso/reforma-tabique-en-obra-aislamiento-cajas-electricas.webp` | ilustrativa | disponible | 1200×800 | Tabique en obra con perfilería metálica, lana mineral, placas de yeso a medio colocar y tubos eléctricos con sus cajas |
+| `ilustrativa-hero-zona-coslada-salon` | `img/ilustrativas/pisos/reforma-salon-suelo-parquet-espiga-sofa-verde.webp` | ilustrativa | disponible | 1200×600 | Salón reformado con suelo de parquet en espiga, paredes blancas, sofá verde y salida a un balcón (en página: fondo decorativo, `alt=""`) |
+| `ilustrativa-bano-ducha-angular-azul-marino` | `img/ilustrativas/banos/reforma-bano-ducha-angular-mueble-azul-marino.webp` | ilustrativa | disponible | 400×300 | Baño reformado con ducha de esquina y mampara de cristal, mueble de lavabo azul marino, espejo ovalado y ventana |
+| `ilustrativa-cocina-en-u-blanca` | `img/ilustrativas/cocinas/reforma-cocina-en-u-muebles-blancos-encimera-gris.webp` | ilustrativa | disponible | 400×300 | Cocina reformada en U con muebles blancos, encimera gris, horno y placa integrados y ventana sobre el fregadero |
+| `ilustrativa-proceso-bano-tomas-agua` | `img/ilustrativas/proceso/reforma-bano-en-obra-tomas-agua-multicapa-ladrillo.webp` | ilustrativa | disponible | 800×533 | Tabique de ladrillo con las tomas nuevas de agua fría y caliente en tubo multicapa y la salida de desagüe, antes de cerrar la pared |
+| `ilustrativa-local-peluqueria` | `img/ilustrativas/locales/reforma-local-peluqueria-dos-puestos-lavacabezas.webp` | ilustrativa | disponible | 600×400 | Peluquería reformada con dos puestos de corte, espejos, lavacabezas al fondo, recepción de madera y suelo porcelánico gris |
+| `ilustrativa-hero-zona-san-fernando-comedor` | `img/ilustrativas/pisos/reforma-comedor-ventanal-suelo-porcelanico.webp` | ilustrativa | disponible | 1200×600 | Comedor reformado con mesa de madera, sillas tapizadas en gris, ventanal y suelo porcelánico claro con vista al pasillo (en página: fondo decorativo, `alt=""`) |
+| `ilustrativa-bano-plato-ducha-terracota` | `img/ilustrativas/banos/reforma-bano-plato-ducha-mueble-terracota.webp` | ilustrativa | disponible | 400×300 | Baño reformado con plato de ducha y mampara abatible, revestimiento beige, inodoro y mueble de lavabo color terracota |
+| `ilustrativa-cocina-peninsula-salvia` | `img/ilustrativas/cocinas/reforma-cocina-peninsula-verde-salvia.webp` | ilustrativa | disponible | 400×300 | Cocina reformada con muebles verde salvia, encimera blanca, península con taburetes y horno integrado en columna |
+| `ilustrativa-cerramiento-terraza` | `img/ilustrativas/pisos/cerramiento-terraza-ventanas-blancas-oscilobatientes.webp` | ilustrativa | disponible | 800×533 | Terraza cerrada con ventanas blancas oscilobatientes, suelo de baldosa cerámica y vista a los bloques de enfrente |
+| `ilustrativa-local-oficina` | `img/ilustrativas/locales/reforma-oficina-atencion-publico-mampara-cristal.webp` | ilustrativa | disponible | 600×400 | Oficina a pie de calle reformada con mesa de atención al público, sala de reuniones tras una mampara de cristal y suelo porcelánico |
 | `ilustrativa-proceso-vivienda-en-obra` | `img/ilustrativas/proceso/reforma-vivienda-en-obra-rozas-instalaciones-protecciones.webp` | ilustrativa | disponible | 1200×600 | Vivienda en plena reforma con rozas de la nueva instalación eléctrica, tabique abierto hacia la cocina y puertas y ventanas protegidas |
 | `ilustrativa-servicio-reformas-integrales` | `img/ilustrativas/servicios/reforma-integral-piso-salon-cocina-abierta.webp` | ilustrativa | disponible | 400×300 | Piso reformado con salón, comedor y cocina abierta al fondo, suelo de madera clara y paredes blancas |
 | `ilustrativa-servicio-reforma-banos` | `img/ilustrativas/servicios/reforma-bano-plato-ducha-mueble-suspendido.webp` | ilustrativa | disponible | 400×300 | Baño reformado con plato de ducha extraplano, mampara de cristal y mueble de lavabo suspendido de madera |
@@ -98,6 +108,21 @@ página, con `alt=""` porque es decorativa detrás del texto. Ver DEC-D42.
 `ZONE_IMAGES` de `src/data/images.ts` (hero, servicios por slug e integral). Una zona sin
 entrada sale sin fotos y con el hero de siempre. Primera zona con entrada: Torrejón de Ardoz
 (08-12-2026). Los estilos de hero con foto y de lista con foto viven en `global.css` §26.
+
+Coslada y San Fernando de Henares (13-12-2026), cinco fotos cada una. Llegaron en
+`img/zonas/{zona}/`, que se deshizo, como con Alcalá. Cada archivo contenía sólo el bloque de
+imagen WebP (`VP8`), sin EXIF, XMP, ICC ni marca C2PA. Dónde va cada una, y por qué:
+
+- **Coslada:** salón de fondo en el hero. Baño y cocina en sus filas de servicio. La
+  peluquería en la fila de locales: es la primera foto de locales en un hub de zona. Las tomas
+  de agua en obra, al pie de «Reformas integrales en Coslada», cuyo texto habla justo de la
+  fontanería de los bloques de los 80. Esa foto mide 800 px y se pinta a 848: la ampliación
+  es del 6 % y no se nota.
+- **San Fernando:** comedor de fondo en el hero. Baño y cocina en sus filas. La oficina en la
+  fila de locales, que dice «locales comerciales y oficinas». El cerramiento de terraza en
+  la fila de pisos: no hay fila propia de cerramientos, el catálogo «Qué se reforma más» es
+  un `<dl>` sin fotos (DEC-D36) y el texto de pisos nombra la carpintería. El bloque de
+  integrales de San Fernando sale sin foto, porque ninguna de las cinco muestra instalaciones.
 
 Las siete anteriores son fotos genéricas subidas directamente por el cliente (carpeta original
 `imagenes-nuevas/`, sept. 2026): sin localidad, sin autoría, sin metadata de obra. No van

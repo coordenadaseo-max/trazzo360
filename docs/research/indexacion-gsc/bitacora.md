@@ -1443,6 +1443,41 @@ El titular solicita la indexación en Search Console de las 10 URL de la tanda 1
 - **Estilos:** el `<style>` duplicado de las dos plantillas de zona pasa a `global.css` §26.
 - **Contraste:** con esta foto, más clara, dos textos pequeños bajaban de AA. Se ajustan el velo y la opacidad (DEC-D42) y todo queda por encima de 5:1.
 
+## 13-12-2026: solicitudes de indexación completadas, tandas 2, 3 y 4
+
+El titular confirma el 13-12 que ha solicitado la indexación de todas las tandas del plan del 08-12, incluida la opcional. No se anotaron las fechas de cada día, así que aquí solo consta que a 13-12 estaban todas hechas.
+
+- **Tanda 2 (10 URL):** las 7 integrales restantes (Alcalá, Guadalajara, Coslada, San Fernando, Azuqueca, Meco, Camarma) y pisos de Torrejón, Alcalá y Guadalajara.
+- **Tanda 3 (10 URL):** pisos de Coslada, San Fernando, Azuqueca, Meco y Camarma; `/guias/cuanto-cuesta-reformar-un-piso/`, `/guias/`, `/servicios/reformas-integrales/`, `/servicios/reforma-pisos/` y `/contacto/`.
+- **Tanda 4 (4 URL):** `/servicios/reforma-banos/`, `/servicios/reforma-cocinas/`, `/servicios/locales-comerciales/` y `/servicios/comunidades-vecinos/`. Solo cambiaron sus migas.
+
+**Total:** 34 URL solicitadas tras el despliegue de DEC-C12. Las otras 32 combinadas no se solicitan, como estaba previsto.
+
+**Pendiente:** no hay lectura de «Inspeccionar URL» registrada para ninguna tanda. Cuando se haga, se anota aquí qué URL muestran ya la versión nueva.
+
+## 13-12-2026: imágenes en los hubs de zona de Coslada y San Fernando de Henares
+
+- El titular entrega 5 ilustrativas por zona. Se revisa la estructura interna de los 10 WebP: cada uno contiene solo el bloque de imagen, sin EXIF, XMP, ICC ni marca C2PA. No queda ningún metadato que identifique el origen.
+- **Nombres y carpetas:** pasan de `img/zonas/{zona}/` a `img/ilustrativas/{banos,cocinas,pisos,proceso,locales}/`, con nombres que describen la escena y sin municipio. Se estrena la carpeta `locales/`.
+- **Alt:** lo que se ve, sin municipio, superficie ni autoría. El de los heroes queda registrado, pero en la página va `alt=""` porque son fondo decorativo (DEC-D42).
+- **Coslada:**
+  - Salón con parquet en espiga en el hero.
+  - Baño y cocina en sus filas de servicio.
+  - La peluquería en la fila de locales: es la primera foto de locales en un hub de zona.
+  - Las tomas de agua en obra, al pie de «Reformas integrales en Coslada». Su texto habla justo de la fontanería de los bloques de los 80.
+- **San Fernando:**
+  - Comedor en el hero.
+  - Baño y cocina en sus filas.
+  - La oficina en la fila de locales, que dice «locales comerciales y oficinas».
+  - El cerramiento de terraza en la fila de pisos.
+- **Decisión técnica, el cerramiento:** no tiene fila propia, y el catálogo «Qué se reforma más», que sí lo nombra, es un `<dl>` sin fotos (DEC-D36). La fila de pisos nombra la carpintería y es la más cercana. El bloque de integrales de San Fernando queda sin foto: ninguna de las cinco muestra instalaciones, y poner una que no case con el texto repetiría el error de la bañera de Alcalá.
+- **Contraste del hero,** medido como en Torrejón (foto y velo sin texto, píxel más claro bajo cada texto). Todo supera AA sin tocar el velo:
+  - Coslada: párrafo 6,1:1, rótulo 6,5, garantías 8,3, H1 6,2.
+  - San Fernando: párrafo 5,8, rótulo 6,4, garantías 7,0, H1 6,1.
+  - En móvil la foto queda como textura bajo el velo.
+- **Verificación:** build de 77 páginas y `npm run audit` limpio. Revisado a 1440 y 390 px. Las fotos de servicio se pintan a 352×235 y la de integrales de Coslada a 848×477: su original mide 800 px, una ampliación del 6 % que no se aprecia.
+- **Medición:** como en Alcalá y Torrejón, el efecto esperable está en la búsqueda de imágenes y en la permanencia, no en posiciones.
+
 ## Conclusiones
 
 Se rellena al cerrar cada prueba, con la fecha y con el dato que la sostiene.

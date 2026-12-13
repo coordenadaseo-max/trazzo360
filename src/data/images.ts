@@ -277,6 +277,110 @@ export const IMAGE_SLOTS: ImageSlot[] = [
     promptHint: 'Tabique de placa de yeso en montaje: perfilería metálica, aislamiento de lana mineral, placas parcialmente colocadas y canalizaciones con cajas eléctricas',
   },
 
+  // ── Ilustrativas: hub de zona de Coslada ────────────────────────────────────
+  {
+    id: 'ilustrativa-hero-zona-coslada-salon',
+    file: 'img/ilustrativas/pisos/reforma-salon-suelo-parquet-espiga-sofa-verde.webp',
+    type: 'ilustrativa',
+    alt: 'Salón reformado con suelo de parquet en espiga, paredes blancas, sofá verde y salida a un balcón',
+    width: 1200,
+    height: 600,
+    usedIn: ['/zonas/coslada/'],
+    promptHint: 'Salón de piso en bloque recién reformado: parquet en espiga de roble claro, paredes blancas, puerta lisa, sofá verde y puerta balconera',
+  },
+  {
+    id: 'ilustrativa-bano-ducha-angular-azul-marino',
+    file: 'img/ilustrativas/banos/reforma-bano-ducha-angular-mueble-azul-marino.webp',
+    type: 'ilustrativa',
+    alt: 'Baño reformado con ducha de esquina y mampara de cristal, mueble de lavabo azul marino, espejo ovalado y ventana',
+    width: 400,
+    height: 300,
+    usedIn: ['/zonas/coslada/'],
+    promptHint: 'Baño pequeño con ducha angular en lugar de bañera: plato blanco, mampara de cristal, mueble azul marino y espejo ovalado',
+  },
+  {
+    id: 'ilustrativa-cocina-en-u-blanca',
+    file: 'img/ilustrativas/cocinas/reforma-cocina-en-u-muebles-blancos-encimera-gris.webp',
+    type: 'ilustrativa',
+    alt: 'Cocina reformada en U con muebles blancos, encimera gris, horno y placa integrados y ventana sobre el fregadero',
+    width: 400,
+    height: 300,
+    usedIn: ['/zonas/coslada/'],
+    promptHint: 'Cocina en U de piso de bloque: muebles blancos con tirador de barra, encimera gris, columna de horno y fregadero bajo la ventana',
+  },
+  {
+    id: 'ilustrativa-proceso-bano-tomas-agua',
+    file: 'img/ilustrativas/proceso/reforma-bano-en-obra-tomas-agua-multicapa-ladrillo.webp',
+    type: 'ilustrativa',
+    alt: 'Tabique de ladrillo con las tomas nuevas de agua fría y caliente en tubo multicapa y la salida de desagüe, antes de cerrar la pared',
+    width: 800,
+    height: 533,
+    usedIn: ['/zonas/coslada/'],
+    promptHint: 'Fontanería renovada en obra: tubos multicapa rojo y azul empotrados en tabique de ladrillo, codos de latón con tapones y salida de desagüe',
+  },
+  {
+    id: 'ilustrativa-local-peluqueria',
+    file: 'img/ilustrativas/locales/reforma-local-peluqueria-dos-puestos-lavacabezas.webp',
+    type: 'ilustrativa',
+    alt: 'Peluquería reformada con dos puestos de corte, espejos, lavacabezas al fondo, recepción de madera y suelo porcelánico gris',
+    width: 600,
+    height: 400,
+    usedIn: ['/zonas/coslada/'],
+    promptHint: 'Local de barrio acondicionado como peluquería: dos puestos con espejo, lavacabezas, mostrador de listones de madera y escaparate a la calle',
+  },
+
+  // ── Ilustrativas: hub de zona de San Fernando de Henares ────────────────────
+  {
+    id: 'ilustrativa-hero-zona-san-fernando-comedor',
+    file: 'img/ilustrativas/pisos/reforma-comedor-ventanal-suelo-porcelanico.webp',
+    type: 'ilustrativa',
+    alt: 'Comedor reformado con mesa de madera, sillas tapizadas en gris, ventanal y suelo porcelánico claro con vista al pasillo',
+    width: 1200,
+    height: 600,
+    usedIn: ['/zonas/san-fernando-de-henares/'],
+    promptHint: 'Comedor de piso reformado junto a un ventanal: mesa de nogal, sillas grises, lámpara colgante, porcelánico claro y pasillo con puertas blancas',
+  },
+  {
+    id: 'ilustrativa-bano-plato-ducha-terracota',
+    file: 'img/ilustrativas/banos/reforma-bano-plato-ducha-mueble-terracota.webp',
+    type: 'ilustrativa',
+    alt: 'Baño reformado con plato de ducha y mampara abatible, revestimiento beige, inodoro y mueble de lavabo color terracota',
+    width: 400,
+    height: 300,
+    usedIn: ['/zonas/san-fernando-de-henares/'],
+    promptHint: 'Baño de piso con ducha de plato rectangular y mampara abatible, azulejo beige vertical y mueble de lavabo terracota',
+  },
+  {
+    id: 'ilustrativa-cocina-peninsula-salvia',
+    file: 'img/ilustrativas/cocinas/reforma-cocina-peninsula-verde-salvia.webp',
+    type: 'ilustrativa',
+    alt: 'Cocina reformada con muebles verde salvia, encimera blanca, península con taburetes y horno integrado en columna',
+    width: 400,
+    height: 300,
+    usedIn: ['/zonas/san-fernando-de-henares/'],
+    promptHint: 'Cocina con península: muebles verde salvia mate, encimera blanca, frontal claro, horno en columna y dos taburetes',
+  },
+  {
+    id: 'ilustrativa-cerramiento-terraza',
+    file: 'img/ilustrativas/pisos/cerramiento-terraza-ventanas-blancas-oscilobatientes.webp',
+    type: 'ilustrativa',
+    alt: 'Terraza cerrada con ventanas blancas oscilobatientes, suelo de baldosa cerámica y vista a los bloques de enfrente',
+    width: 800,
+    height: 533,
+    usedIn: ['/zonas/san-fernando-de-henares/'],
+    promptHint: 'Terraza de piso cerrada con carpintería blanca oscilobatiente, baldosa cerámica, sumidero y puerta corredera al salón',
+  },
+  {
+    id: 'ilustrativa-local-oficina',
+    file: 'img/ilustrativas/locales/reforma-oficina-atencion-publico-mampara-cristal.webp',
+    type: 'ilustrativa',
+    alt: 'Oficina a pie de calle reformada con mesa de atención al público, sala de reuniones tras una mampara de cristal y suelo porcelánico',
+    width: 600,
+    height: 400,
+    usedIn: ['/zonas/san-fernando-de-henares/'],
+    promptHint: 'Local en planta baja acondicionado como oficina: puesto de atención con dos sillas, sala de reuniones acristalada al fondo y escaparate a la calle',
+  },
+
   // ── Ilustrativa: bloque «Tu reforma en el Corredor, paso a paso» de la home ──
   {
     id: 'ilustrativa-proceso-vivienda-en-obra',
@@ -371,6 +475,27 @@ export const ZONE_IMAGES: Record<string, ZoneImageSet> = {
       'reforma-cocinas': 'ilustrativa-cocina-lineal-grafito',
     },
     integral: 'ilustrativa-proceso-tabique-en-obra',
+  },
+  'coslada': {
+    hero: 'ilustrativa-hero-zona-coslada-salon',
+    servicios: {
+      'reforma-banos':       'ilustrativa-bano-ducha-angular-azul-marino',
+      'reforma-cocinas':     'ilustrativa-cocina-en-u-blanca',
+      'locales-comerciales': 'ilustrativa-local-peluqueria',
+    },
+    // integralWhen de Coslada habla de la fontanería de los bloques de los 80.
+    integral: 'ilustrativa-proceso-bano-tomas-agua',
+  },
+  'san-fernando-de-henares': {
+    hero: 'ilustrativa-hero-zona-san-fernando-comedor',
+    servicios: {
+      'reforma-banos':       'ilustrativa-bano-plato-ducha-terracota',
+      'reforma-cocinas':     'ilustrativa-cocina-peninsula-salvia',
+      // La fila de pisos nombra la carpintería; el cerramiento no tiene fila propia.
+      'reforma-pisos':       'ilustrativa-cerramiento-terraza',
+      // La fila de locales dice «locales comerciales y oficinas».
+      'locales-comerciales': 'ilustrativa-local-oficina',
+    },
   },
 };
 

@@ -4,7 +4,8 @@
 // lista de servicios de la misma página ya lo hace (R3, un enlace por URL).
 import { calcService, UNIFAMILIAR_INTEGRAL } from '../../data/calculator';
 
-// `img` es opcional: hoy sólo lo pasa Alcalá. Sin él, el bloque sale igual que siempre.
+// `img` es opcional: lo pasan Alcalá y las zonas con `integral` en ZONE_IMAGES.
+// Sin él, el bloque sale igual que siempre.
 interface Props {
   zone: { name: string; priceBlock?: 'piso' | 'unifamiliar'; integralWhen?: string };
   img?: { src: string; alt: string; width: number; height: number };

@@ -1,0 +1,39 @@
+---
+// «Decisión A o B» en la combinada: patrón canónico DEC-D34, mismas clases que los
+// hubs de servicio. La tarjeta oscura (b) es la protagonista.
+import type { DecisionAB } from '../../data/content/extras';
+
+interface Props { decision: DecisionAB }
+const { decision } = Astro.props;
+const { a, b } = decision;
+---
+<section class="py-20 bg-white" aria-labelledby="h-decision">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+    <p class="eyebrow text-[#A85535] mb-4">{decision.eyebrow}</p>
+    <h2 id="h-decision" class="h4-block mb-6 reveal" style="letter-spacing:-0.02em">{decision.titulo}</h2>
+    <p class="text-gray-600 leading-relaxed mb-8" style="font-size:1rem;max-width:62ch">{decision.intro}</p>
+
+    <div class="decision-grid">
+      <div class="decision-card decision-card--light">
+        <p class="decision-card__eyebrow">{a.eyebrow}</p>
+        <h3 class="decision-card__title">{a.title}</h3>
+        <ul class="decision-list">
+          {a.items.map(t => <li>{t}</li>)}
+        </ul>
+        <p class="decision-card__price">{a.price}</p>
+      </div>
+      <div class="decision-card decision-card--dark">
+        <p class="decision-card__eyebrow">{b.eyebrow}</p>
+        <h3 class="decision-card__title">{b.title}</h3>
+        <ul class="decision-list decision-list--dark">
+          {b.items.map(t => <li>{t}</li>)}
+        </ul>
+        <p class="decision-card__price">{b.price}</p>
+      </div>
+    </div>
+
+    {decision.cierre && (
+      <p class="text-gray-600 leading-relaxed mt-8" style="font-size:1rem;max-width:62ch">{decision.cierre}</p>
+    )}
+  </div>
+</section>

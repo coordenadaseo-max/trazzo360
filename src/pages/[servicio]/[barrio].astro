@@ -7,6 +7,9 @@ import { SITE, SERVICES, ZONES, RELATED_ZONES, SERVICE_ZONE_CONTENT, SERVICE_ZON
 import type { GetStaticPaths } from 'astro';
 import FaqAccordion from '../../components/ui/FaqAccordion.astro';
 import HeroTitle from '../../components/ui/HeroTitle.astro';
+import VidaObra from '../../components/combinada/VidaObra.astro';
+import DecisionAB from '../../components/combinada/DecisionAB.astro';
+import { EXTRAS } from '../../data/content/extras';
 
 export const getStaticPaths: GetStaticPaths = () => {
   const staticOverrides = new Set(['reforma-cocinas/alcala-de-henares']);
@@ -84,6 +87,8 @@ const pageTitle = TITLE_OVERRIDES[service.slug]?.[zone.slug]
   ?? (TITLE_MODS.map(m => tBase + m + tSuf).find(t => t.length >= 50 && t.length <= 60) ?? tBase + tSuf);
 
 const szc = SERVICE_ZONE_CONTENT[service.slug]?.[zone.slug];
+// Bloques opcionales (src/data/content/extras.ts). Sin entrada, no se pinta nada.
+const extras = EXTRAS[service.slug]?.[zone.slug] ?? {};
 
 // Nivel de especificidad de esta intersección (src/data/content/levels.ts).
 // Sólo S1 tiene tesis escrita: para S2 y S3 el propio fichero prohíbe inventarla,
@@ -306,6 +311,11 @@ const breadcrumbSchema = {
         <p class="text-gray-500 leading-relaxed mb-8" style="font-size:.9375rem">
           El precio exacto depende del alcance, los materiales y el estado de las instalaciones previas. Lo recibes por escrito tras la visita técnica gratuita.
         </p>
+        {extras.precioLocal && (
+          <div class="space-y-4 text-gray-600 leading-relaxed mb-8" style="font-size:1rem;max-width:62ch">
+            {extras.precioLocal.map(t => <p>{t}</p>)}
+          </div>
+        )}
 
         <div class="overflow-x-auto">
           <table class="w-full border border-gray-100 border-collapse text-sm">
@@ -348,6 +358,10 @@ const breadcrumbSchema = {
       </div>
     </section>
   )}
+
+  <!-- ── 3b. Bloques opcionales: decisión A o B y vida durante la obra ────── -->
+  {extras.decision && <DecisionAB decision={extras.decision} />}
+  {extras.vida && <VidaObra vida={extras.vida} />}
 
   <!-- ── 4. Barrios ─────────────────────────────────────────────────────── -->
   <section class="py-14 bg-white" aria-labelledby="h-barrios">

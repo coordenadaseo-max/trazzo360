@@ -60,7 +60,7 @@ export const ZONES = [
     metaDesc: 'Reformas en Torrejón de Ardoz: integrales, pisos, baños y cocinas con precio cerrado y un solo responsable de obra. Visita técnica gratuita.',
     // Piloto DEC-C12: bloque de precio y bloque de reformas integrales en la zona.
     priceBlock: 'piso',
-    integralWhen: 'En Torrejón es la obra que suele corresponder a los pisos del Centro y del Casco Antiguo, y a los bloques de los años 80 de Soto del Henares, cuando la fontanería y el cuadro llevan décadas sin tocarse.',
+    integralWhen: 'En Torrejón es la obra que suele corresponder a los pisos del Centro y del Casco Antiguo, cuando la fontanería y el cuadro llevan décadas sin tocarse.',
     primary: true,
     province: 'Madrid',
     desc: 'Municipio de referencia en el Corredor. Precio cerrado, presupuesto gratuito.',
@@ -73,12 +73,12 @@ export const ZONES = [
         text: 'La zona con mayor antigüedad media del parque residencial. Cuando las instalaciones llevan décadas sin actualizarse, la evaluación técnica previa determina si la reforma puede centrarse en acabados o conviene incluir también el cuadro eléctrico y la fontanería en el proyecto. Abordar todo en la misma obra evita abrir el piso en dos momentos distintos.',
       },
       {
-        barrio: 'Soto del Henares',
-        text: 'Bloques de los años 80 donde conviene evaluar la fontanería en la misma visita que se presupuesta el baño: si lleva décadas sin revisarse, es más eficiente incluirla en el alcance antes de alicatar que tener que deshacer el trabajo nuevo en el futuro.',
-      },
-      {
         barrio: 'Parque Cataluña y Las Veredillas',
         text: 'Promociones de los años 90 con instalaciones en mejor estado relativo. El alcance puede centrarse en acabados: cocinas, suelos y baños sin necesidad de intervenir en instalaciones, salvo que la evaluación previa indique lo contrario.',
+      },
+      {
+        barrio: 'Soto del Henares',
+        text: 'El barrio más reciente de Torrejón, construido a partir de 2006. Es poco probable que haya que renovar fontanería o cuadro: la reforma suele centrarse en lo que el uso desgasta o en cambiar lo que no encaja con cómo vives, como la bañera por una ducha, la cocina o los acabados. La visita lo confirma antes de presupuestar.',
       },
     ],
     topWorks: [

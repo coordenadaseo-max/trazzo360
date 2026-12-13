@@ -1,0 +1,32 @@
+---
+// «Vida durante la obra» en la combinada: patrón canónico DEC-D33, mismas clases que
+// los hubs de servicio. Los valores viven en global.css; aquí no hay estilos propios.
+import type { VidaObra } from '../../data/content/extras';
+
+interface Props { vida: VidaObra }
+const { vida } = Astro.props;
+---
+<section class="py-20 lg:py-28 bg-[#111827]" aria-labelledby="h-vida-obra">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="vida-grid">
+      <div class="vida-left">
+        <h2 id="h-vida-obra" class="vida-title">{vida.titulo}</h2>
+        <p class="vida-lead">{vida.lead}</p>
+        {vida.nota && <p class="vida-note">{vida.nota}</p>}
+      </div>
+      <div class="vida-right">
+        <ul class="vida-list">
+          {vida.items.map((item, i) => (
+            <li class="vida-item">
+              <span class="num-paso vida-item__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3 class="vida-item__title">{item.title}</h3>
+                <p class="vida-item__desc">{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

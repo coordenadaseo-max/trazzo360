@@ -74,7 +74,7 @@ export const ZONE_FAQS: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: '¿Hay diferencias en el alcance de la reforma según el barrio de Torrejón?',
-      a: 'Depende más de la época de construcción que del barrio. Los bloques de los años 80 en Soto del Henares tienen mayor probabilidad de necesitar revisión de instalaciones antes de cerrar el presupuesto. Las viviendas de los años 90 en Parque Cataluña suelen tener instalaciones en mejor estado, lo que puede enfocar la reforma en acabados. La visita técnica evalúa el estado real.',
+      a: 'Depende más de la época de construcción que del barrio. Los pisos más antiguos del Centro y del Casco Antiguo tienen mayor probabilidad de necesitar revisión de instalaciones antes de cerrar el presupuesto. Las viviendas de los años 90 en Parque Cataluña suelen tener instalaciones en mejor estado, y en Soto del Henares, construido a partir de 2006, la reforma suele centrarse en acabados. La visita técnica evalúa el estado real.',
     },
   ],
 

@@ -1478,6 +1478,41 @@ El titular confirma el 13-12 que ha solicitado la indexación de todas las tanda
 - **Verificación:** build de 77 páginas y `npm run audit` limpio. Revisado a 1440 y 390 px. Las fotos de servicio se pintan a 352×235 y la de integrales de Coslada a 848×477: su original mide 800 px, una ampliación del 6 % que no se aprecia.
 - **Medición:** como en Alcalá y Torrejón, el efecto esperable está en la búsqueda de imágenes y en la permanencia, no en posiciones.
 
+## 13-12-2026: primera lectura tras el piloto (07-12) y DEC-C12 (08-12)
+
+Datos de la API hasta el 10-12; el 11-12 llega incompleto y no se usa. CSV en `~/Desktop/Datos-GSC-trazzo360-curar-contenido/api/2026-12-13-*`, fuera del repositorio. Comparación: media diaria del 30-11 al 06-12 contra la del 08-12 al 10-12.
+
+- **Sitio entero:** 0 clics antes y después. Las impresiones siguen en la banda de 400–600 al día que empezó con la indexación del 19-11. La posición media sigue alrededor de 70.
+- **Pico del 09-12 (1.063 impresiones):** coincide con la tanda 1 de solicitudes. Lo concentran la guía nueva de precio integral (0 → 66), la zona de Torrejón (5 → 68), integrales de Torrejón (15 → 66) y Alcalá (12 → 54). El 10-12 vuelve a 498. Lectura: Google prueba las páginas recién rastreadas durante un día; no es una subida asentada.
+- **Por familia (impresiones al día):** guías 102 → 174, por la guía nueva; combinadas de pisos 17 → 37; hubs de servicio 18 → 34. Zonas 152 → 145, sin cambio. Posiciones medias sin movimiento significativo en ninguna familia.
+- **Prueba de DEC-C12 (qué URL sale para «reformas integrales X»):** todavía no se ve el traspaso a la zona. En Guadalajara, la combinada de integrales y la zona siguen repartiéndose la búsqueda a partes casi iguales, y en el resto los volúmenes de 3–4 días son demasiado pequeños para leer nada.
+- **Conclusión:** sin efecto medible aún, como se esperaba. El plan fijó la medición a 6–8 semanas (19-01 a 02-02). Siguiente lectura útil: cuando haya dos semanas completas después del 08-12, hacia el 24-12.
+
+## 13-12-2026: optimización de tres combinadas con bloques nuevos
+
+Páginas: `/reforma-cocinas/san-fernando-de-henares/`, `/reforma-banos/torrejon-de-ardoz/`, `/reforma-cocinas/torrejon-de-ardoz/`.
+
+- **Qué cambia:**
+  - Tres párrafos de precio propios del municipio.
+  - Bloque de decisión A o B (DEC-D34) y bloque de vida durante la obra (DEC-D33). La plantilla de combinadas los pinta solo si la página tiene entrada en `src/data/content/extras.ts`.
+  - Meta con precio de entrada y una pregunta frecuente de precio por página.
+  - Título, H1 y URL sin cambios.
+  - Investigación de variantes en `docs/research/keywords/2026-12-13-variantes-cocinas-banos.md`.
+- **También:**
+  - Corregida la pregunta frecuente de baños de Torrejón que hablaba de Camarma.
+  - Corregido Soto del Henares en todo el sitio. Es un barrio construido a partir de 2006, según el titular. Varias páginas lo daban como bloques de los 80 o de los 90 y 2000.
+- **Punto de partida en GSC (posición media):**
+
+  | Página | Búsquedas y posición |
+  |---|---|
+  | Cocinas San Fernando | precio 9,5 · presupuesto 15,8 · «reforma cocina» 40,6 |
+  | Baños Torrejón | precio 8,0 · «reformas baños torrejón de ardoz» 62–84 (194 impresiones) |
+  | Cocinas Torrejón | precio 7,4 · presupuesto 10,9 · «reforma cocina» 44–53 |
+
+- **Control:** las combinadas de baños y cocinas sin tocar, sobre todo Coslada (baños y cocinas) y baños de San Fernando, que tienen tipología parecida.
+- **Pendiente:** solicitar la indexación de las tres URL en Search Console tras el despliegue.
+- **Lectura:** a las 3–4 semanas, hacia el 10-01-2027. Se mira si suben las búsquedas genéricas («reforma cocina torrejón», «reformas baños torrejón»), no solo las de precio, que ya están en primera página. Si se mueven las tres y el control no, el patrón se extiende al resto de combinadas.
+
 ## Conclusiones
 
 Se rellena al cerrar cada prueba, con la fecha y con el dato que la sostiene.

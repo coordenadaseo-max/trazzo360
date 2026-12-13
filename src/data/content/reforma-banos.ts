@@ -27,12 +27,12 @@ export const CONTENT: Record<string, { intro: string; intersectionThesis?: strin
       { type: 'h3', text: 'El parque de baños en Torrejón: los bloques de los años 80 y su estado real' },
       { type: 'p', text: 'La mayor parte de la vivienda residencial de Torrejón de Ardoz se construyó entre los años 70 y 90. En esos bloques, los baños pueden tener entre 4 y 5 metros cuadrados, bañera empotrada y alicatado de pieza de 20 por 25 centímetros que no se ha renovado desde la construcción. La fontanería, en muchos casos, tampoco se ha tocado.' },
       { type: 'p', text: 'Cuando el alicatado lleva 35 o 40 años en el mismo lugar, el soporte puede presentar pérdida de adherencia o grietas que no se aprecian sin quitar las piezas. Si al derribar el alicatado el soporte está en buen estado, la reforma avanza directamente a impermeabilización y colocación del nuevo revestimiento. Si aparecen problemas en el soporte, se comunica antes de actuar.' },
-      { type: 'p', text: 'En las urbanizaciones más recientes de Torrejón como Parque Europas o Soto del Henares, las viviendas son de los años 90 y 2000 y el estado de los baños puede ser mejor. Allí la reforma puede centrarse en cambiar el alicatado, el mueble y los sanitarios sin necesidad de tocar las instalaciones de fondo. La visita técnica determina en cuál de los dos escenarios está la vivienda.' },
+      { type: 'p', text: 'En las promociones más recientes de Torrejón, como las de Parque Cataluña en los años 90 o Soto del Henares a partir de 2006, el estado de los baños puede ser mejor. Allí la reforma puede centrarse en cambiar el alicatado, el mueble y los sanitarios sin necesidad de tocar las instalaciones de fondo. La visita técnica determina en cuál de los dos escenarios está la vivienda.' },
       { type: 'h3', text: 'Coordinar la reforma en un bloque de Torrejón: horarios, comunidad y escombros' },
       { type: 'p', text: 'En los bloques de Torrejón de 6 a 8 plantas, la reforma de baño requiere coordinar los horarios de ruido con la comunidad de propietarios. Los trabajos de demolición del alicatado se concentran en las franjas horarias permitidas por la normativa municipal para no afectar a los vecinos durante el resto de la jornada.' },
       { type: 'p', text: 'La solicitud del contenedor de escombros en vía pública se tramita con antelación para que esté disponible el día que empieza el derribo. El vaciado del contenedor se gestiona durante la obra para que no ocupe la plaza de aparcamiento o el carril más tiempo del necesario. Estos trámites quedan incluidos en la gestión de la obra sin gestión adicional por parte del propietario.' },
-      { type: 'h3', text: 'Cambiar solo la bañera o reformar todo el baño: la decisión en Torrejón' },
-      { type: 'p', text: 'Cambiar la bañera por un plato de ducha sin tocar el alicatado tiene sentido cuando el revestimiento está en buen estado y la instalación no presenta problemas. Si el alicatado tiene grietas, pérdida de adherencia o el baño lleva 35 años sin renovarse, hacer la reforma completa aprovechando que ya se abre el baño es más eficiente que volver a intervenir en pocos años. El precio cerrado especifica exactamente qué está incluido; si durante la reforma aparece algo no previsto, se comunica antes de actuar. Si hay otras estancias en la vivienda que también necesitan intervención, puede valer la pena valorar el alcance conjunto antes de dividir los trabajos en varias obras.', link: { text: 'valorar el alcance conjunto', serviceSlug: 'reformas-integrales' } },
+      { type: 'h3', text: 'Cuando el baño es la primera de varias obras en el piso' },
+      { type: 'p', text: 'En los pisos de Torrejón que llevan décadas sin tocarse, el baño suele ser la primera reforma, pero a menudo no la única: después vienen la cocina, los suelos o el cuadro eléctrico. Si ya sabes que vas a reformar más estancias, conviene verlo todo antes de empezar. Una sola obra evita volver a meter equipos y polvo en casa dentro de dos años, y en la visita se puede valorar el alcance conjunto con los dos presupuestos delante.', link: { text: 'valorar el alcance conjunto', serviceSlug: 'reformas-integrales' } },
     ],
   },
 
@@ -155,8 +155,8 @@ export const FAQS: Record<string, { q: string; a: string }[]> = {
       a: 'En una reforma de baño completa en Torrejón, los primeros días de demolición e instalaciones son los críticos: el baño queda fuera de servicio mientras se hacen el derribo y la renovación de instalaciones, que puede llevar entre 3 y 5 días hábiles. A partir de ahí, el inodoro puede quedar operativo antes de que estén terminados todos los acabados. Planificamos la secuencia para acortar ese periodo al máximo sin comprometer la impermeabilización.',
     },
     {
-      q: '¿Es mejor cambiar solo la bañera o aprovechar para reformar todo el baño de una vez en Torrejón?',
-      a: 'Depende del estado del alicatado. Si está en buen estado, sin grietas ni pérdida de adherencia, cambiar la bañera por un plato de ducha sin tocar el revestimiento es una opción válida. Si el alicatado lleva 35 o 40 años sin renovarse, hacer la reforma completa aprovechando que ya se abre el baño es más eficiente que dos obras separadas. En la visita evaluamos el estado del alicatado y te damos el coste de cada opción.',
+      q: '¿Cuánto cuesta reformar un baño de 5 m² en un piso de Torrejón?',
+      a: 'Un baño de entre 4 y 6 m² cuesta de 3.500 a 5.000 € en calidad esencial y de 5.000 a 7.500 € en calidad media, sin IVA. Son precios orientativos y sujetos a visita técnica: el estado de la fontanería y del soporte bajo el alicatado es lo que coloca tu baño en un punto u otro de la horquilla.',
     },
     {
       q: '¿Se necesita autorización de la comunidad para reformar el baño en un bloque de Torrejón?',
@@ -277,8 +277,12 @@ export const FAQS: Record<string, { q: string; a: string }[]> = {
       a: 'Algunas urbanizaciones tienen normativa interna que regula los horarios de obras y el acceso de vehículos de carga. Antes de fijar el calendario de obra verificamos qué normativa aplica en la urbanización concreta para incorporarla a la planificación. La normativa municipal general de Camarma también establece franjas horarias para trabajos con ruido, que se respetan en todo caso.',
     },
     {
-      q: '¿Puede reformarse el baño sin cambiar la distribución en una vivienda de Camarma?',
-      a: 'Sí, y en muchos casos es la opción más eficiente. Si la distribución funciona bien y el soporte está en buen estado, cambiar el alicatado, los sanitarios y el mueble sin tocar los desagües permite un resultado radicalmente distinto sin la complejidad ni el coste de las modificaciones de distribución. La visita evalúa si hay alguna razón que justifique el cambio de distribución o si basta con renovar los acabados.',
+      q: '¿Puede reformarse el baño sin cambiar la distribución en un piso de Torrejón?',
+      a: 'Sí, y en muchos casos es la opción más eficiente. Si la distribución funciona y el soporte está en buen estado, cambiar alicatado, sanitarios y mueble sin mover los desagües da un baño muy distinto sin el coste de redistribuir, que parte de 5.500 €. La visita evalúa si hay alguna razón que justifique moverlos.',
+    },
+    {
+      q: '¿Se puede renovar el baño sin obras?',
+      a: 'Se puede cambiar el aspecto sin obra: mueble, grifería, mampara o un revestimiento sobre el azulejo. Lo que no se resuelve así es lo que hay detrás. En un baño de los 80 con alicatado y fontanería originales, si hay piezas huecas o la bañera pierde agua, la mejora sin obra dura poco. En la visita te decimos con franqueza en qué caso está el tuyo.',
     },
   ],
 
@@ -286,7 +290,7 @@ export const FAQS: Record<string, { q: string; a: string }[]> = {
 
 export const META: Record<string, string> = {
   'alcala-de-henares':      'Reforma de baño en Alcalá de Henares: evaluamos soporte e instalaciones en visita. Casco antiguo o barrios recientes. Precio cerrado. Desde 2.800€.',
-  'torrejon-de-ardoz':      'Reforma de baño en Torrejón de Ardoz: bloques de los 80 con alicatado original. Bañera por ducha o reforma completa. Precio cerrado. Desde 2.800€.',
+  'torrejon-de-ardoz':      'Reforma de baño en Torrejón de Ardoz desde 2.800 €: bañera por ducha o baño completo en bloques de los 80, con un solo baño. Precio cerrado tras visita.',
   'coslada':                'Reforma de baño en Coslada: baños compactos con historial de humedad. Impermeabilización incluida desde el presupuesto. Precio cerrado. Desde 2.800€.',
   'san-fernando-de-henares':'Reforma de baño en San Fernando de Henares: casco antiguo o Parque Roma, el alcance cambia. Fontanería evaluada en visita. Precio cerrado. Desde 2.800€.',
   'guadalajara':            'Reforma de baño en Guadalajara: centro histórico o expansión reciente. Accesibilidad sin obra adicional. Permisos incluidos. Precio cerrado. Desde 2.800€.',

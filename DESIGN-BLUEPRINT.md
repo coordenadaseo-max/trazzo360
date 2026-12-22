@@ -291,4 +291,11 @@ en `src/styles/global.css` y cambia en todas a la vez.
   los pone él. Sus dos gutters y sus tres fondos existen para conservar la deriva que había
   cuando se extrajo; cuando se decida colapsarlos se hace en `global.css` y cambia en las 18.
 
+**Fotos en «Vida durante la obra» y «Decisión A o B»:** variante opcional, sólo en las
+combinadas servicio × zona que tienen entrada en `COMBINADA_IMAGES` (`src/data/images.ts`).
+En la decisión, la foto es la cabecera a sangre de cada tarjeta (`.decision-card__foto`, 3:2)
+y puede haber otra junto al cierre (`.decision-cierre--foto`); en la vida durante la obra, al
+pie de la columna izquierda (`.vida-foto`, 4:3). Sin foto, los dos bloques salen exactamente
+igual. Los valores viven en `global.css` §27. Ver DEC-D43.
+
 **Marcadores de lista:** la regla vive en `CLAUDE.md` §8.2. Ver DEC-D35.

@@ -7,6 +7,9 @@ interface ImageSlotBase {
   width: number;
   height: number;
   usedIn: string[];   // URLs donde aparece, '*' = global
+  // Anchos reducidos que existen junto al original, con el sufijo «-{ancho}w».
+  // ilustrativa() los devuelve como srcset para que el móvil descargue menos.
+  variants?: number[];
   promptHint: string; // descripción para encargar o generar la foto
 }
 
@@ -550,6 +553,211 @@ export const IMAGE_SLOTS: ImageSlot[] = [
     usedIn: ['/'],
     promptHint: 'Portal de edificio residencial tras reformar zonas comunes: buzones, zócalo de piedra clara, pavimento antideslizante y arranque de escalera',
   },
+
+  // ── Combinadas servicio × zona (22-12-2026) ────────────────────────────────
+  // Se asignan por página en COMBINADA_IMAGES, más abajo. Sin municipio en el alt
+  // ni en el nombre: la ruta de la página ya dice dónde están.
+  // Cocinas · San Fernando de Henares
+  {
+    id: 'ilustrativa-hero-combinada-cocina-azul-grisaceo',
+    file: 'img/ilustrativas/cocinas/reforma-cocina-en-l-muebles-azul-grisaceo-ventana.webp',
+    type: 'ilustrativa',
+    alt: 'Cocina reformada en L con muebles azul grisáceo sin tiradores, encimera clara, placa de inducción, horno en columna y ventana sobre el fregadero',
+    width: 1200,
+    height: 600,
+    variants: [800],
+    usedIn: ['/reforma-cocinas/san-fernando-de-henares/'],
+    promptHint: 'Cocina en L de piso de los 90 recién reformada, muebles azul grisáceo mate, suelo cerámico original conservado',
+  },
+  {
+    id: 'ilustrativa-cocina-mueble-abierto-bisagras',
+    file: 'img/ilustrativas/cocinas/mueble-cocina-abierto-cuerpo-bisagras.webp',
+    type: 'ilustrativa',
+    alt: 'Mueble bajo de cocina abierto, con el interior y las bisagras a la vista y un cajón extraído bajo una encimera de granito',
+    width: 800,
+    height: 600,
+    variants: [480],
+    usedIn: ['/reforma-cocinas/san-fernando-de-henares/'],
+    promptHint: 'Revisión de un mueble de cocina antiguo: puerta abierta, cuerpo interior sano, bisagras y cajón',
+  },
+  {
+    id: 'ilustrativa-cocina-muestras-frentes-encimera',
+    file: 'img/ilustrativas/cocinas/muestras-frentes-encimera-tiradores-cocina.webp',
+    type: 'ilustrativa',
+    alt: 'Muestras de frentes de cocina en blanco roto, verde y roble, dos muestras de encimera y dos tiradores de acero sobre una mesa',
+    width: 800,
+    height: 600,
+    variants: [480],
+    usedIn: ['/reforma-cocinas/san-fernando-de-henares/'],
+    promptHint: 'Muestrario de frentes, encimeras y tiradores para elegir acabados de cocina',
+  },
+  {
+    id: 'ilustrativa-cocina-cambio-frentes-verde',
+    file: 'img/ilustrativas/cocinas/cambio-frentes-cocina-verde-oliva-frente-nuevo.webp',
+    type: 'ilustrativa',
+    alt: 'Cocina con frentes verde oliva recién colocados y una puerta nueva apoyada en el mueble, con el alicatado y la encimera de siempre',
+    width: 800,
+    height: 533,
+    variants: [480],
+    usedIn: ['/reforma-cocinas/san-fernando-de-henares/'],
+    promptHint: 'Cocina en plena actualización de frentes: muebles conservados, frentes nuevos verdes, alicatado beige original',
+  },
+  {
+    id: 'ilustrativa-cocina-completa-blanca-madera',
+    file: 'img/ilustrativas/cocinas/reforma-cocina-completa-paralela-blanca-madera.webp',
+    type: 'ilustrativa',
+    alt: 'Cocina renovada por completo en dos frentes, con muebles blancos sin tiradores, columnas de madera, horno integrado y luz bajo los armarios altos',
+    width: 800,
+    height: 533,
+    variants: [480],
+    usedIn: ['/reforma-cocinas/san-fernando-de-henares/'],
+    promptHint: 'Cocina paralela completamente nueva: muebles blancos, columnas de roble, encimera clara, suelo porcelánico gris',
+  },
+  {
+    id: 'ilustrativa-proceso-cocina-provisional',
+    file: 'img/ilustrativas/proceso/cocina-provisional-microondas-pasillo-protegido.webp',
+    type: 'ilustrativa',
+    alt: 'Mesa con microondas y cafetera montada como cocina provisional en el comedor, junto a un pasillo protegido con cartón y una puerta sellada con plástico',
+    width: 800,
+    height: 600,
+    variants: [480],
+    usedIn: ['/reforma-cocinas/san-fernando-de-henares/'],
+    promptHint: 'Rincón de cocina provisional durante la obra: microondas, cafetera, pasillo protegido y puerta de la cocina sellada',
+  },
+  // Baños · Torrejón de Ardoz
+  {
+    id: 'ilustrativa-hero-combinada-bano-ducha-madera',
+    file: 'img/ilustrativas/banos/reforma-bano-ducha-mampara-corredera-mueble-madera.webp',
+    type: 'ilustrativa',
+    alt: 'Baño reformado con revestimiento porcelánico gris claro de gran formato, plato de ducha con mampara corredera, ventana y mueble de lavabo de madera',
+    width: 1200,
+    height: 600,
+    variants: [800],
+    usedIn: ['/reforma-banos/torrejon-de-ardoz/'],
+    promptHint: 'Baño de piso de bloque recién reformado: plato de ducha a todo lo ancho, mampara corredera, porcelánico gris',
+  },
+  {
+    id: 'ilustrativa-bano-antiguo-alicatado-original',
+    file: 'img/ilustrativas/banos/bano-antiguo-alicatado-original-mueble-madera.webp',
+    type: 'ilustrativa',
+    alt: 'Baño antiguo con alicatado beige de pieza pequeña y cenefa de flores, mueble de lavabo de madera con dos puertas y espejo con marco',
+    width: 800,
+    height: 533,
+    variants: [480],
+    usedIn: ['/reforma-banos/torrejon-de-ardoz/'],
+    promptHint: 'Estado previo de un baño de los 80: alicatado original, mueble de madera, ventana de cristal translúcido',
+  },
+  {
+    id: 'ilustrativa-bano-muestras-porcelanico',
+    file: 'img/ilustrativas/banos/muestras-porcelanico-azulejo-mueble-bano.webp',
+    type: 'ilustrativa',
+    alt: 'Muestras de porcelánico gris y crema, azulejo azul brillante, una muestra de mueble de madera y un tirador sobre un banco de trabajo',
+    width: 800,
+    height: 533,
+    variants: [480],
+    usedIn: ['/reforma-banos/torrejon-de-ardoz/'],
+    promptHint: 'Muestrario de revestimientos y acabados de mueble para elegir un baño',
+  },
+  {
+    id: 'ilustrativa-bano-cambio-banera-plato',
+    file: 'img/ilustrativas/banos/cambio-banera-plato-ducha-alicatado-original.webp',
+    type: 'ilustrativa',
+    alt: 'Plato de ducha blanco con mampara corredera en el hueco de una antigua bañera, con el alicatado beige y la cenefa originales en el resto del baño',
+    width: 800,
+    height: 600,
+    variants: [480],
+    usedIn: ['/reforma-banos/torrejon-de-ardoz/'],
+    promptHint: 'Cambio de bañera por plato de ducha conservando el alicatado original del resto del baño',
+  },
+  {
+    id: 'ilustrativa-bano-completo-mueble-azul',
+    file: 'img/ilustrativas/banos/reforma-bano-completo-mueble-azul-cajones.webp',
+    type: 'ilustrativa',
+    alt: 'Baño reformado por completo con mueble azul de dos cajones, armario de espejo, revestimiento blanco y ducha con mampara',
+    width: 800,
+    height: 533,
+    variants: [480],
+    usedIn: ['/reforma-banos/torrejon-de-ardoz/'],
+    promptHint: 'Baño completamente renovado: mueble con cajones, revestimiento blanco, ducha amplia',
+  },
+  {
+    id: 'ilustrativa-proceso-montaje-mueble-bano',
+    file: 'img/ilustrativas/proceso/montaje-mueble-bano-pasillo-protegido.webp',
+    type: 'ilustrativa',
+    alt: 'Montaje del mueble de lavabo en un baño casi terminado, con un cajón sobre una banqueta, el suelo del pasillo protegido con cartón y un taladro',
+    width: 800,
+    height: 533,
+    variants: [480],
+    usedIn: ['/reforma-banos/torrejon-de-ardoz/'],
+    promptHint: 'Última fase de un baño: montaje del mueble, protecciones en el pasillo, herramienta recogida',
+  },
+  // Cocinas · Torrejón de Ardoz
+  {
+    id: 'ilustrativa-hero-combinada-cocina-blanca-madera',
+    file: 'img/ilustrativas/cocinas/reforma-cocina-en-l-blanca-madera-campana.webp',
+    type: 'ilustrativa',
+    alt: 'Cocina reformada en L con muebles blancos y zócalo de madera, campana de acero, horno bajo la placa, frigorífico de acero y ventana',
+    width: 1200,
+    height: 600,
+    variants: [800],
+    usedIn: ['/reforma-cocinas/torrejon-de-ardoz/'],
+    promptHint: 'Cocina en L de piso de los 80 recién reformada: blanca con madera, campana de acero, suelo porcelánico beige',
+  },
+  {
+    id: 'ilustrativa-cocina-placa-campana-granito',
+    file: 'img/ilustrativas/cocinas/cocina-placa-induccion-campana-encimera-granito.webp',
+    type: 'ilustrativa',
+    alt: 'Placa de inducción sobre encimera de granito gris, con horno debajo, campana de acero y muebles altos blancos junto a una ventana',
+    width: 800,
+    height: 600,
+    variants: [480],
+    usedIn: ['/reforma-cocinas/torrejon-de-ardoz/'],
+    promptHint: 'Detalle de la zona de cocción: inducción, horno y campana',
+  },
+  {
+    id: 'ilustrativa-cocina-cerrada-verde-salvia',
+    file: 'img/ilustrativas/cocinas/reforma-cocina-cerrada-paralela-verde-salvia.webp',
+    type: 'ilustrativa',
+    alt: 'Cocina cerrada de dos frentes vista desde la puerta, con muebles verde salvia, encimera gris, frigorífico de acero y ventana al fondo',
+    width: 800,
+    height: 600,
+    variants: [480],
+    usedIn: ['/reforma-cocinas/torrejon-de-ardoz/'],
+    promptHint: 'Cocina independiente renovada, con puerta, en un piso de bloque de ladrillo',
+  },
+  {
+    id: 'ilustrativa-cocina-abierta-peninsula',
+    file: 'img/ilustrativas/cocinas/reforma-cocina-abierta-salon-peninsula-madera.webp',
+    type: 'ilustrativa',
+    alt: 'Cocina abierta al salón con península de madera, muebles altos blancos y campana de acero, vista desde el sofá junto a la mesa del comedor',
+    width: 800,
+    height: 600,
+    variants: [480],
+    usedIn: ['/reforma-cocinas/torrejon-de-ardoz/'],
+    promptHint: 'Cocina abierta al salón tras derribar el tabique, con península que separa sin cerrar',
+  },
+  {
+    id: 'ilustrativa-cocina-cristalera-corredera',
+    file: 'img/ilustrativas/cocinas/cocina-cristalera-corredera-salon.webp',
+    type: 'ilustrativa',
+    alt: 'Cristalera corredera de perfil oscuro que separa el salón de la cocina, con la cocina visible a través del cristal',
+    width: 800,
+    height: 533,
+    variants: [480],
+    usedIn: ['/reforma-cocinas/torrejon-de-ardoz/'],
+    promptHint: 'Solución intermedia entre cocina cerrada y abierta: cristalera corredera entre cocina y salón',
+  },
+  {
+    id: 'ilustrativa-proceso-montaje-muebles-cocina',
+    file: 'img/ilustrativas/proceso/montaje-muebles-cocina-en-obra.webp',
+    type: 'ilustrativa',
+    alt: 'Cocina en obra con los cuerpos de los muebles ya montados, las puertas apoyadas en el suelo protegido y un banco de trabajo bajo la ventana',
+    width: 800,
+    height: 533,
+    variants: [480],
+    usedIn: ['/reforma-cocinas/torrejon-de-ardoz/'],
+    promptHint: 'Montaje de muebles de cocina: cuerpos colocados, puertas pendientes, suelo protegido',
+  },
 ];
 
 // ── Imágenes por hub de zona ─────────────────────────────────────────────────
@@ -613,9 +821,66 @@ export const ZONE_IMAGES: Record<string, ZoneImageSet> = {
   },
 };
 
+// ── Imágenes por combinada servicio × zona ───────────────────────────────────
+// Qué foto ilustrativa lleva cada sección de la plantilla [servicio]/[barrio].astro.
+// Una combinada sin entrada sale como siempre, sin fotos. Ver DEC-D43.
+//   hero            → fondo del hero (alt="", decorativa, como DEC-D42)
+//   condicion       → bajo el condicionante número `paso` (empieza en 1)
+//   precio          → junto a los párrafos de precio local
+//   decisionA/B     → cabecera de cada tarjeta de «Decisión A o B»
+//   decisionCierre  → junto al párrafo de cierre de la decisión
+//   vida            → columna izquierda de «Vida durante la obra»
+export interface CombinadaImageSet {
+  hero?: string;
+  condicion?: { paso: number; id: string };
+  precio?: string;
+  decisionA?: string;
+  decisionB?: string;
+  decisionCierre?: string;
+  vida?: string;
+}
+export const COMBINADA_IMAGES: Record<string, Record<string, CombinadaImageSet>> = {
+  'reforma-cocinas': {
+    'san-fernando-de-henares': {
+      hero: 'ilustrativa-hero-combinada-cocina-azul-grisaceo',
+      // El condicionante 1 habla de abrir los muebles para ver si el cuerpo aguanta.
+      condicion: { paso: 1, id: 'ilustrativa-cocina-mueble-abierto-bisagras' },
+      precio: 'ilustrativa-cocina-muestras-frentes-encimera',
+      decisionA: 'ilustrativa-cocina-cambio-frentes-verde',
+      decisionB: 'ilustrativa-cocina-completa-blanca-madera',
+      vida: 'ilustrativa-proceso-cocina-provisional',
+    },
+    'torrejon-de-ardoz': {
+      hero: 'ilustrativa-hero-combinada-cocina-blanca-madera',
+      // El precio local habla de si el cuadro aguanta inducción y horno a la vez.
+      precio: 'ilustrativa-cocina-placa-campana-granito',
+      decisionA: 'ilustrativa-cocina-cerrada-verde-salvia',
+      decisionB: 'ilustrativa-cocina-abierta-peninsula',
+      // El cierre nombra las soluciones intermedias, como un hueco con cristalera.
+      decisionCierre: 'ilustrativa-cocina-cristalera-corredera',
+      vida: 'ilustrativa-proceso-montaje-muebles-cocina',
+    },
+  },
+  'reforma-banos': {
+    'torrejon-de-ardoz': {
+      hero: 'ilustrativa-hero-combinada-bano-ducha-madera',
+      // El condicionante 1 describe los baños de los bloques de los 80 y su alicatado.
+      condicion: { paso: 1, id: 'ilustrativa-bano-antiguo-alicatado-original' },
+      precio: 'ilustrativa-bano-muestras-porcelanico',
+      decisionA: 'ilustrativa-bano-cambio-banera-plato',
+      decisionB: 'ilustrativa-bano-completo-mueble-azul',
+      vida: 'ilustrativa-proceso-montaje-mueble-bano',
+    },
+  },
+};
+
 /** Datos listos para un <img> de una ilustrativa registrada, o undefined. */
 export function ilustrativa(id?: string) {
   if (!id) return undefined;
   const i = IMAGE_SLOTS.find(x => x.id === id && x.type === 'ilustrativa');
-  return i ? { src: `/${i.file}`, alt: i.alt, width: i.width, height: i.height } : undefined;
+  if (!i) return undefined;
+  const srcset = i.variants?.length
+    ? [...i.variants.map(w => `/${i.file.replace(/\.webp$/, `-${w}w.webp`)} ${w}w`), `/${i.file} ${i.width}w`].join(', ')
+    : undefined;
+  return { src: `/${i.file}`, alt: i.alt, width: i.width, height: i.height, srcset };
 }

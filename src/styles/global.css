@@ -1320,3 +1320,54 @@ a[style*="background: #A85535"]:hover {
 .srv-link:hover {
   text-decoration: underline;
 }
+
+/* ── 27. FOTOS EN LA COMBINADA ───────────────────────────────
+   Fotos ilustrativas de las combinadas servicio × zona (DEC-D43). Se asignan por
+   página en COMBINADA_IMAGES (src/data/images.ts); sin entrada, ninguna de estas
+   clases se usa y la página sale igual que antes. Sin radios ni sombras.
+   ──────────────────────────────────────────────────────────── */
+/* Velo del hero. El texto de la combinada ocupa una columna centrada de 56rem, no
+   la mitad izquierda como en la zona: el velo se mantiene denso hasta pasado el
+   centro y sólo se aclara en el último tercio, donde ya no hay texto. */
+.hero-img-overlay--combinada {
+  background: linear-gradient(to bottom, rgba(17,24,39,.66) 0%, rgba(17,24,39,.8) 100%);
+}
+@media (min-width: 1024px) {
+  .hero-img-overlay--combinada {
+    background: linear-gradient(to right,
+      rgba(17,24,39,.86) 0%, rgba(17,24,39,.8) 45%,
+      rgba(17,24,39,.66) 72%, rgba(17,24,39,.42) 100%);
+  }
+}
+
+/* Marco común: fondo cálido mientras carga, recorte por proporción. */
+.combinada-foto,
+.decision-card__foto,
+.vida-foto { overflow: hidden; background: #f0ede8; }
+.combinada-foto img,
+.decision-card__foto img,
+.vida-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Bajo un condicionante, a la medida del texto. */
+.combinada-foto--cond { margin-top: 1.25rem; aspect-ratio: 3 / 2; max-width: 32rem; }
+
+/* Precio local: texto a la izquierda, foto a la derecha desde tableta. */
+.combinada-foto--precio { aspect-ratio: 4 / 3; margin-top: 1.5rem; max-width: 28rem; }
+@media (min-width: 768px) {
+  .precio-local-grid { display: grid; grid-template-columns: 1fr 16rem; gap: 2.5rem; align-items: start; }
+  .precio-local-grid .combinada-foto--precio { margin-top: .375rem; max-width: none; }
+}
+
+/* Decisión A o B: la foto es la cabecera de la tarjeta, a sangre dentro del borde. */
+.decision-card__foto { aspect-ratio: 3 / 2; margin: -2rem -2rem 1.5rem; }
+@media (min-width: 768px) { .decision-card__foto { margin: -2.5rem -2.5rem 1.75rem; } }
+
+/* Cierre de la decisión con foto: párrafo y foto en dos columnas. */
+.combinada-foto--cierre { aspect-ratio: 3 / 2; margin-top: 1.5rem; max-width: 28rem; }
+@media (min-width: 768px) {
+  .decision-cierre--foto { display: grid; grid-template-columns: 1fr 18rem; gap: 2.5rem; align-items: center; }
+  .decision-cierre--foto .combinada-foto--cierre { margin-top: 0; max-width: none; }
+}
+
+/* Vida durante la obra: al pie de la columna izquierda, sobre fondo oscuro. */
+.vida-foto { aspect-ratio: 4 / 3; margin-top: 2rem; max-width: 26rem; background: rgba(255,255,255,.04); }

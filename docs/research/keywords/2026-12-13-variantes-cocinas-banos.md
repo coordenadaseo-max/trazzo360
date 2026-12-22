@@ -115,3 +115,77 @@ hay dato confirmado del proyecto. La de Leroy Merlin tampoco: se compararía con
 - Un competidor de San Fernando muestra en su ficha «Reforma de cocina 5.600 €» y «Reforma de
   baño 3.200 €». Los «desde 5.000 €» de cocina y «desde 2.800 €» de baño de `services.ts` quedan
   en la misma franja.
+
+---
+
+## 6. Cluster de Search Console por URL (añadido el 22-12-2026)
+
+El 13-12 el plan solo miró las búsquedas cercanas a la primera página. Aquí va el cluster
+completo: todas las búsquedas de cada URL entre el 13-09 y el 21-12, más las de la misma
+intención que caen en otras URL. Impresiones acumuladas y posición media. CSV en
+`~/Desktop/Datos-GSC-trazzo360-curar-contenido/api/2026-12-22-pagina-consulta.csv`.
+
+**Método de cobertura.** Se busca cada término en el contenido principal (`<main>` sin la
+navegación secundaria), no en toda la página: el menú y el pie dan falsos positivos.
+
+### Cocinas · San Fernando de Henares
+
+| Se trabajan aquí | Imp. | Pos. | En el texto |
+|---|---|---|---|
+| presupuesto reforma cocina san fernando de henares | 13 | 15,8 | sí (precio local) |
+| precio reforma cocina san fernando de henares | 11 | 9,5 | sí |
+| reforma(s) de cocina(s) san fernando de henares | 25 | 41 | sí |
+| empresa reforma cocinas san fernando de henares | 12 | 47,2 | **no: «empresa» no aparece** |
+| empresa de reformas de cocinas a medida en san fernando (cae en la zona) | 9 | 72,4 | «a medida» una vez |
+
+| Son de otra URL (no se trabajan aquí) | Imp. | URL dueña |
+|---|---|---|
+| reformas san fernando de henares · presupuesto reformas · reformistas | 42 | zona (DEC-C12) |
+| reforma integral (de piso) / presupuesto reforma integral san fernando | 28 | zona |
+| reformar piso san fernando de henares | 7 | `/reforma-pisos/san-fernando-de-henares/` |
+| precio / presupuesto reforma baño san fernando de henares | 15 | `/reforma-banos/san-fernando-de-henares/` |
+
+Más de la mitad de las impresiones de esta URL son de búsquedas ajenas. Google la ha tratado
+como página genérica de reformas en San Fernando, y eso ayuda a explicar por qué dejó de salir
+el 07-12, cuando la zona y la de integrales se reforzaron.
+
+### Baños · Torrejón de Ardoz
+
+| Se trabajan aquí | Imp. | Pos. | En el texto |
+|---|---|---|---|
+| reformas baños torrejon de ardoz (con y sin tilde, «torrejon» solo) | 234 | 69–74 | «reforma de baño» 9 veces; la forma plural «reformas de baños», ninguna |
+| reforma baño torrejon / torrejón de ardoz | 115 | 72–78 | sí |
+| reforma(s) de baños en torrejón de ardoz | 85 | 62–84 | en singular |
+| precio reforma baño torrejón de ardoz | 26 | 8,0 | sí |
+| presupuesto reforma baño torrejón de ardoz | 22 | 54,7 | sí |
+| empresa reforma baños torrejón de ardoz | 18 | 91,9 | **no** |
+| instalación de platos de ducha en torrejón | 24 | 96,0 | «plato de ducha» 3 veces, ninguna como instalación |
+| reformas de baño para chalets en torrejón de ardoz | 6 | 49,0 | **no: la página solo habla de bloques** |
+| servicio de reformas parciales de baños en torrejón | 1 | 97 | no |
+
+La zona también recibe «reformas baños torrejón de ardoz» (48 impresiones en total): es
+reparto, no canibalización grave, porque la zona enlaza a la combinada.
+
+### Cocinas · Torrejón de Ardoz
+
+| Se trabajan aquí | Imp. | Pos. | En el texto |
+|---|---|---|---|
+| reformas cocinas torrejon de ardoz | 55 | 49,9 | «reformas de cocina» una vez |
+| reforma cocina torrejón (de ardoz) | 39 | 42–52 | sí |
+| precio / presupuesto reforma cocina torrejón de ardoz | 26 | 7–11 | sí |
+| reformas de cocinas torrejón | 18 | 60 | sí |
+| empresa reforma cocinas torrejón de ardoz | 10 | 58,9 | una vez |
+
+Sin búsquedas ajenas relevantes: es la URL con el cluster más limpio de las tres.
+
+### Lectura
+
+- **El vocabulario principal ya está.** Las búsquedas de precio y presupuesto, que son las que
+  están en primera página, se trabajaron el 13-12. Las genéricas siguen en la posición 40–90
+  con las palabras ya en el texto: ahí pesa la autoridad (ficha de Google, enlaces externos,
+  dominio nuevo) más que el copy.
+- **Huecos reales:** «empresa» en cocinas San Fernando y baños Torrejón; la forma plural
+  «reformas de baños» en baños Torrejón; «instalar un plato de ducha» en la opción A; y el caso
+  de los chalets en Torrejón, que necesita un dato del titular antes de escribir nada.
+- **No se persigue cada variante literal.** Google trata igual singular y plural, con o sin
+  tilde, «torrejón» y «torrejón de ardoz». Repetir cada forma sería relleno (CLAUDE.md §6.9).

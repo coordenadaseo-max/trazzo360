@@ -1524,6 +1524,40 @@ Páginas: `/reforma-cocinas/san-fernando-de-henares/`, `/reforma-banos/torrejon-
   - Guadalajara: párrafo 5,3, rótulo 5,8, garantías 6,5, H1 5,7.
 - **Medición:** como en las demás zonas, el efecto esperable está en la búsqueda de imágenes y en la permanencia, no en posiciones.
 
+## 22-12-2026: segunda lectura, dos semanas después de DEC-C12
+
+Datos de la API hasta el 20-12. CSV en `~/Desktop/Datos-GSC-trazzo360-curar-contenido/api/2026-12-22-*`, fuera del repositorio. Comparación: semana del 30-11 al 06-12 contra la del 14-12 al 20-12.
+
+- **Sitio entero:** impresiones planas (483 → 494 al día; las cuatro últimas semanas, entre 483 y 544). Posición media de 70,3 a 70,8. **Primeros clics: 3** (16, 17 y 14-12). El único con búsqueda visible es «reformas corredor del henares» a la home, en posición 5.
+- **Pico del 14-12 (1.195 impresiones):** el mismo patrón que el del 09-12. Lo concentran las guías de baño, integral y cocina, la calculadora, las zonas de Guadalajara, Torrejón y Alcalá, y las combinadas de baños y cocinas de Torrejón. El 15-12 vuelve a 539. Sigue siendo una prueba de un día, no una subida asentada.
+- **Por familia (impresiones por semana):** guías 712 → 1.140, sobre todo por la guía de precio integral, que se queda en 23–102 al día; combinadas de pisos 116 → 296; integrales 791 → 476, con la posición media de 69 a 61; zonas 1.066 → 914. Las posiciones de las guías siguen en torno a 83.
+- **Prueba de DEC-C12, primeras señales a favor:**
+  - «reformas torrejón…»: antes salía sobre todo integrales (59 impresiones) y ahora sale la zona (45 contra 3).
+  - «reformas alcalá…»: ahora solo sale la zona (34). «reformas integrales alcalá»: la zona encabeza (30 contra 8).
+  - Guadalajara: sigue el reparto entre zona e integrales, con la combinada de pisos entrando (64).
+  - San Fernando va al revés: integrales le gana a la zona en «reformas san fernando» (35 contra 30).
+  - Coslada, Azuqueca, Meco y Camarma: volúmenes de una cifra, sin lectura posible.
+- **Las tres combinadas del 13-12 no se han vuelto a rastrear.** Según la inspección de URL por API, el último rastreo es del 22-11 (cocinas San Fernando), del 26-11 (baños Torrejón) y del 25-11 (cocinas Torrejón). Google aún no ha visto los bloques nuevos, y la lectura del 10-01 no tiene sentido hasta que lo haga. Sigue pendiente solicitar su indexación.
+- **Cocinas de San Fernando sin impresiones desde el 07-12** (59 en la semana anterior), aunque sigue indexada. Es anterior al cambio del 13-12. Su búsqueda principal era «reformas san fernando de henares», que ahora se reparten integrales y la zona. Se vigila en la próxima lectura.
+- **Conclusión:** sin mejora de tráfico todavía, pero el traspaso de DEC-C12 hacia la zona ya se ve en Torrejón y Alcalá. La medición formal sigue fijada para el 19-01 al 02-02.
+
+## 22-12-2026: fotos y dos correcciones en las tres combinadas del 13-12
+
+Páginas: `/reforma-cocinas/san-fernando-de-henares/`, `/reforma-banos/torrejon-de-ardoz/`, `/reforma-cocinas/torrejon-de-ardoz/`.
+
+- **Fotos:** seis ilustrativas por página (hero de fondo, condicionante, precio, las dos opciones de la decisión y vida durante la obra). Detalle en `docs/imagenes.md`; patrón en DEC-D43.
+- **Corrección 1, en las 47 combinadas de plantilla:** la pregunta frecuente de precio repetía literalmente el H2 de la sección de precio («¿Cuánto cuesta… en X?»). Pasa a «¿Desde qué precio parte… en X?». Cambia también en el schema `FAQPage`. La combinada estática de cocinas de Alcalá no se toca.
+- **Corrección 2, baños Torrejón:** la entradilla de la decisión enlaza a `/servicios/reforma-banos/#h-banera-ducha` con el anchor «cambio de bañera por plato de ducha». Es la búsqueda del hub según `keyword-map.md` (las combinadas la mencionan y enlazan); la investigación del 13-12 lo pedía y no se había hecho.
+- **Huecos del cluster de Search Console** (detalle en `docs/research/keywords/2026-12-13-variantes-cocinas-banos.md` §6):
+  - Baños Torrejón: la entradilla del hero abre con «Las reformas de baños en Torrejón de Ardoz» (la forma plural no aparecía y suma 234 impresiones); el precio local añade un consejo para comparar «empresas de reformas de baño en Torrejón»; la opción A dice «instalar un plato de ducha extraplano»; y una pregunta frecuente nueva sobre chalets y adosados, con el precio de 6–9 m² de `calculator.ts`. No nombra barrios con chalets: no hay dato confirmado.
+  - Cocinas San Fernando: el cierre de la decisión añade un consejo para comparar «empresas de reforma de cocinas en San Fernando».
+  - Title y H1, sin cambios: se mantienen para no mezclar su efecto con el del contenido.
+- **Chalets (dato del titular, 22-12):** en Torrejón están sobre todo en Los Fresnos, en Soto del Henares y en la zona nueva junto al polideportivo El Blume, en torno a la calle Valle del Cabriel, que seguirá creciendo con chalets y también con pisos. Entra en la pregunta frecuente de chalets y en el condicionante 1 de baños; Los Fresnos se añade a los barrios de Torrejón en `zones.ts`.
+- **Voz:** se reescriben los condicionantes de las tres páginas con un tono más cercano y de oficio, sin cambiar encabezados, datos, enlaces ni búsquedas. La experiencia sigue siendo «más de 15 años» (CLAUDE.md §0): el titular pidió la voz de alguien con 45 años de oficio, y eso se aplica al tono, no como cifra.
+- **Bloque nuevo «Qué materiales elegir»** en las tres páginas, seis consejos cada una, con el patrón de catálogo término/definición (DEC-D36), entre la decisión y la vida durante la obra.
+- **Imágenes:** variantes de 480 px (contenido) y 800 px (hero) servidas con `srcset` y `sizes`. De 537 KB a 203 KB en las variantes; a 390 px el navegador carga las ligeras.
+- **Efecto en la medición del 10-01:** todo esto entra antes de que Google rastree la versión del 13-12, así que forma parte del mismo cambio. Fuera de eso, el texto de las tres páginas no cambia salvo la frase del enlace y la pregunta. Las combinadas de control también reciben la corrección 1, así que la comparación entre grupos se mantiene. Lo que sí hay que hacer es **solicitar la indexación de las tres URL** tras publicar: siguen sin rastrear desde noviembre.
+
 ## Conclusiones
 
 Se rellena al cerrar cada prueba, con la fecha y con el dato que la sostiene.

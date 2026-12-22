@@ -66,7 +66,7 @@ export const ZONES = [
     desc: 'Municipio de referencia en el Corredor. Precio cerrado, presupuesto gratuito.',
     heroIntro: 'Si tienes un proyecto de reforma en Torrejón de Ardoz y estás valorando si tiene más sentido hacerlo de una sola vez o ir por fases, la visita técnica gratuita te da una respuesta concreta basada en el estado real de tu vivienda. Precio cerrado y plazo garantizado desde el primer día.',
     localAngle: 'cuenta con bloques de distintas épocas en barrios como Soto del Henares, Parque Cataluña y Las Veredillas, donde el estado de las instalaciones varía según la época de construcción y determina el alcance adecuado de cada reforma',
-    neighborhoods: ['Centro', 'Casco Antiguo', 'Soto del Henares', 'Parque Cataluña', 'Las Veredillas', 'San José', 'Fronteras', 'Cobos'],
+    neighborhoods: ['Centro', 'Casco Antiguo', 'Soto del Henares', 'Los Fresnos', 'Parque Cataluña', 'Las Veredillas', 'San José', 'Fronteras', 'Cobos'],
     m2BarrioNotes: [
       {
         barrio: 'Centro y Casco Antiguo',

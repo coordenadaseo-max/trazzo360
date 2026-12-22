@@ -1,10 +1,12 @@
 ---
 // «Vida durante la obra» en la combinada: patrón canónico DEC-D33, mismas clases que
 // los hubs de servicio. Los valores viven en global.css; aquí no hay estilos propios.
+// Foto opcional (DEC-D43) al pie de la columna izquierda. Sin foto, igual que antes.
 import type { VidaObra } from '../../data/content/extras';
 
-interface Props { vida: VidaObra }
-const { vida } = Astro.props;
+type Img = { src: string; alt: string; width: number; height: number; srcset?: string };
+interface Props { vida: VidaObra; img?: Img }
+const { vida, img } = Astro.props;
 ---
 <section class="py-20 lg:py-28 bg-[#111827]" aria-labelledby="h-vida-obra">
   <div class="max-w-6xl mx-auto px-4">
@@ -13,6 +15,11 @@ const { vida } = Astro.props;
         <h2 id="h-vida-obra" class="vida-title">{vida.titulo}</h2>
         <p class="vida-lead">{vida.lead}</p>
         {vida.nota && <p class="vida-note">{vida.nota}</p>}
+        {img && (
+          <div class="vida-foto">
+            <img src={img.src} srcset={img.srcset} sizes="(min-width: 900px) 416px, min(26rem, calc(100vw - 2rem))" alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+          </div>
+        )}
       </div>
       <div class="vida-right">
         <ul class="vida-list">

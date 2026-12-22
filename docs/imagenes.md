@@ -92,6 +92,24 @@ En cuanto añades el archivo al directorio y lanzas `npm run build`, se sustituy
 | `ilustrativa-servicio-reforma-pisos` | `img/ilustrativas/servicios/reforma-piso-salon-comedor-suelo-madera.webp` | ilustrativa | disponible | 400×300 | Salón comedor con suelo nuevo de madera clara, paredes recién pintadas y puertas blancas hacia el pasillo |
 | `ilustrativa-servicio-locales-comerciales` | `img/ilustrativas/servicios/reforma-local-comercial-tienda-ropa.webp` | ilustrativa | disponible | 400×300 | Tienda de ropa reformada con mostrador de madera, focos en carril y suelo porcelánico continuo |
 | `ilustrativa-servicio-comunidades-vecinos` | `img/ilustrativas/servicios/reforma-portal-comunidad-vecinos.webp` | ilustrativa | disponible | 400×300 | Portal de comunidad de vecinos reformado con buzones, zócalo de piedra, suelo porcelánico y escalera con pasamanos |
+| `ilustrativa-hero-combinada-cocina-azul-grisaceo` | `img/ilustrativas/cocinas/reforma-cocina-en-l-muebles-azul-grisaceo-ventana.webp` | ilustrativa | disponible | 1200×600 | Cocina reformada en L con muebles azul grisáceo… (en página: fondo decorativo, `alt=""`) |
+| `ilustrativa-cocina-mueble-abierto-bisagras` | `img/ilustrativas/cocinas/mueble-cocina-abierto-cuerpo-bisagras.webp` | ilustrativa | disponible | 800×600 | Mueble bajo de cocina abierto, con el interior y las bisagras a la vista… |
+| `ilustrativa-cocina-muestras-frentes-encimera` | `img/ilustrativas/cocinas/muestras-frentes-encimera-tiradores-cocina.webp` | ilustrativa | disponible | 800×600 | Muestras de frentes de cocina en blanco roto, verde y roble… |
+| `ilustrativa-cocina-cambio-frentes-verde` | `img/ilustrativas/cocinas/cambio-frentes-cocina-verde-oliva-frente-nuevo.webp` | ilustrativa | disponible | 800×533 | Cocina con frentes verde oliva recién colocados y una puerta nueva apoyada… |
+| `ilustrativa-cocina-completa-blanca-madera` | `img/ilustrativas/cocinas/reforma-cocina-completa-paralela-blanca-madera.webp` | ilustrativa | disponible | 800×533 | Cocina renovada por completo en dos frentes, con muebles blancos… |
+| `ilustrativa-proceso-cocina-provisional` | `img/ilustrativas/proceso/cocina-provisional-microondas-pasillo-protegido.webp` | ilustrativa | disponible | 800×600 | Mesa con microondas y cafetera montada como cocina provisional… |
+| `ilustrativa-hero-combinada-bano-ducha-madera` | `img/ilustrativas/banos/reforma-bano-ducha-mampara-corredera-mueble-madera.webp` | ilustrativa | disponible | 1200×600 | Baño reformado con porcelánico gris claro de gran formato… (en página: fondo decorativo, `alt=""`) |
+| `ilustrativa-bano-antiguo-alicatado-original` | `img/ilustrativas/banos/bano-antiguo-alicatado-original-mueble-madera.webp` | ilustrativa | disponible | 800×533 | Baño antiguo con alicatado beige de pieza pequeña y cenefa de flores… |
+| `ilustrativa-bano-muestras-porcelanico` | `img/ilustrativas/banos/muestras-porcelanico-azulejo-mueble-bano.webp` | ilustrativa | disponible | 800×533 | Muestras de porcelánico gris y crema, azulejo azul brillante… |
+| `ilustrativa-bano-cambio-banera-plato` | `img/ilustrativas/banos/cambio-banera-plato-ducha-alicatado-original.webp` | ilustrativa | disponible | 800×600 | Plato de ducha blanco con mampara corredera en el hueco de una antigua bañera… |
+| `ilustrativa-bano-completo-mueble-azul` | `img/ilustrativas/banos/reforma-bano-completo-mueble-azul-cajones.webp` | ilustrativa | disponible | 800×533 | Baño reformado por completo con mueble azul de dos cajones… |
+| `ilustrativa-proceso-montaje-mueble-bano` | `img/ilustrativas/proceso/montaje-mueble-bano-pasillo-protegido.webp` | ilustrativa | disponible | 800×533 | Montaje del mueble de lavabo en un baño casi terminado… |
+| `ilustrativa-hero-combinada-cocina-blanca-madera` | `img/ilustrativas/cocinas/reforma-cocina-en-l-blanca-madera-campana.webp` | ilustrativa | disponible | 1200×600 | Cocina reformada en L con muebles blancos y zócalo de madera… (en página: fondo decorativo, `alt=""`) |
+| `ilustrativa-cocina-placa-campana-granito` | `img/ilustrativas/cocinas/cocina-placa-induccion-campana-encimera-granito.webp` | ilustrativa | disponible | 800×600 | Placa de inducción sobre encimera de granito gris… |
+| `ilustrativa-cocina-cerrada-verde-salvia` | `img/ilustrativas/cocinas/reforma-cocina-cerrada-paralela-verde-salvia.webp` | ilustrativa | disponible | 800×600 | Cocina cerrada de dos frentes vista desde la puerta, con muebles verde salvia… |
+| `ilustrativa-cocina-abierta-peninsula` | `img/ilustrativas/cocinas/reforma-cocina-abierta-salon-peninsula-madera.webp` | ilustrativa | disponible | 800×600 | Cocina abierta al salón con península de madera… |
+| `ilustrativa-cocina-cristalera-corredera` | `img/ilustrativas/cocinas/cocina-cristalera-corredera-salon.webp` | ilustrativa | disponible | 800×533 | Cristalera corredera de perfil oscuro que separa el salón de la cocina… |
+| `ilustrativa-proceso-montaje-muebles-cocina` | `img/ilustrativas/proceso/montaje-muebles-cocina-en-obra.webp` | ilustrativa | disponible | 800×533 | Cocina en obra con los cuerpos de los muebles ya montados… |
 
 Las seis `ilustrativa-servicio-*` (08-12-2026) ilustran las tarjetas de «¿Qué quieres
 reformar?» en la home. El id termina en el slug de `SERVICES` y la home las busca por ese
@@ -147,6 +165,39 @@ archivo contenía sólo el bloque `VP8`, sin EXIF, XMP, ICC ni marca C2PA.
   momento de cambiar la carpintería exterior si las ventanas son las originales. Mide 800 px y
   se pinta a 848, como la de Coslada.
 - Las fotos de Camarma de Esteruelas y Meco siguen en `img/zonas/` sin colocar.
+
+**Combinadas servicio × zona servidas por `[servicio]/[barrio].astro`** (22-12-2026): las
+fotos se asignan en `COMBINADA_IMAGES` de `src/data/images.ts`, por servicio y zona, con seis
+posiciones posibles (hero de fondo, un condicionante, precio local, las dos tarjetas de la
+decisión A o B, el cierre de la decisión y la vida durante la obra). Una combinada sin entrada
+sale sin fotos. Estilos en `global.css` §27. Ver DEC-D43.
+
+Primeras tres, seis fotos cada una. Llegaron en `img/{servicio}/{zona}/`, que se deshizo: se
+renombraron sin municipio y se movieron a `img/ilustrativas/{cocinas,banos,proceso}/`. Cada
+archivo contenía sólo el bloque `VP8`, sin EXIF, XMP, ICC ni marca C2PA.
+
+- **Cocinas · San Fernando de Henares:** cocina en L azul grisáceo de fondo en el hero. El
+  mueble abierto con el cuerpo y las bisagras bajo el condicionante 1, que habla de abrir los
+  muebles para ver si aguantan. Las muestras de frentes y encimera junto al precio local. En la
+  decisión, el frente nuevo apoyado en el mueble viejo (opción A) y la cocina completa nueva
+  (opción B). La cocina provisional con el pasillo protegido en la vida durante la obra, que
+  describe exactamente eso.
+- **Baños · Torrejón de Ardoz:** baño con ducha y mueble de madera de fondo en el hero. El baño
+  antiguo con alicatado original bajo el condicionante 1, sobre los bloques de los 80. Las
+  muestras de porcelánico junto al precio. En la decisión, el plato de ducha nuevo con el
+  alicatado de siempre (A) y el baño completo con mueble azul (B). El montaje del mueble con el
+  pasillo protegido en la vida durante la obra.
+- **Cocinas · Torrejón de Ardoz:** cocina en L blanca y madera de fondo en el hero. Placa,
+  campana y encimera junto al precio local, que habla de si el cuadro aguanta inducción y horno.
+  En la decisión, la cocina cerrada (A) y la abierta con península (B); la cristalera corredera
+  junto al cierre, que nombra «un hueco con cristalera». El montaje de muebles en la vida
+  durante la obra. Esta página no lleva foto en los condicionantes: ninguna de las seis
+  ilustra el tabique.
+- **Variantes:** cada foto de contenido tiene una versión de 480 px y cada hero una de 800 px,
+  junto al original y con el sufijo `-480w` o `-800w`. Se declaran en el campo `variants` del
+  slot y `ilustrativa()` las devuelve como `srcset`; cada posición lleva su `sizes`. Se generaron
+  con sharp a calidad 78 y sin metadatos.
+- Las fotos de las combinadas de Coslada siguen en `img/{servicio}/coslada/` sin colocar.
 
 Las siete anteriores son fotos genéricas subidas directamente por el cliente (carpeta original
 `imagenes-nuevas/`, sept. 2026): sin localidad, sin autoría, sin metadata de obra. No van

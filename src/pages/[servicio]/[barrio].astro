@@ -9,7 +9,9 @@ import FaqAccordion from '../../components/ui/FaqAccordion.astro';
 import HeroTitle from '../../components/ui/HeroTitle.astro';
 import VidaObra from '../../components/combinada/VidaObra.astro';
 import DecisionAB from '../../components/combinada/DecisionAB.astro';
+import MaterialesCombinada from '../../components/combinada/MaterialesCombinada.astro';
 import { EXTRAS } from '../../data/content/extras';
+import { COMBINADA_IMAGES, ilustrativa } from '../../data/images';
 
 export const getStaticPaths: GetStaticPaths = () => {
   const staticOverrides = new Set(['reforma-cocinas/alcala-de-henares']);
@@ -90,6 +92,25 @@ const szc = SERVICE_ZONE_CONTENT[service.slug]?.[zone.slug];
 // Bloques opcionales (src/data/content/extras.ts). Sin entrada, no se pinta nada.
 const extras = EXTRAS[service.slug]?.[zone.slug] ?? {};
 
+// Fotos ilustrativas (src/data/images.ts · COMBINADA_IMAGES, DEC-D43). Sin entrada,
+// la combinada sale sin fotos y con el hero de siempre.
+const cImgs     = COMBINADA_IMAGES[service.slug]?.[zone.slug] ?? {};
+const heroImg   = ilustrativa(cImgs.hero);
+const condImg   = cImgs.condicion ? ilustrativa(cImgs.condicion.id) : undefined;
+const condPaso  = cImgs.condicion?.paso;
+const precioImg = ilustrativa(cImgs.precio);
+const decisionImgs = {
+  a:      ilustrativa(cImgs.decisionA),
+  b:      ilustrativa(cImgs.decisionB),
+  cierre: ilustrativa(cImgs.decisionCierre),
+};
+const vidaImg   = ilustrativa(cImgs.vida);
+// Con foto detrás, los textos del hero pasan a blanco casi pleno (como DEC-D42):
+// los grises translúcidos de siempre se perderían sobre las zonas claras de la foto.
+const hc = heroImg
+  ? { rotulo: 'rgba(255,255,255,.92)', intro: '#fff', etiqueta: 'rgba(255,255,255,.85)', nota: 'rgba(255,255,255,.85)', filete: 'rgba(255,255,255,.2)' }
+  : { rotulo: 'rgba(255,255,255,.38)', intro: 'rgba(255,255,255,.6)', etiqueta: 'rgba(255,255,255,.3)', nota: 'rgba(255,255,255,.3)', filete: 'rgba(255,255,255,.08)' };
+
 // Nivel de especificidad de esta intersección (src/data/content/levels.ts).
 // Sólo S1 tiene tesis escrita: para S2 y S3 el propio fichero prohíbe inventarla,
 // así que el nivel se lee para mostrarla, no para fabricar contenido donde no lo hay.
@@ -119,7 +140,9 @@ const GUIDE_BY_SERVICE: Record<string, { href: string; label: string }> = {
 const guide = GUIDE_BY_SERVICE[service.slug];
 
 const priceFaq = {
-  q: `¿Cuánto cuesta ${costar} en ${zone.name}?`,
+  // No repite el H2 de la sección de precio («¿Cuánto cuesta… en X?»): eran dos
+  // encabezados idénticos en la misma página, en las 47 combinadas de plantilla.
+  q: `¿Desde qué precio parte ${costar} en ${zone.name}?`,
   a: `${costar.charAt(0).toUpperCase() + costar.slice(1)} en ${zone.name} parte desde ${service.priceFrom}€ (${service.priceDesc}). El precio exacto depende del alcance y los materiales; lo recibes cerrado y sin letra pequeña tras la visita técnica gratuita.`,
 };
 const faqs = [priceFaq, ...(SERVICE_ZONE_FAQS[service.slug]?.[zone.slug] ?? [])];
@@ -214,34 +237,41 @@ const breadcrumbSchema = {
   </nav>
 
   <!-- ── 1. Hero ─────────────────────────────────────────────────────────── -->
-  <section class="bg-[#111827] py-20 lg:py-28" aria-labelledby="h-hero">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+  <section class="bg-[#111827] py-20 lg:py-28" style="position:relative" aria-labelledby="h-hero">
+    {heroImg && (
+      <div class="hero-img-wrap" aria-hidden="true">
+        <img src={heroImg.src} srcset={heroImg.srcset} sizes="100vw" alt="" class="hero-img"
+             loading="eager" fetchpriority="high" decoding="async" width={heroImg.width} height={heroImg.height} />
+        <div class="hero-img-overlay hero-img-overlay--combinada"></div>
+      </div>
+    )}
+    <div class:list={['max-w-4xl mx-auto px-4 sm:px-6', { 'hero-texto': heroImg }]} style="position:relative;z-index:1">
 
-      <p class="font-bold block leading-snug mb-5" style="font-size:clamp(.75rem,1.35vw,.9375rem);letter-spacing:0.02em;color:rgba(255,255,255,.38)">
+      <p class="font-bold block leading-snug mb-5" style={`font-size:clamp(.75rem,1.35vw,.9375rem);letter-spacing:0.02em;color:${hc.rotulo}`}>
         {service.title} · {zone.name}
       </p>
       <HeroTitle lines={[h1Text]} class="h1-hero--combinada" />
 
-      <p class="leading-relaxed mt-7 max-w-2xl" style="font-size:1rem;color:rgba(255,255,255,.6)">
+      <p class="leading-relaxed mt-7 max-w-2xl" style={`font-size:1rem;color:${hc.intro}`}>
         {szc?.intro ?? service.headline}
       </p>
 
       <!-- Stats row -->
-      <dl class="flex flex-wrap gap-x-8 gap-y-3 mt-8 pt-8" style="border-top:1px solid rgba(255,255,255,.08)">
+      <dl class="flex flex-wrap gap-x-8 gap-y-3 mt-8 pt-8" style={`border-top:1px solid ${hc.filete}`}>
         <div>
-          <dt class="font-black text-xs uppercase tracking-widest" style="color:rgba(255,255,255,.3)">Desde</dt>
+          <dt class="font-black text-xs uppercase tracking-widest" style={`color:${hc.etiqueta}`}>Desde</dt>
           <dd class="font-black text-white" style="font-size:1.5rem;letter-spacing:-0.02em">{service.priceFrom} €</dd>
-          <dd class="font-bold text-xs" style="color:rgba(255,255,255,.3)">{service.priceDesc}</dd>
+          <dd class="font-bold text-xs" style={`color:${hc.nota}`}>{service.priceDesc}</dd>
         </div>
         <div>
-          <dt class="font-black text-xs uppercase tracking-widest" style="color:rgba(255,255,255,.3)">Precio</dt>
+          <dt class="font-black text-xs uppercase tracking-widest" style={`color:${hc.etiqueta}`}>Precio</dt>
           <dd class="font-black text-white" style="font-size:1.5rem;letter-spacing:-0.02em">Cerrado</dd>
-          <dd class="font-bold text-xs" style="color:rgba(255,255,255,.3)">por contrato</dd>
+          <dd class="font-bold text-xs" style={`color:${hc.nota}`}>por contrato</dd>
         </div>
         <div>
-          <dt class="font-black text-xs uppercase tracking-widest" style="color:rgba(255,255,255,.3)">Garantía</dt>
+          <dt class="font-black text-xs uppercase tracking-widest" style={`color:${hc.etiqueta}`}>Garantía</dt>
           <dd class="font-black text-white" style="font-size:1.5rem;letter-spacing:-0.02em">2 años</dd>
-          <dd class="font-bold text-xs" style="color:rgba(255,255,255,.3)">sobre la ejecución</dd>
+          <dd class="font-bold text-xs" style={`color:${hc.nota}`}>sobre la ejecución</dd>
         </div>
       </dl>
 
@@ -285,6 +315,12 @@ const breadcrumbSchema = {
                     ? <p class="text-gray-500 leading-relaxed mt-3" style="font-size:.9375rem" set:html={renderBody(p, zone.slug)} />
                     : <p class="text-gray-500 leading-relaxed mt-3" style="font-size:.9375rem">{p.text}</p>
                 ))}
+                {condImg && condPaso === i + 1 && (
+                  <div class="combinada-foto combinada-foto--cond">
+                    <img src={condImg.src} srcset={condImg.srcset} sizes="(min-width: 640px) 512px, calc(100vw - 2rem)"
+                         alt={condImg.alt} width={condImg.width} height={condImg.height} loading="lazy" decoding="async" />
+                  </div>
+                )}
               </div>
             </li>
           ))}
@@ -312,8 +348,16 @@ const breadcrumbSchema = {
           El precio exacto depende del alcance, los materiales y el estado de las instalaciones previas. Lo recibes por escrito tras la visita técnica gratuita.
         </p>
         {extras.precioLocal && (
-          <div class="space-y-4 text-gray-600 leading-relaxed mb-8" style="font-size:1rem;max-width:62ch">
-            {extras.precioLocal.map(t => <p>{t}</p>)}
+          <div class:list={['mb-8', { 'precio-local-grid': precioImg }]}>
+            <div class="space-y-4 text-gray-600 leading-relaxed" style="font-size:1rem;max-width:62ch">
+              {extras.precioLocal.map(t => <p>{t}</p>)}
+            </div>
+            {precioImg && (
+              <div class="combinada-foto combinada-foto--precio">
+                <img src={precioImg.src} srcset={precioImg.srcset} sizes="(min-width: 768px) 256px, min(28rem, calc(100vw - 2rem))"
+                     alt={precioImg.alt} width={precioImg.width} height={precioImg.height} loading="lazy" decoding="async" />
+              </div>
+            )}
           </div>
         )}
 
@@ -360,8 +404,9 @@ const breadcrumbSchema = {
   )}
 
   <!-- ── 3b. Bloques opcionales: decisión A o B y vida durante la obra ────── -->
-  {extras.decision && <DecisionAB decision={extras.decision} />}
-  {extras.vida && <VidaObra vida={extras.vida} />}
+  {extras.decision && <DecisionAB decision={extras.decision} imgs={decisionImgs} />}
+  {extras.materiales && <MaterialesCombinada materiales={extras.materiales} />}
+  {extras.vida && <VidaObra vida={extras.vida} img={vidaImg} />}
 
   <!-- ── 4. Barrios ─────────────────────────────────────────────────────── -->
   <section class="py-14 bg-white" aria-labelledby="h-barrios">

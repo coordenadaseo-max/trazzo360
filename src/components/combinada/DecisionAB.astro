@@ -1,20 +1,44 @@
 ---
 // «Decisión A o B» en la combinada: patrón canónico DEC-D34, mismas clases que los
 // hubs de servicio. La tarjeta oscura (b) es la protagonista.
+// Fotos opcionales (DEC-D43): cabecera de cada tarjeta y una junto al cierre. Sin
+// fotos, el bloque sale exactamente igual que antes.
 import type { DecisionAB } from '../../data/content/extras';
 
-interface Props { decision: DecisionAB }
-const { decision } = Astro.props;
+type Img = { src: string; alt: string; width: number; height: number; srcset?: string };
+// Ancho real de la foto en cada posición, para que el navegador elija la variante justa.
+const SIZES_TARJETA = '(min-width: 896px) 422px, (min-width: 768px) 50vw, calc(100vw - 2rem)';
+const SIZES_CIERRE = '(min-width: 768px) 288px, min(28rem, calc(100vw - 2rem))';
+interface Props {
+  decision: DecisionAB;
+  imgs?: { a?: Img; b?: Img; cierre?: Img };
+}
+const { decision, imgs = {} } = Astro.props;
 const { a, b } = decision;
+
+// Enlace contextual opcional dentro de la entradilla: sólo el texto del enlace es <a>.
+const lnk = decision.introLink;
+const [introAntes, introDespues] = lnk && decision.intro.includes(lnk.text)
+  ? decision.intro.split(lnk.text, 2)
+  : [decision.intro, undefined];
 ---
 <section class="py-20 bg-white" aria-labelledby="h-decision">
   <div class="max-w-4xl mx-auto px-4 sm:px-6">
     <p class="eyebrow text-[#A85535] mb-4">{decision.eyebrow}</p>
     <h2 id="h-decision" class="h4-block mb-6 reveal" style="letter-spacing:-0.02em">{decision.titulo}</h2>
-    <p class="text-gray-600 leading-relaxed mb-8" style="font-size:1rem;max-width:62ch">{decision.intro}</p>
+    <p class="text-gray-600 leading-relaxed mb-8" style="font-size:1rem;max-width:62ch">
+      {introAntes}{introDespues !== undefined && lnk && (
+        <><a href={lnk.href} class="text-[#A85535] hover:underline font-medium">{lnk.text}</a>{introDespues}</>
+      )}
+    </p>
 
     <div class="decision-grid">
       <div class="decision-card decision-card--light">
+        {imgs.a && (
+          <div class="decision-card__foto">
+            <img src={imgs.a.src} srcset={imgs.a.srcset} sizes={SIZES_TARJETA} alt={imgs.a.alt} width={imgs.a.width} height={imgs.a.height} loading="lazy" decoding="async" />
+          </div>
+        )}
         <p class="decision-card__eyebrow">{a.eyebrow}</p>
         <h3 class="decision-card__title">{a.title}</h3>
         <ul class="decision-list">
@@ -23,6 +47,11 @@ const { a, b } = decision;
         <p class="decision-card__price">{a.price}</p>
       </div>
       <div class="decision-card decision-card--dark">
+        {imgs.b && (
+          <div class="decision-card__foto">
+            <img src={imgs.b.src} srcset={imgs.b.srcset} sizes={SIZES_TARJETA} alt={imgs.b.alt} width={imgs.b.width} height={imgs.b.height} loading="lazy" decoding="async" />
+          </div>
+        )}
         <p class="decision-card__eyebrow">{b.eyebrow}</p>
         <h3 class="decision-card__title">{b.title}</h3>
         <ul class="decision-list decision-list--dark">
@@ -33,7 +62,14 @@ const { a, b } = decision;
     </div>
 
     {decision.cierre && (
-      <p class="text-gray-600 leading-relaxed mt-8" style="font-size:1rem;max-width:62ch">{decision.cierre}</p>
+      <div class:list={['mt-8', { 'decision-cierre--foto': imgs.cierre }]}>
+        <p class="text-gray-600 leading-relaxed" style="font-size:1rem;max-width:62ch">{decision.cierre}</p>
+        {imgs.cierre && (
+          <div class="combinada-foto combinada-foto--cierre">
+            <img src={imgs.cierre.src} srcset={imgs.cierre.srcset} sizes={SIZES_CIERRE} alt={imgs.cierre.alt} width={imgs.cierre.width} height={imgs.cierre.height} loading="lazy" decoding="async" />
+          </div>
+        )}
+      </div>
     )}
   </div>
 </section>

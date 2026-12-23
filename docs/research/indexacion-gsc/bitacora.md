@@ -1558,6 +1558,81 @@ Páginas: `/reforma-cocinas/san-fernando-de-henares/`, `/reforma-banos/torrejon-
 - **Imágenes:** variantes de 480 px (contenido) y 800 px (hero) servidas con `srcset` y `sizes`. De 537 KB a 203 KB en las variantes; a 390 px el navegador carga las ligeras.
 - **Efecto en la medición del 10-01:** todo esto entra antes de que Google rastree la versión del 13-12, así que forma parte del mismo cambio. Fuera de eso, el texto de las tres páginas no cambia salvo la frase del enlace y la pregunta. Las combinadas de control también reciben la corrección 1, así que la comparación entre grupos se mantiene. Lo que sí hay que hacer es **solicitar la indexación de las tres URL** tras publicar: siguen sin rastrear desde noviembre.
 
+## 22-12-2026: solicitud de indexación de las tres combinadas y la zona de Torrejón
+
+El titular solicita en Search Console la indexación de 4 URL, el mismo día de la publicación (commit `9e01d26`, comprobado en producción):
+
+- `/reforma-banos/torrejon-de-ardoz/`
+- `/reforma-cocinas/torrejon-de-ardoz/`
+- `/reforma-cocinas/san-fernando-de-henares/`
+- `/zonas/torrejon-de-ardoz/`
+
+**Por qué estas:**
+- **Las tres combinadas** reciben juntos los cambios del 13-12 y los del 22-12: fotos, bloque de materiales, voz reescrita, términos del cluster y pregunta de chalets. Google no las rastreaba desde noviembre (22-11, 25-11 y 26-11), así que lee todo de una vez.
+- **La zona de Torrejón** suma Los Fresnos a sus barrios.
+
+**Qué no se solicita:** las otras 44 combinadas de plantilla. Solo cambia en ellas la pregunta frecuente de precio, que ya no repite el H2. Google la recogerá en su rastreo normal.
+
+**Qué comprobar:**
+- Hacia el 24-12, en «Inspeccionar URL», que las tres combinadas muestren un rastreo posterior al 22-12. En la prueba del 22-11, las páginas solicitadas se indexaron en el día.
+- La lectura de resultados sigue fijada hacia el 10-01. Se mira si suben las búsquedas genéricas de cada página («reformas baños torrejón de ardoz», «reforma cocina torrejón», «reformas de cocinas san fernando de henares»), si Cocinas San Fernando vuelve a tener impresiones y si aparecen búsquedas de chalets o de materiales. Control: las combinadas de baños y cocinas de Coslada y baños de San Fernando.
+
+## 23-12-2026: la home y el cluster «Corredor del Henares» (DEC-C15)
+
+**Hallazgo.** Un análisis externo de los CSV de Search Console proponía crear `/zonas/corredor-del-henares/` como página padre de las 8 ciudades. Al cruzar página × consulta (API, 13-09 a 21-12) aparece otra cosa: el cluster ya tiene dueño, la home, pero lo compartía con `/servicios/reformas-integrales/`, cuyo title era «Reformas Integrales en el Corredor del Henares».
+
+| Consulta | Home (impr · pos) | Hub de integrales (impr · pos) |
+|---|---|---|
+| reformas integrales corredor del henares | 5 · 37,4 | 61 · 57,4 |
+| reformas en el corredor del henares | 13 · 19,3 | 50 · 21,2 |
+| reformas corredor del henares | 26 · 12,0 (2 clics) | 35 · 43,5 |
+| empresa de reformas corredor del henares | 15 · 6,5 | 23 · 40,7 |
+| zonas reformas corredor del henares | 10 · 14,0 | 20 · 67,5 |
+| dónde contratar reformas en el corredor del henares | 10 · 21,4 | 17 · 28,8 |
+
+El hub recibe unas dos terceras partes de las impresiones; la home sale mejor colocada en las seis.
+
+**Qué se hace:**
+- **Hub de integrales:** sólo el title, que pasa a «Reformas integrales: precio cerrado y plazo fijo | Trazzo360». H1, meta y schema sin tocar.
+- **Home:** title y H1 sin tocar. El H2 de zonas lleva «Zonas de reformas en el Corredor del Henares» como rótulo dentro del encabezado. La FAQ de cobertura pasa a ser «¿Cómo elegir empresa de reformas en el Corredor del Henares?». La entradilla del hero se reescribe. Las tarjetas de zona pasan al patrón de §7.1.
+- **Home, el mismo día, copy y datos:** voz reescrita (persona responsable, vida durante la obra, resultado cotidiano), el puente precio cerrado e imprevistos de §6.5, CTA con textos distintos hacia `/contacto/` (resuelve DT-F09 en la home) y tres precios de la tabla corregidos contra `calculator.ts` (acabados 70 m² 21.000 → 24.500 €; local «50 m²» → «hasta 20 m²» con sus 8.000 €; comunidad 4.900 → 6.000 €). La FAQ de partidas pasa de «instalaciones 25–35 %» a los porcentajes de la calculadora.
+
+**Efecto en la medición:** el hub de integrales está en la lectura del 19-01 al 02-02. El titular decidió no esperar: su title cambia dentro de esa ventana y hay que leerlo así.
+
+**Cómo se llegó al copy.** Revisión de la home con la skill `copywriter-seo` en modo sólo lectura, a petición expresa del titular (no está en la tabla de skills permitidas de CLAUDE.md §11; no escribió ningún fichero). Salieron 18 puntos. Una primera tanda de propuestas cumplía las reglas pero sonaba seca; el titular recordó la pauta de las tres combinadas del 22-12 (cercano, empático, con oficio visible) y se reescribió todo en ese registro. La pauta queda guardada en la memoria de Claude.
+
+**Copy de la home, punto por punto:**
+- **Hero:** entradilla que arranca por lo que agota de una reforma (perseguir al fontanero, decidir con prisas, el presupuesto que no lo incluía todo). Señal junto al CTA: «Sin compromiso · Viene el responsable de obra, no un comercial».
+- **Bloque de confianza:** entradilla nueva (quién viene a la visita, quién cierra el precio, quién entrega las llaves) y lista «Cómo coordinamos tu reforma» reescrita con acciones concretas en lugar de fórmulas («Seguimiento de plazos con comunicación constante» y similares).
+- **Precio cerrado e imprevistos:** el bloque «El precio que ves es el precio que firmas» pasa a «El precio que firmas es el que pagas», con el puente de CLAUDE.md §6.5: qué se mira en la visita, qué puede aparecer al abrir, quién llama y que no se hace nada sin el sí del cliente.
+- **Proceso:** paso 01 con el responsable en la visita (cuadro, llave de paso, alicatado que suena hueco); paso 03 con la vida durante la obra (protección de portal y ascensor, aviso de horario, limpieza diaria, días de demolición, baño único); paso 04 con el repaso estancia por estancia antes de firmar la conformidad (confirmado por el titular).
+- **CTA final:** párrafo de resultado cotidiano. El H2 «¿Listo para reformar?» no se toca.
+- **Zonas:** descripciones nuevas de Torrejón, Alcalá, Coslada y San Fernando con barrios y décadas de `zones.ts`. Se quitan «Zona prioritaria de actuación» de Alcalá (contradecía CLAUDE.md §0: el municipio principal es Torrejón), «potencial de redistribución sin ampliar el presupuesto» de Coslada y «buen estado estructural» de San Fernando, que no tenían respaldo.
+- **FAQ:** la primera ya no empieza por «Depende». Las cuatro de precio llevan «orientativos y sujetos a visita técnica».
+- **Repeticiones:** «visita (técnica) gratuita» aparecía 10 veces y «precio/presupuesto cerrado» 7; se reducen variando la redacción.
+
+**Decisiones de implementación:**
+- **Tarjeta de Alcalá:** se le quita el borde terracota y el tamaño mayor en lugar de pasarlos a Torrejón, porque `VISUAL-ROLLOUT-MAP.md` no admite ese acento en tarjetas. Las cuatro tarjetas pesan igual y Torrejón va primero.
+- **Rótulo del H2 de zonas:** en gris `#9CA3AF`, no en terracota: el terracota sobre `#111827` da 3,4:1, por debajo de AA en texto pequeño. Lleva un «: » sólo para lectores de pantalla.
+- **Presupuesto en 48 h:** se mantiene porque `PRODUCT.md` lo recoge en el flujo de conversión.
+- **Cobertura:** se mantiene lo que decía la página («municipios adyacentes») a la espera del titular, porque contradice `PRODUCT.md` (ver pendientes).
+
+**Verificación:** `npm run build` (77 páginas, una del laboratorio sin versionar) y `npm run audit` en verde; único aviso, la 404 sin enlaces entrantes. En la página compilada: un H1, encabezados sin saltos, 0 em-dash visibles, title y meta de la home intactos, cuatro anchors distintos hacia `/contacto/` y las 6 preguntas del FAQPage iguales al texto visible. Revisión visual con Playwright a 1440 y 390 px, sin desbordamiento horizontal.
+
+**Pendiente del titular (hechos de negocio, no se tocan sin respuesta):**
+1. **Fotos de «Proyectos reales»:** cinco parejas antes/después sin registrar en `images.ts`, dos fuera del Corredor (Ajalvir, Madrid). La empresa no tiene obras realizadas (CLAUDE.md §0) y PV-03 sigue abierta. La home recibe 25 impresiones de «reformas de buhardillas corredor del henares» en posición 21,8, casi seguro por la foto «Buhardilla · Ajalvir».
+2. **FAQ de plazos:** «si hay retrasos por causas propias, compensamos económicamente» no figura entre las garantías de §0 ni en `trust.ts`.
+3. **Zona de trabajo:** `PRODUCT.md` dice «exclusivamente los 8 municipios»; la home dice además «municipios adyacentes» en la FAQ y en la nota bajo el CTA de zonas.
+
+**Deuda detectada y no tocada:**
+- La home no usa `Btn.astro` (DEC-D38): sus botones siguen escritos a mano. Migrarlos cambia el aspecto; va aparte.
+- Los botones de las zonas secundarias (Guadalajara, Azuqueca, Meco, Camarma) tienen como anchor el municipio pelado, contra CLAUDE.md §4.
+- El H1, la meta y el `name` del schema del hub de integrales siguen diciendo «en el Corredor del Henares».
+
+**Qué comprobar:**
+- Tras el rastreo, en «Inspeccionar URL», que la home y el hub muestren la versión del 23-12. Conviene solicitar la indexación de las dos.
+- Hacia mediados de enero, con el mismo cruce página × consulta: si las seis consultas de la tabla pasan a la home y si su posición se mantiene. Si el hub sigue llevándose impresiones del cluster, el siguiente paso es su H1 (decisión aparte, ver DEC-C15).
+
 ## Conclusiones
 
 Se rellena al cerrar cada prueba, con la fecha y con el dato que la sostiene.

@@ -15,37 +15,44 @@ const procesoImg = IMAGE_SLOTS.find(i => i.id === 'ilustrativa-proceso-vivienda-
 const serviceImg = (slug: string) =>
   IMAGE_SLOTS.find(i => i.id === `ilustrativa-servicio-${slug}` && i.type === 'ilustrativa');
 
+// Torrejón va primero: es el municipio principal (CLAUDE.md §0). Las cuatro tarjetas
+// pesan igual; el acento terracota no se usa en tarjetas (VISUAL-ROLLOUT-MAP).
+const primaryZoneOrder = ['torrejon-de-ardoz', 'alcala-de-henares', 'coslada', 'san-fernando-de-henares'];
+const primaryZones = ZONES
+  .filter(z => z.primary)
+  .sort((a, b) => primaryZoneOrder.indexOf(a.slug) - primaryZoneOrder.indexOf(b.slug));
+
 const primaryZoneDescs: Record<string, string> = {
-  'alcala-de-henares': 'Zona prioritaria de actuación. Trabajamos en toda la ciudad: El Val, El Ensanche, Nueva Alcalá y el centro histórico. Reformas integrales de pisos de los setenta y ochenta que necesitan instalaciones completamente nuevas, así como chalets y adosados en las urbanizaciones del extrarradio que buscan redistribución y acabados de calidad.',
-  'torrejon-de-ardoz': 'Una de nuestras principales zonas de servicio. El parque de vivienda de Torrejón concentra muchos pisos de los ochenta con instalaciones envejecidas que requieren reforma integral. Reformas de cocinas, baños y rehabilitación completa de viviendas son los trabajos más frecuentes.',
-  'coslada': 'Reformas de pisos medianos donde cocinas y baños concentran la mayor parte del trabajo. Muchas viviendas de Coslada tienen un potencial de redistribución que aprovechamos sin ampliar el presupuesto. Visita técnica gratuita en toda la ciudad.',
-  'san-fernando-de-henares': 'Reformas integrales de vivienda y trabajos en comunidades de vecinos: portales, escaleras y fachadas. San Fernando tiene un parque residencial de los años ochenta y noventa en buen estado estructural pero con instalaciones eléctricas y de fontanería que piden renovación completa.',
+  'torrejon-de-ardoz': 'Nuestro municipio principal. En los pisos del Centro y del Casco Antiguo, la fontanería y el cuadro eléctrico suelen llevar décadas sin tocarse, y conviene saberlo antes de elegir azulejo. En Soto del Henares, construido a partir de 2006, la obra va a lo que el uso desgasta: la bañera que ya no quieres, la cocina, los suelos.',
+  'alcala-de-henares': 'En los bloques de los años 70 y 80 de El Val y el Barrio del Pilar, el cuadro eléctrico es casi siempre lo primero que miramos. En La Garena y Espartales la vivienda es más nueva y la reforma suele quedarse en acabados. Si tienes un inquilino esperando, ahí el plazo pesa tanto como el precio.',
+  'coslada': 'Pisos medianos en los que la cocina y el baño se llevan casi todo el trabajo. En los bloques de los 80 de Valleaguado y Ciudad 70, muchas cocinas son cerradas y el pasillo se come metros: a veces mover un tabique cambia la casa entera. En la visita te decimos si el tuyo lo permite, si esa pared es de carga y cuánto supone.',
+  'san-fernando-de-henares': 'Pisos y comunidades de vecinos: portales, escaleras y fachadas. En el Centro y el Casco hay pisos de los años 60 a 80 con la electricidad y la fontanería pidiendo relevo. Si tu cuadro no tiene diferencial o los enchufes no tienen toma de tierra, esa es la señal. En Parque Roma, más reciente, la obra suele centrarse en baño y cocina.',
 };
 
 const faqs = [
   {
     q: '¿Cuánto puede costar reformar un piso de 100 m²?',
-    a: 'Depende del alcance. Una reforma de acabados en un piso de 100 m² (suelos, pintura, baño, cocina, conservando las instalaciones existentes) oscila entre 35.000 € y 80.000 € (350–800 €/m² según calidades). Si las instalaciones necesitan renovación, el precio de una reforma integral esencial parte de 65.000€ (650 €/m²). Precios sin IVA; el presupuesto cerrado se entrega tras la visita técnica gratuita.',
+    a: 'Entre 35.000 y 80.000 € si se conservan las instalaciones y la reforma es de acabados (suelos, pintura, baño y cocina): de 350 a 800 €/m² según calidades. Lo que de verdad mueve el precio es si la fontanería y la electricidad pueden quedarse. En un piso de los 70 u 80 que nunca se ha tocado, a menudo conviene cambiarlas, y entonces hablamos de reforma integral, desde 65.000 € (650 €/m²). Son precios orientativos, sin IVA y sujetos a visita técnica: el precio cerrado te lo damos con el piso visto.',
   },
   {
     q: '¿Qué puedo reformar con 20.000€?',
-    a: 'Con 20.000€ y las instalaciones en buen estado puedes renovar suelos, pintura y puertas en un piso de 45–55 m² en calidad esencial, o hacer un baño y una cocina completos en calidad esencial (9.500–14.000 €). Para una reforma integral con instalaciones nuevas de ese tamaño, el punto de partida está en 32.000–40.000€. En la visita gratuita determinamos el alcance real según el estado actual de la vivienda. Precios sin IVA.',
+    a: 'Con 20.000 € y las instalaciones en buen estado puedes renovar suelos, pintura y puertas en un piso de 45–55 m² en calidad esencial, o hacer un baño de 4–6 m² y una cocina de 8–12 m² en calidad esencial (9.500–14.000 €). Una integral con instalaciones nuevas no entra: en un piso de 50 m² parte de 32.500 €. En la visita vemos qué puede quedarse y qué no, y con eso ajustamos el alcance a lo que quieres gastar. Precios orientativos, sin IVA y sujetos a visita técnica.',
   },
   {
     q: '¿Qué es lo más caro en una reforma?',
-    a: 'Las partidas más costosas son las instalaciones (fontanería y electricidad completas representan el 25–35% del presupuesto total), seguidas de los revestimientos (alicatados, pavimentos y carpintería). En una reforma integral, renovar las instalaciones ocultas es lo que más encarece porque requiere abrir paredes y suelos. Por eso el presupuesto tiene que contemplarlas antes de firmar, no descubrirlas a mitad de obra.',
+    a: 'En una reforma integral, la partida más grande son las instalaciones: electricidad y fontanería rondan el 22 % del presupuesto, seguidas de revestimientos y pavimentos (20 %) y carpintería (16 %). Son también las que más encarecen si se descubren tarde, porque obligan a abrir paredes y suelos ya terminados. Por eso conviene que el presupuesto las contemple antes de firmar, no a mitad de obra. En un baño, en cambio, lo que más pesa es el alicatado y el solado (28 %). Porcentajes orientativos.',
   },
   {
     q: '¿Qué se puede reformar con 40.000€?',
-    a: 'Con 40.000€ puedes hacer una reforma de acabados en calidad media en un piso de 65–85 m² con instalaciones en buen estado: suelos, baño, cocina, carpintería y pintura. No alcanza para una reforma integral con instalaciones nuevas de ese tamaño, que parte de 45.500€ para 70 m² en calidad esencial. En la visita gratuita determinamos si las instalaciones permiten afrontar solo los acabados o si conviene contemplar la integral desde el principio. Precios sin IVA.',
+    a: 'Con 40.000 € puedes hacer una reforma de acabados en calidad media en un piso de 65–85 m² con las instalaciones en buen estado: suelos, baño, cocina, carpintería y pintura. No llega para una integral con instalaciones nuevas de ese tamaño, que parte de 45.500 € para 70 m² en calidad esencial. Al revisar el cuadro y la fontanería te decimos si basta con los acabados o si te conviene la integral desde el principio, para no pagar dos veces la misma pared. Precios orientativos, sin IVA y sujetos a visita técnica.',
   },
   {
     q: '¿Cuánto tarda una reforma integral en el Corredor del Henares?',
     a: 'Entre 10 y 20 semanas para un piso de 70–90 m², según calidades: de 10 a 14 en calidad esencial. Fijamos la fecha de entrega en el contrato y la cumplimos. Si hay retrasos por causas propias, compensamos económicamente.',
   },
   {
-    q: '¿Trabajáis en toda la zona del Corredor del Henares?',
-    a: 'Sí. Cubrimos Alcalá de Henares, Torrejón de Ardoz, Coslada, San Fernando de Henares, Guadalajara, Azuqueca de Henares, Meco, Camarma de Esteruelas y municipios adyacentes. Profesionales de confianza en toda la zona, sin desplazamientos adicionales.',
+    q: '¿Cómo elegir empresa de reformas en el Corredor del Henares?',
+    a: 'Antes de contratar, fíjate en tres cosas además del precio. Quién viene a la visita: la persona que llevará tu obra o un comercial. Qué incluye el presupuesto: si renueva fontanería y electricidad o solo cambia acabados, porque ahí es donde más se separan dos precios que parecen iguales. Y qué queda por escrito: alcance, precio y fecha de entrega en el contrato, con los pagos ligados al avance de la obra. Trabajamos en Alcalá de Henares, Torrejón de Ardoz, Coslada, San Fernando de Henares, Guadalajara, Azuqueca de Henares, Meco, Camarma de Esteruelas y municipios adyacentes, con los mismos equipos y un solo interlocutor, sin coste de desplazamiento.',
   },
 ];
 
@@ -97,7 +104,7 @@ const trustCompromisos = COMPROMISOS.filter(c =>
           <!-- Copy -->
           <p class="text-gray-400 leading-relaxed"
              style="font-size:clamp(0.875rem,1.4vw,1.0625rem);max-width:52ch">
-            Una reforma se complica cuando las decisiones llegan tarde, los gremios trabajan sin coordinación o el presupuesto deja demasiadas cosas abiertas. En Trazzo360 planificamos y coordinamos reformas en el Corredor del Henares con un único responsable de obra, un presupuesto cerrado desde el inicio y una fecha de entrega que queda fijada en el contrato.
+            Lo que más agota de una reforma no suele ser la obra. Es perseguir al fontanero, decidir con prisas y descubrir a mitad que el presupuesto no lo incluía todo. En el Corredor del Henares lo hacemos de otra forma: un solo responsable de obra, un precio cerrado desde el principio y la fecha de entrega escrita en el contrato.
           </p>
 
           <!-- CTAs -->
@@ -105,14 +112,14 @@ const trustCompromisos = COMPROMISOS.filter(c =>
             <a href="/contacto/"
                class="inline-block text-center text-white font-black text-xs uppercase"
                style="padding:.9rem 1.5rem;background:#A85535;letter-spacing:0.1em">
-              Solicitar visita técnica gratuita
+              Quiero mi visita técnica gratuita
             </a>
             <a href={`tel:${SITE.phone}`}
                class="inline-block text-center font-black text-xs uppercase text-white"
                style="padding:.9rem 1.5rem;border:1px solid rgba(255,255,255,.25);letter-spacing:0.1em">
               {SITE.phoneDisplay}
             </a>
-            <p class="eyebrow eyebrow--min text-white/50">Sin compromiso · Visita técnica gratuita</p>
+            <p class="eyebrow eyebrow--min text-white/50">Sin compromiso · Viene el responsable de obra, no un comercial</p>
           </div>
 
             <HeroMetrics metrics={[
@@ -221,8 +228,9 @@ const trustCompromisos = COMPROMISOS.filter(c =>
           responsable de obra.
         </h2>
         <p style="font-size:clamp(0.875rem,1.4vw,1.0625rem);color:#9CA3AF;margin-top:1.25rem;max-width:52ch;line-height:1.65">
-          Desde el primer presupuesto hasta la entrega de llaves.
-          Un solo interlocutor coordina todos los gremios de tu reforma.
+          Es quien viene a la visita, quien cierra el precio contigo y quien sigue
+          en la obra el día que te entrega las llaves. Cuando te surja una duda,
+          no tendrás que pensar a quién llamar.
         </p>
       </div>
 
@@ -265,11 +273,11 @@ const trustCompromisos = COMPROMISOS.filter(c =>
 
           <ul style="list-style:none;padding:0;margin:0">
             {[
-              'Una misma persona coordina la obra de principio a fin',
-              'Interlocutor único: no hablas con gremios por separado',
-              'Coordinación de albañiles, fontaneros y electricistas',
-              'Seguimiento de plazos con comunicación constante',
-              'Resolución de incidencias sin intermediarios',
+              'Viene a la visita, abre armarios y registros, y te da el precio él mismo',
+              'Es tu único teléfono: no persigues al fontanero ni al electricista por separado',
+              'Entran siempre los mismos equipos: no te cruzas cada semana con caras nuevas en tu casa',
+              'Sabe en qué orden tiene que entrar cada gremio para que nadie espere a nadie',
+              'Si aparece algo al abrir, te llama, te lo enseña y espera a que decidas',
             ].map((item, i, arr) => (
               <li style={`padding:.875rem 0;font-size:0.8125rem;color:#9CA3AF;line-height:1.55;${i < arr.length - 1 ? 'border-bottom:1px solid rgba(255,255,255,.06)' : ''}`}>
                 {item}
@@ -303,10 +311,10 @@ const trustCompromisos = COMPROMISOS.filter(c =>
         {[
           { servicio: 'Reforma de baño completo', nota: 'Hasta 4 m² · Cambio completo de instalación', rango: 'desde 2.800€' },
           { servicio: 'Reforma de cocina', nota: 'Hasta 8 m² · Sin obras de albañilería', rango: 'desde 5.000€' },
-          { servicio: 'Reforma de acabados de vivienda', nota: '70 m² · Sin renovación de instalaciones', rango: 'desde 21.000€' },
+          { servicio: 'Reforma de acabados de vivienda', nota: '70 m² · Sin renovación de instalaciones', rango: 'desde 24.500€' },
           { servicio: 'Reforma integral de vivienda', nota: '70 m² · Con instalaciones nuevas', rango: 'desde 45.500€' },
-          { servicio: 'Local comercial', nota: '50 m²', rango: 'desde 8.000€' },
-          { servicio: 'Portal o comunidad de vecinos', nota: 'Escalera y zonas comunes', rango: 'desde 4.900€' },
+          { servicio: 'Local comercial', nota: 'Hasta 20 m² · Sin tramitación de licencia', rango: 'desde 8.000€' },
+          { servicio: 'Comunidad de vecinos', nota: 'Escalera y rellanos', rango: 'desde 6.000€' },
         ].map(({ servicio, nota, rango }) => (
           <div class="precio-band-row">
             <div>
@@ -322,17 +330,24 @@ const trustCompromisos = COMPROMISOS.filter(c =>
 
       <!-- Editorial + CTA -->
       <div style="border-left:3px solid #A85535;padding-left:1.5rem;margin-bottom:2rem">
-        <p class="font-bold text-gray-900 text-sm mb-1">El precio que ves es el precio que firmas</p>
+        <p class="font-bold text-gray-900 text-sm mb-1">El precio que firmas es el que pagas</p>
         <p class="text-gray-600" style="font-size:0.875rem;line-height:1.65;max-width:52ch">
-          El precio que firmas cubre el alcance definido y observable. Cualquier condición oculta o cambio
-          solicitado se comunica, documenta y presupuesta antes de ejecutarse. Lo que aparece en el contrato es lo que se paga.
+          El precio cerrado cubre todo lo que se puede ver y comprobar en la visita técnica. Por eso en la
+          visita no miramos solo el azulejo: abrimos los registros, revisamos el cuadro eléctrico y golpeamos
+          las paredes para saber si el alicatado sigue agarrado.
+        </p>
+        <p class="text-gray-600 mt-3" style="font-size:0.875rem;line-height:1.65;max-width:52ch">
+          Aun así, hay cosas que solo aparecen al abrir, como una tubería de hierro picada o una humedad
+          dentro del tabique. Si pasa, el responsable te llama antes de tocar nada, te enseña lo que ha salido
+          y decides tú, con el precio delante, si se resuelve ahora o más adelante. En la mayoría de reformas
+          no ocurre. Y cuando ocurre, no se hace nada sin tu sí.
         </p>
       </div>
-      <p class="text-xs text-gray-400 mb-6">Precios orientativos sin IVA. El presupuesto personalizado y gratuito es siempre más preciso.</p>
+      <p class="text-xs text-gray-400 mb-6">Precios orientativos, sin IVA y sujetos a visita técnica: dos pisos iguales sobre el plano pueden esconder instalaciones muy distintas.</p>
       <a href="/contacto/"
          class="inline-block text-white font-black text-xs uppercase"
          style="padding:1rem 2rem;background:#A85535;letter-spacing:0.12em">
-        Solicitar visita técnica gratuita
+        Quiero un precio cerrado para mi casa
       </a>
     </div>
   </section>
@@ -361,10 +376,10 @@ const trustCompromisos = COMPROMISOS.filter(c =>
       <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
           style="list-style:none;padding:0;margin:0">
         {[
-          { n: '01', title: 'Visita gratuita', desc: 'Visitamos tu vivienda en Alcalá, Torrejón, Coslada o cualquier municipio del Corredor sin ningún coste ni compromiso. Evaluamos el estado real de las instalaciones, tomamos medidas y escuchamos exactamente lo que quieres conseguir.' },
+          { n: '01', title: 'Visita gratuita', desc: 'Viene el responsable de obra, el mismo que luego coordinará tu reforma. No se queda en los acabados: comprueba el cuadro eléctrico, la llave de paso y si el alicatado suena hueco, porque ahí está lo que mueve el precio. Y escucha qué te molesta hoy de tu casa, que es por donde empieza todo. Sin coste y sin compromiso.' },
           { n: '02', title: 'Presupuesto cerrado', desc: 'Tras la visita, en un máximo de 48 horas recibes un presupuesto detallado con el precio final y el plazo de entrega cerrados. Sin letra pequeña, sin partidas abiertas. Lo que aparece en el documento que firmas es lo que vas a pagar.' },
-          { n: '03', title: 'Ejecución con seguimiento', desc: 'Albañiles, fontaneros, electricistas y carpinteros ejecutan la obra con seguimiento diario y comunicación constante. Sabes en todo momento en qué punto está tu reforma y qué viene a continuación.' },
-          { n: '04', title: 'Entrega con garantía', desc: 'Entregamos la obra limpia, revisada y en el plazo acordado. Recibes un certificado de garantía de 2 años sobre toda la ejecución. Si en ese periodo algo falla por nuestra parte, lo solucionamos sin coste adicional.' },
+          { n: '03', title: 'Ejecución con seguimiento', desc: 'Una obra en casa se nota, y no vamos a decirte lo contrario. Antes de empezar protegemos suelos, puertas, portal y ascensor. Cada mañana sabes a qué hora entra el equipo y cada tarde la casa queda barrida. Los días de demolición, los más ruidosos, te los anunciamos con antelación. Si solo tienes un baño, se planifica desde el primer día.' },
+          { n: '04', title: 'Entrega con garantía', desc: 'Entregamos la obra limpia, revisada y en la fecha del contrato, y la repasamos contigo estancia por estancia antes de que firmes la conformidad. Ese mismo día vuelves a usar tu casa. Durante 2 años, cualquier defecto de instalación lo arreglamos sin coste.' },
         ].map(step => (
           <li>
             <p class="num-paso mb-4"
@@ -445,30 +460,34 @@ const trustCompromisos = COMPROMISOS.filter(c =>
 
       <!-- Declaración territorial -->
       <div style="border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:3rem;margin-bottom:3.5rem">
+        <!-- El rótulo forma parte del H2: lleva la búsqueda «zonas reformas corredor del
+             henares» sin renunciar a la declaración visual. Gris y no terracota: el
+             terracota sobre #111827 da 3,4:1, por debajo de AA en texto pequeño. -->
         <h2 id="h-zonas" class="font-black text-white"
             style="font-size:clamp(2.25rem,7vw,5.5rem);letter-spacing:-0.04em;line-height:0.88;text-wrap:balance">
-          {ZONES.length} municipios.<br>1 empresa.
+          <span class="eyebrow block" style="color:#9CA3AF;line-height:1.4;margin-bottom:1.25rem;text-wrap:pretty">Zonas de reformas en el Corredor del Henares</span><span class="sr-only">: </span>{ZONES.length} municipios.<br>1 empresa.
         </h2>
         <p style="font-size:clamp(0.875rem,1.4vw,1.0625rem);color:#9CA3AF;margin-top:1.5rem;max-width:55ch;line-height:1.65">
-          Trabajamos exclusivamente en el Corredor del Henares. No somos una plataforma nacional con delegado local: somos de aquí, conocemos los tiempos, los proveedores y el territorio.
+          Trabajamos solo en el Corredor del Henares, y eso se nota en la obra. Sabemos qué suelen esconder las paredes de los bloques de los 70 y 80, a qué proveedor llamar para que el material llegue a tiempo y que en muchas comunidades hay que avisar antes de ocupar el ascensor. No somos una plataforma nacional con un delegado local.
         </p>
       </div>
 
-      <!-- Zonas primarias — Alcalá con diferencial visual (zona de mayor actividad) -->
+      <!-- Zonas primarias. Patrón de tarjeta de CLAUDE.md §7.1: el enlace es el título,
+           expandido por CSS; descripción y CTA visual quedan fuera del <a>. -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/5 mb-8">
-        {ZONES.filter(z => z.primary).map(z => (
-          <a href={`/zonas/${z.slug}/`}
-             class="block p-7 bg-[#111827] hover:bg-white/5 transition-colors group"
-             style={z.slug === 'alcala-de-henares' ? 'border-left:3px solid #A85535' : ''}>
-            <h3 class="font-bold text-white mb-3 group-hover:text-[#A85535] transition-colors"
-                style={z.slug === 'alcala-de-henares' ? 'font-size:1.0625rem' : 'font-size:1rem'}>
-              Empresa de reformas en {z.name}
+        {primaryZones.map(z => (
+          <article class="group relative p-7 bg-[#111827] hover:bg-white/5 focus-within:bg-white/5 transition-colors">
+            <h3 class="font-bold text-white mb-3 group-hover:text-[#A85535] transition-colors" style="font-size:1rem">
+              <a href={`/zonas/${z.slug}/`}
+                 class="after:absolute after:inset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A85535]">
+                Empresa de reformas en {z.name}
+              </a>
             </h3>
             <p class="text-sm text-gray-400 leading-relaxed mb-4">{primaryZoneDescs[z.slug]}</p>
-            <span class="eyebrow text-[#A85535]">
+            <span class="eyebrow text-[#A85535]" aria-hidden="true">
               Ver servicios en {z.name} →
             </span>
-          </a>
+          </article>
         ))}
       </div>
 
@@ -492,7 +511,7 @@ const trustCompromisos = COMPROMISOS.filter(c =>
       <a href="/contacto/"
          class="inline-block text-white font-black text-xs uppercase"
          style="padding:1rem 2rem;background:#A85535;letter-spacing:0.12em">
-        Solicitar visita técnica en tu zona
+        Quiero la visita en mi municipio
       </a>
       <p class="text-gray-500 mt-3" style="font-size:0.8125rem">
         ¿Tu municipio no aparece? Consúltanos, cubrimos zonas adyacentes.
@@ -524,13 +543,15 @@ const trustCompromisos = COMPROMISOS.filter(c =>
         ¿Listo para reformar?
       </h2>
       <p class="text-gray-400 mb-8" style="font-size:1.0625rem">
-        Visita técnica gratuita y presupuesto cerrado por escrito. Fecha de entrega garantizada.
+        El primer paso es una visita sin compromiso y un precio por escrito. El último, una mañana
+        cualquiera en la que ya no piensas en la obra: la ducha sin escalón, la cocina donde caben dos,
+        el pasillo que por fin tiene luz.
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a href="/contacto/"
            class="inline-block text-white font-black text-xs uppercase"
            style="padding:1.1rem 2.5rem;background:#A85535;letter-spacing:0.12em">
-          Solicitar visita técnica gratuita
+          Reservar mi visita técnica gratuita
         </a>
         <a href={`tel:${SITE.phone}`}
            class="inline-block text-white font-black text-xs uppercase"

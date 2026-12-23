@@ -18,7 +18,9 @@ import { SITE, SERVICES } from '../../data/site';
 // Nombre del hub en las migas: el mismo en el hub, en sus 8 combinadas y en el schema.
 const crumbName = SERVICES.find(s => s.slug === 'reformas-integrales')!.title;
 
-const title = 'Reformas Integrales en el Corredor del Henares | Trazzo360';
+// Sin «en el Corredor del Henares»: esa forma es de la home (DEC-C15). Con ella, Google
+// repartía entre hub y home las búsquedas comarcales y el hub salía peor colocado.
+const title = 'Reformas integrales: precio cerrado y plazo fijo | Trazzo360';
 const description = 'Reformas integrales en el Corredor del Henares: redistribución, instalaciones, baño, cocina y acabados. Un interlocutor, precio cerrado, plazo garantizado.';
 
 const serviceSchema = {

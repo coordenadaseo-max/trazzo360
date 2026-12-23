@@ -50,7 +50,7 @@
 
 | Servicio | Title actual | c | Propuesta | c |
 |---|---|---|---|---|
-| Reformas Integrales | `Reformas Integrales en el Corredor del Henares \| Trazzo360` | 59c ✅ | Sin cambio | — |
+| Reformas Integrales | `Reformas integrales: precio cerrado y plazo fijo \| Trazzo360` | 60c ✅ | Cambiado 2026-12-23 (DEC-C15) | Antes: `Reformas Integrales en el Corredor del Henares \| Trazzo360` |
 | Reforma de Baños | `Reforma de Baños en el Corredor del Henares \| Trazzo360` | 55c ✅ | Sin cambio — el piloto usa este title | — |
 | Reforma de Cocinas | `Reforma de Cocinas en el Corredor del Henares \| Trazzo360` | 57c ✅ | Sin cambio | — |
 | Reforma de Pisos y Chalets | `Reforma de Pisos y Chalets en el Corredor del Henares \| Trazzo360` | 64c ⚠>65 | `Reforma de Pisos y Viviendas en el Corredor del Henares \| Trazzo360` | 63c ⚠ |
